@@ -1,0 +1,2070 @@
+[
+  {
+    "id": "w1-q01",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ผู้แต่งบทเพลงสดุดี 139 ยืนยันว่าพระเจ้าทรงรู้จักและสร้างเราตั้งแต่เมื่อใด?",
+      "en": "According to Psalm 139, when did God begin knowing and forming us?"
+    },
+    "options": [
+      { "th": "ตั้งแต่ทรงถักทอเราในครรภ์มารดา", "en": "While knitting us together in the womb" },
+      { "th": "เมื่อเราเริ่มเข้ากลุ่มอนุชน", "en": "When we join a youth group" },
+      { "th": "หลังจากเราทำดีครบสิบครั้ง", "en": "After ten good deeds" },
+      { "th": "เมื่อเราอายุครบยี่สิบปี", "en": "When we turn twenty years old" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "PSA", "chapter": 139, "verseStart": 13, "verseEnd": 16 }
+  },
+  {
+    "id": "w1-q02",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ในเอเฟซัส 2:10 พระเจ้าทรงเรียกผู้เชื่อในพระเยซูว่าเป็นสิ่งใดของพระองค์?",
+      "en": "In Ephesians 2:10, what does God call believers in Christ Jesus?"
+    },
+    "options": [
+      { "th": "ผู้ชมที่อยู่นอกสนาม", "en": "Spectators outside the arena" },
+      { "th": "ฝีพระหัตถ์ที่ทรงสร้างไว้เพื่อการดี", "en": "His workmanship created for good works" },
+      { "th": "คนงานที่ต้องซื้อความรอดเอง", "en": "Workers earning salvation alone" },
+      { "th": "นักเดินทางที่ไร้จุดหมาย", "en": "Wanderers without direction" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "EPH", "chapter": 2, "verseStart": 10 }
+  },
+  {
+    "id": "w1-q03",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "พระเจ้าตรัสกับซามูเอลว่าพระองค์ทรงมองที่รูปร่างหน้าตาภายนอกมากกว่าจิตใจของมนุษย์",
+      "en": "God told Samuel that He looks at outward appearance more than the heart."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1SA", "chapter": 16, "verseStart": 7 }
+  },
+  {
+    "id": "w1-q04",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ก่อนได้รับเจิมตั้งเป็นกษัตริย์ ดาวิดทำหน้าที่ใดอยู่ในครอบครัวของเจสซี?",
+      "en": "Before being anointed king, what was David doing for Jesse's household?"
+    },
+    "options": [
+      { "th": "เป็นแม่ทัพคุมป้อมปราการ", "en": "Commanding a royal fortress" },
+      { "th": "เก็บภาษีในเมืองหลวง", "en": "Collecting taxes in the capital" },
+      { "th": "เลี้ยงแกะอยู่ที่ทุ่งนา", "en": "Tending the sheep in the fields" },
+      { "th": "คัดลอกม้วนหนังสือในวิหาร", "en": "Copying scrolls in the temple" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "1SA", "chapter": 16, "verseStart": 11 }
+  },
+  {
+    "id": "w1-q05",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เมื่อซามูเอลมาที่บ้านเจสซี มีบุตรชายกี่คนเดินผ่านหน้าท่านก่อนที่จะเรียกตัวดาวิด?",
+      "en": "How many of Jesse's sons passed before Samuel before David was brought in?"
+    },
+    "options": [
+      { "th": "สามคน", "en": "Three sons" },
+      { "th": "ห้าคน", "en": "Five sons" },
+      { "th": "สิบคน", "en": "Ten sons" },
+      { "th": "เจ็ดคน", "en": "Seven sons" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "1SA", "chapter": 16, "verseStart": 10, "verseEnd": 11 }
+  },
+  {
+    "id": "w1-q06",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ดาวิดเคยดีดพิณถวายกษัตริย์ซาอูลเพื่อให้พระองค์ทรงสงบและบรรเทาใจ",
+      "en": "David played the lyre for King Saul to bring him relief and calm."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1SA", "chapter": 16, "verseStart": 23 }
+  },
+  {
+    "id": "w1-q07",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เมื่อซาอูลสวมชุดเกราะของพระองค์ให้ดาวิด ดาวิดตัดสินใจอย่างไรก่อนออกไปพบโกลิอัท?",
+      "en": "When Saul put his royal armor on David, what did David choose to do?"
+    },
+    "options": [
+      { "th": "ถอดชุดเกราะออกเพราะไม่ถนัด", "en": "Took the armor off because he was not used to it" },
+      { "th": "สวมทับอีกสองชั้นเพื่อความปลอดภัย", "en": "Added another shield over it" },
+      { "th": "ขอเปลี่ยนเป็นม้าศึกเร็ว", "en": "Traded it for a fast chariot" },
+      { "th": "รอให้พี่ชายคนโตออกไปแทน", "en": "Asked his oldest brother to go instead" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 38, "verseEnd": 39 }
+  },
+  {
+    "id": "w1-q08",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ดาวิดหยิบก้อนหินเกลี้ยงๆ จากลำธารกี่ก้อนใส่ย่ามก่อนเผชิญหน้าโกลิอัท?",
+      "en": "How many smooth stones did David pick from the stream before facing Goliath?"
+    },
+    "options": [
+      { "th": "หนึ่งก้อน", "en": "One stone" },
+      { "th": "ห้าก้อน", "en": "Five stones" },
+      { "th": "เจ็ดก้อน", "en": "Seven stones" },
+      { "th": "สิบสองก้อน", "en": "Twelve stones" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 40 }
+  },
+  {
+    "id": "w1-q09",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ดาวิดประกาศต่อหน้าโกลิอัทว่าพระเจ้าไม่ทรงช่วยกู้ด้วยดาบหรือหอก แต่การสู้รบเป็นของพระเจ้า",
+      "en": "David declared that the LORD saves not with sword and spear, for the battle belongs to Him."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 47 }
+  },
+  {
+    "id": "w1-q10",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ตามสดุดี 139:1–4 พระเจ้าทรงเข้าใจความคิดของเรามากเพียงใด?",
+      "en": "According to Psalm 139:1-4, how deeply does God know our thoughts and words?"
+    },
+    "options": [
+      { "th": "เฉพาะตอนเราอธิษฐานเสียงดัง", "en": "Only when we pray out loud" },
+      { "th": "เฉพาะวันอาทิตย์ที่คริสตจักร", "en": "Only on Sundays at church" },
+      { "th": "ทรงทราบทั้งการนั่งการลุกและคำพูดก่อนเราเอ่ย", "en": "He knows our sitting, rising, and words before we speak" },
+      { "th": "ต้องรอให้เราเขียนบันทึกไว้ก่อน", "en": "Only after we write them down" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "PSA", "chapter": 139, "verseStart": 1, "verseEnd": 4 }
+  },
+  {
+    "id": "w1-q11",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ในสดุดี 139:7–10 มีสถานที่ใดหรือไม่ที่เราสามารถหนีให้พ้นจากพระพักตร์พระเจ้า?",
+      "en": "In Psalm 139:7-10, is there any place where we can flee from God's presence?"
+    },
+    "options": [
+      { "th": "บนยอดเขาสูงที่สุด", "en": "On the highest mountain peak" },
+      { "th": "ในทะเลลึกฝั่งตะวันตก", "en": "Across the farthest western sea" },
+      { "th": "ในความมืดตอนกลางคืน", "en": "Inside midnight darkness" },
+      { "th": "ไม่มีเลย พระหัตถ์พระองค์ทรงนำเราเสมอ", "en": "Nowhere; His hand leads and holds us everywhere" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "PSA", "chapter": 139, "verseStart": 7, "verseEnd": 10 }
+  },
+  {
+    "id": "w1-q12",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เอเฟซัส 2:8–9 สอนว่าความรอดเป็นของประทานจากพระเจ้า ไม่ใช่รางวัลจากการอวดความดีของเรา",
+      "en": "Ephesians 2:8-9 teaches that salvation is God's gift, not a result of works so no one may boast."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EPH", "chapter": 2, "verseStart": 8, "verseEnd": 9 }
+  },
+  {
+    "id": "w1-q13",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เอลีอับพี่ชายคนโตของดาวิดมีท่าทีอย่างไรเมื่อได้ยินดาวิดถามเรื่องโกลิอัท?",
+      "en": "How did Eliab, David's oldest brother, react when he heard David asking about Goliath?"
+    },
+    "options": [
+      { "th": "โกรธและกล่าวหาว่าดาวิดหยิ่งผยอง", "en": "He burned with anger and accused David of presumption" },
+      { "th": "ยกดาบให้ดาวิดทันที", "en": "Immediately handed David his sword" },
+      { "th": "ชวนดาวิดไปอธิษฐานด้วยกัน", "en": "Invited David to pray together" },
+      { "th": "ขอตามดาวิดลงไปในหุบเขา", "en": "Volunteered to march into the valley with him" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 28 }
+  },
+  {
+    "id": "w1-q14",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ดาวิดยกประสบการณ์ในอดีตเรื่องใดขึ้นมาเป็นเหตุผลว่าพระเจ้าจะทรงช่วยสู้กับโกลิอัทได้?",
+      "en": "Which past rescues did David cite to Saul as proof God would deliver him from Goliath?"
+    },
+    "options": [
+      { "th": "การสร้างกำแพงหินรอบคอก", "en": "Building stone walls around his camp" },
+      { "th": "การสู้กับสิงโตและหมีเพื่อปกป้องฝูงแกะ", "en": "Being delivered from the lion and the bear while guarding sheep" },
+      { "th": "การชนะการแข่งขันยิงธนู", "en": "Winning a royal archery contest" },
+      { "th": "การเดินเรือข้ามแม่น้ำจอร์แดน", "en": "Sailing across the Jordan River" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 34, "verseEnd": 37 }
+  },
+  {
+    "id": "w1-q15",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "กษัตริย์ซาอูลส่งลูกสาวคนโตไปออกรบกับโกลิอัทก่อนดาวิดจะอาสา",
+      "en": "King Saul sent his eldest daughter to fight Goliath before David volunteered."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 24, "verseEnd": 32 }
+  },
+  {
+    "id": "w1-q16",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ดาวิดเอาชนะโกลิอัทในตอนแรกด้วยอาวุธชนิดใด?",
+      "en": "What weapon did young David use to strike down Goliath?"
+    },
+    "options": [
+      { "th": "ธนูเหล็ก", "en": "An iron bow" },
+      { "th": "หอกยาว", "en": "A bronze spear" },
+      { "th": "สลิงและก้อนหิน", "en": "A sling and a stone" },
+      { "th": "ดาบคู่", "en": "Twin short swords" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 49, "verseEnd": 50 }
+  },
+  {
+    "id": "w1-q17",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เมื่อเจสซีส่งดาวิดไปที่สนามรบ พ่อฝากให้ดาวิดนำสิ่งใดไปให้พี่ชายและนายกอง?",
+      "en": "When Jesse sent David to the battle camp, what did he tell him to deliver?"
+    },
+    "options": [
+      { "th": "ม้าศึกและโล่ทองเหลือง", "en": "War horses and bronze shields" },
+      { "th": "แผนที่ลับของเมืองเบธเลเฮม", "en": "Secret maps of Bethlehem" },
+      { "th": "ทองคำหนึ่งหีบ", "en": "A chest of gold" },
+      { "th": "ข้าวคั่ว ขนมปัง และเนยแข็ง", "en": "Roasted grain, loaves of bread, and cheeses" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 17, "verseEnd": 18 }
+  },
+  {
+    "id": "w1-q18",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "ในสดุดี 139:14 ผู้ประพันธ์สรรเสริญพระเจ้าเพราะพระองค์ทรงสร้างตัวเขาอย่างน่าอัศจรรย์และวิจิตร",
+      "en": "In Psalm 139:14, the psalmist praises God because he is fearfully and wonderfully made."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "PSA", "chapter": 139, "verseStart": 14 }
+  },
+  {
+    "id": "w1-q19",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "โกลิอัทหัวเราะเยาะและประหลาดใจเมื่อเห็นว่าคนที่ออกมาท้าสู้เป็นเพียงเด็กหนุ่มผิวแดงหน้าตาดี",
+      "en": "Goliath disdained David when he saw he was just a ruddy, handsome youth."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 42 }
+  },
+  {
+    "id": "w1-q20",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "หลังซามูเอลเทน้ำมันเจิมดาวิด ซาอูลจับดาวิดขังคุกทันทีในวันนั้น",
+      "en": "Immediately after Samuel anointed David, Saul threw David into prison that very day."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1SA", "chapter": 16, "verseStart": 13 }
+  },
+  {
+    "id": "w1-c01",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิดสดุดี 139:15–16 — พระเจ้าทรงบันทึกสิ่งใดไว้ในหนังสือของพระองค์ก่อนวันเวลาของเราจะเริ่มขึ้น?",
+      "en": "Open Psalm 139:15-16 — What was written in God's book before any of our days came to be?"
+    },
+    "options": [
+      { "th": "วันเวลาทั้งสิ้นที่ทรงกำหนดไว้สำหรับเรา", "en": "All the days formed for us" },
+      { "th": "รายชื่อทรัพย์สมบัติในอนาคต", "en": "A list of future wealth" },
+      { "th": "คะแนนสอบของโรงเรียน", "en": "School exam scores" },
+      { "th": "จำนวนผู้ติดตามในเมือง", "en": "Followers in the city" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "PSA", "chapter": 139, "verseStart": 15, "verseEnd": 16 }
+  },
+  {
+    "id": "w1-c02",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิดสดุดี 139:23–24 — ผู้แต่งขอให้พระเจ้าทรงชันสูตรและนำตนในทางใด?",
+      "en": "Open Psalm 139:23-24 — What does the psalmist invite God to search and lead him in?"
+    },
+    "options": [
+      { "th": "ทางแห่งความสำเร็จทางโลก", "en": "The way of worldly fame" },
+      { "th": "ทรงชันสูตรใจ ทรงรู้จักความคิด และนำในทางนิรันดร์", "en": "Search his heart, know anxious thoughts, and lead in the everlasting way" },
+      { "th": "ทรงเปิดเผยความผิดของเพื่อนบ้าน", "en": "Expose neighbors' faults" },
+      { "th": "ทรงมอบตำแหน่งผู้นำกองทัพ", "en": "Grant a military title" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "PSA", "chapter": 139, "verseStart": 23, "verseEnd": 24 }
+  },
+  {
+    "id": "w1-c03",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิดเอเฟซัส 2:4–5 — พระเจ้าทรงทำให้อยู่ด้วยกันกับพระคริสต์ได้เพราะความรักยิ่งใหญ่และพระคุณของพระองค์",
+      "en": "Open Ephesians 2:4-5 — Because of God's great love and grace, He made us alive together with Christ."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EPH", "chapter": 2, "verseStart": 4, "verseEnd": 5 }
+  },
+  {
+    "id": "w1-c04",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิด 1 ซามูเอล 16:6–7 — เหตุใดซามูเอลเกือบเข้าใจผิดคิดว่าเอลีอับคือผู้รับเจิม?",
+      "en": "Open 1 Samuel 16:6-7 — Why did Samuel initially think Eliab was the LORD's anointed?"
+    },
+    "options": [
+      { "th": "เพราะเอลีอับร้องเพลงเก่งที่สุด", "en": "Because Eliab sang the loudest" },
+      { "th": "เพราะเอลีอับถือคัมภีร์เล่มใหญ่", "en": "Because Eliab carried a large scroll" },
+      { "th": "เพราะซามูเอลมองที่รูปร่างสูงใหญ่และหน้าตาภายนอก", "en": "Because Samuel judged by appearance and height" },
+      { "th": "เพราะเจสซีแนะนำชื่อเอลีอับก่อน", "en": "Because Jesse endorsed Eliab" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "1SA", "chapter": 16, "verseStart": 6, "verseEnd": 7 }
+  },
+  {
+    "id": "w1-c05",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิด 1 ซามูเอล 17:45 — ดาวิดกล่าวว่าตนออกมาหาโกลิอัทในพระนามของใคร?",
+      "en": "Open 1 Samuel 17:45 — In whose name did David come against Goliath?"
+    },
+    "options": [
+      { "th": "ในนามของกษัตริย์ซาอูล", "en": "In the name of King Saul" },
+      { "th": "ในนามของตระกูลเบธเลเฮม", "en": "In the name of Bethlehem" },
+      { "th": "ในนามความกล้าส่วนตัว", "en": "In his own courage" },
+      { "th": "ในพระนามพระเจ้าจอมโยธา พระเจ้าแห่งกองทัพอิสราเอล", "en": "In the name of the LORD of hosts, God of Israel's armies" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 45 }
+  },
+  {
+    "id": "w1-c06",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิด 1 ซามูเอล 17:10–11 — กษัตริย์ซาอูลและกองทัพอิสราเอลลุกขึ้นสู้ทันทีโดยไม่รู้สึกกลัวคำท้าทายของโกลิอัทเลย",
+      "en": "Open 1 Samuel 17:10-11 — Saul and all Israel were fearless and eager when Goliath challenged them."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 10, "verseEnd": 11 }
+  },
+  {
+    "id": "w1-c07",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 1,
+    "prompt": {
+      "th": "เปิดเอเฟซัส 2:19–22 — ผู้เชื่อถูกเรียกให้เป็นส่วนหนึ่งของโครงสร้างใดร่วมกับคนของพระเจ้า?",
+      "en": "Open Ephesians 2:19-22 — What household and structure are believers built into together?"
+    },
+    "options": [
+      { "th": "ครอบครัวของพระเจ้าและพระวิหารบริสุทธิ์ที่มีพระคริสต์เป็นศิลามุมเอก", "en": "God's household and holy temple with Christ as cornerstone" },
+      { "th": "หอคอยส่วนตัวที่แยกขาดจากคนอื่น", "en": "An isolated tower apart from others" },
+      { "th": "สโมสรนักปราชญ์แห่งเมืองเอเฟซัส", "en": "A philosophical club in Ephesus" },
+      { "th": "ป้อมปราการเชิงพาณิชย์", "en": "A commercial trade outpost" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EPH", "chapter": 2, "verseStart": 19, "verseEnd": 22 }
+  },
+  {
+    "id": "w2-q01",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ในดาเนียลบทที่ 1 ดาเนียลและเพื่อนๆ ตั้งใจไม่ทำให้ตนเป็นมลทินด้วยสิ่งใดจากราชสำนัก?",
+      "en": "In Daniel 1, what did Daniel resolve not to defile himself with?"
+    },
+    "options": [
+      { "th": "อาหารอย่างดีและเหล้าองุ่นของกษัตริย์", "en": "The king's rich food and wine" },
+      { "th": "ผ้าคลุมไหล่สีม่วง", "en": "Purple royal robes" },
+      { "th": "การเรียนภาษากรีก", "en": "Studying mathematics" },
+      { "th": "การทำงานในสวนหลวง", "en": "Working in the palace garden" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 1, "verseStart": 8 }
+  },
+  {
+    "id": "w2-q02",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ดาเนียลขอผู้ดูแลให้ทดลองให้พวกเขากินผักและดื่มน้ำเป็นเวลากี่วัน?",
+      "en": "For how many days did Daniel ask to be tested on vegetables and water?"
+    },
+    "options": [
+      { "th": "สามวัน", "en": "Three days" },
+      { "th": "สิบวัน", "en": "Ten days" },
+      { "th": "สี่สิบวัน", "en": "Forty days" },
+      { "th": "สามสิบวัน", "en": "Thirty days" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "DAN", "chapter": 1, "verseStart": 12 }
+  },
+  {
+    "id": "w2-q03",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เมื่อดาเนียลถูกโยนลงถ้ำสิงโตเพราะอธิษฐานต่อพระเจ้า สิงโตได้ทำร้ายเขาบาดเจ็บสาหัสก่อนรุ่งเช้า",
+      "en": "When Daniel was thrown into the lions' den for praying, the lions gravely injured him before dawn."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 22 }
+  },
+  {
+    "id": "w2-q04",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เพื่อนของดาเนียล 3 คนที่ปฏิเสธการกราบปฏิมากรทองคำของเนบูคัดเนสซาร์มีชื่อบาบิโลนว่าอะไรบ้าง?",
+      "en": "What were the Babylonian names of Daniel's three friends who refused to bow to the golden image?"
+    },
+    "options": [
+      { "th": "เปโตร ยากอบ และยอห์น", "en": "Peter, James, and John" },
+      { "th": "อับราฮัม อิสอัค และยาโคบ", "en": "Abraham, Isaac, and Jacob" },
+      { "th": "ชัดรัค เมชาค และเอเบดเนโก", "en": "Shadrach, Meshach, and Abednego" },
+      { "th": "เอลีอับ อาบีนาดับ และชัมมาห์", "en": "Eliab, Abinadab, and Shammah" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "DAN", "chapter": 3, "verseStart": 12, "verseEnd": 18 }
+  },
+  {
+    "id": "w2-q05",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "กษัตริย์เนบูคัดเนสซาร์สั่งให้เร่งความร้อนเตาไฟขึ้นอีกกี่เท่าด้วยความกริ้ว?",
+      "en": "How many times hotter than usual did Nebuchadnezzar order the fiery furnace heated?"
+    },
+    "options": [
+      { "th": "สองเท่า", "en": "Two times" },
+      { "th": "สามเท่า", "en": "Three times" },
+      { "th": "สิบเท่า", "en": "Ten times" },
+      { "th": "เจ็ดเท่า", "en": "Seven times" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "DAN", "chapter": 3, "verseStart": 19 }
+  },
+  {
+    "id": "w2-q06",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เนบูคัดเนสซาร์ทอดพระเนตรเห็นคนเดินในเตาไฟสี่คนโดยไม่มีอันตราย ทั้งที่โยนลงไปเพียงสามคน",
+      "en": "Nebuchadnezzar saw four men walking unharmed in the fire even though only three were thrown in."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 3, "verseStart": 24, "verseEnd": 25 }
+  },
+  {
+    "id": "w2-q07",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ใครคือลูกพี่ลูกน้องและผู้เลี้ยงดูพระนางเอสเธอร์ ที่เตือนให้เธอเข้าเฝ้ากษัตริย์เพื่อช่วยชนชาติยิว?",
+      "en": "Who was Esther's cousin and guardian who urged her to plead before the king for her people?"
+    },
+    "options": [
+      { "th": "โมรเดคัย", "en": "Mordecai" },
+      { "th": "ฮามาน", "en": "Haman" },
+      { "th": "เนหะมีย์", "en": "Nehemiah" },
+      { "th": "เอสรา", "en": "Ezra" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EST", "chapter": 2, "verseStart": 7 }
+  },
+  {
+    "id": "w2-q08",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ก่อนเข้าเฝ้ากษัตริย์โดยไม่ได้รับเรียก เอสเธอร์ขอให้โมรเดคัยและชาวยิวในสุสารทำสิ่งใดร่วมกันสามวัน?",
+      "en": "Before approaching the king unsummoned, what did Esther ask the Jews in Susa to do for three days?"
+    },
+    "options": [
+      { "th": "เตรียมอาวุธลับหน้าวัง", "en": "Gather hidden weapons outside the gate" },
+      { "th": "อดอาหารและอธิษฐานเผื่อเธอ", "en": "Fast and pray on her behalf" },
+      { "th": "ย้ายออกจากเมืองทันที", "en": "Flee the city immediately" },
+      { "th": "จัดงานเลี้ยงฉลองใหญ่", "en": "Host a grand banquet" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "EST", "chapter": 4, "verseStart": 16 }
+  },
+  {
+    "id": "w2-q09",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ตามกฎราชสำนักเปอร์เซีย ผู้ใดเข้าเฝ้ากษัตริย์ในลานชั้นในโดยไม่ถูกเรียกอาจมีโทษถึงตาย เว้นแต่ทรงยื่นคทาทองคำ",
+      "en": "Under Persian court law, entering the king's inner court unsummoned carried death unless he extended the golden scepter."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EST", "chapter": 4, "verseStart": 11 }
+  },
+  {
+    "id": "w2-q10",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ในโยชูวา 1:8–9 พระเจ้าทรงสั่งให้โยชูวาเข้มแข็งและกล้าหาญควบคู่กับการทำสิ่งใดกับหนังสือธรรมบัญญัติ?",
+      "en": "In Joshua 1:8-9, what command accompanies God's call to be strong and courageous?"
+    },
+    "options": [
+      { "th": "เก็บซ่อนไว้ในหีบเท่านั้น", "en": "Keep the Book locked away untouched" },
+      { "th": "อ่านเฉพาะเดือนละครั้ง", "en": "Read it only once a month" },
+      { "th": "ตรึกตรองทั้งกลางวันและกลางคืนและทำตาม", "en": "Meditate on it day and night and obey it" },
+      { "th": "มอบให้ประเทศเพื่อนบ้าน", "en": "Hand it over to neighboring nations" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "JOS", "chapter": 1, "verseStart": 8, "verseEnd": 9 }
+  },
+  {
+    "id": "w2-q11",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "อิสราเอลเดินขบวนรอบกำแพงเมืองเยรีโคในวันที่เจ็ดกี่รอบก่อนเป่าแตรและโห่ร้อง?",
+      "en": "On the seventh day around Jericho, how many times did Israel march around the city before shouting?"
+    },
+    "options": [
+      { "th": "หนึ่งรอบ", "en": "One time" },
+      { "th": "สามรอบ", "en": "Three times" },
+      { "th": "ห้ารอบ", "en": "Five times" },
+      { "th": "เจ็ดรอบ", "en": "Seven times" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "JOS", "chapter": 6, "verseStart": 15, "verseEnd": 16 }
+  },
+  {
+    "id": "w2-q12",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เมื่อมีกฎหมายห้ามอธิษฐานต่อผู้ใดนอกจากกษัตริย์ ดาเนียลจึงแอบปิดหน้าต่างห้องและอธิษฐานเฉพาะตอนเที่ยงคืน",
+      "en": "After the royal decree banned praying except to the king, Daniel hid and closed his windows."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 10 }
+  },
+  {
+    "id": "w2-q13",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ดาเนียลอธิษฐานต่อพระเจ้าวันละกี่ครั้งเมื่อเปิดหน้าต่างหันหน้าไปทางกรุงเยรูซาเล็ม?",
+      "en": "How many times a day did Daniel kneel and pray facing Jerusalem?"
+    },
+    "options": [
+      { "th": "วันละสามครั้ง", "en": "Three times a day" },
+      { "th": "วันละหนึ่งครั้ง", "en": "Once a day" },
+      { "th": "สัปดาห์ละครั้ง", "en": "Once a week" },
+      { "th": "วันละเจ็ดครั้ง", "en": "Seven times a day" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 10 }
+  },
+  {
+    "id": "w2-q14",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ขุนนางคนใดวางแผนร้ายให้ทำลายชาวยิวทั้งหมดเพราะโกรธที่โมรเดคัยไม่กราบไหว้ตน?",
+      "en": "Which royal official plotted to destroy all the Jews because Mordecai would not bow to him?"
+    },
+    "options": [
+      { "th": "กษัตริย์อาหสุเอรัส", "en": "King Xerxes (Ahasuerus)" },
+      { "th": "ฮามาน", "en": "Haman" },
+      { "th": "ดาริอัส", "en": "King Darius" },
+      { "th": "บิกธานา", "en": "Bigthana" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "EST", "chapter": 3, "verseStart": 5, "verseEnd": 6 }
+  },
+  {
+    "id": "w2-q15",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "ชัดรัค เมชาค และเอเบดเนโกกล่าวว่าแม้พระเจ้าจะไม่ได้ช่วยเขาจากเตาไฟ เขาก็จะไม่กราบปฏิมากรทองคำ",
+      "en": "Shadrach, Meshach, and Abednego told the king that even if God did not rescue them, they still would not worship the golden image."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 3, "verseStart": 17, "verseEnd": 18 }
+  },
+  {
+    "id": "w2-q16",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "โยชูวาสืบตำแหน่งผู้นำต่อจากผู้ใดเพื่อพาคนอิสราเอลข้ามแม่น้ำจอร์แดน?",
+      "en": "Whom did Joshua succeed as Israel's leader to cross the Jordan River?"
+    },
+    "options": [
+      { "th": "กษัตริย์ดาวิด", "en": "King David" },
+      { "th": "ซามูเอล", "en": "Samuel" },
+      { "th": "โมเสส", "en": "Moses" },
+      { "th": "อาโรน", "en": "Aaron" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "JOS", "chapter": 1, "verseStart": 1, "verseEnd": 2 }
+  },
+  {
+    "id": "w2-q17",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "กษัตริย์ดาริอัสทรงมีอาการอย่างไรในคืนที่ดาเนียลอยู่ในถ้ำสิงโต?",
+      "en": "How did King Darius spend the night while Daniel was in the lions' den?"
+    },
+    "options": [
+      { "th": "ทรงจัดงานเลี้ยงดนตรีตลอดคืน", "en": "Hosting music and entertainment" },
+      { "th": "เสด็จไปล่าสัตว์นอกเมือง", "en": "Hunting outside the capital" },
+      { "th": "บรรทมหลับสนิทจนสาย", "en": "Sleeping soundly until noon" },
+      { "th": "อดพระกระยาหาร งดมหรสพ และบรรทมไม่หลับ", "en": "Fasting, refusing diversions, and unable to sleep" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 18 }
+  },
+  {
+    "id": "w2-q18",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "โมรเดคัยบอกเอสเธอร์ว่าเธออาจจะได้รับตำแหน่งราชินีเพื่อโอกาสวิกฤตเช่นนี้ก็เป็นได้",
+      "en": "Mordecai reminded Esther that perhaps she had come to royal position for such a time as this."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EST", "chapter": 4, "verseStart": 14 }
+  },
+  {
+    "id": "w2-q19",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "หลังผ่านการทดสอบอาหารสิบวัน ดาเนียลและเพื่อนๆ กลับดูอ่อนแอและผอมโซกว่าคนอื่น",
+      "en": "After ten days of vegetables and water, Daniel and his friends looked weaker than the others."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "DAN", "chapter": 1, "verseStart": 15 }
+  },
+  {
+    "id": "w2-q20",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เอสเธอร์สั่งให้โมรเดคัยหนีออกนอกเมืองสุสารทันทีเพื่อเอาตัวรอดโดยไม่เข้าเฝ้ากษัตริย์",
+      "en": "Esther told Mordecai to flee Susa immediately and refused to approach the king."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "EST", "chapter": 4, "verseStart": 15, "verseEnd": 16 }
+  },
+  {
+    "id": "w2-c01",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดดาเนียล 3:26–27 — เมื่อชัดรัค เมชาค เอเบดเนโกเดินออกจากเตาไฟ ร่างกายและเสื้อผ้าของพวกเขาเป็นอย่างไร?",
+      "en": "Open Daniel 3:26-27 — When the three men walked out of the furnace, what was true of their bodies and clothes?"
+    },
+    "options": [
+      { "th": "ผมไม่ไหม้ เสื้อผ้าไม่เปลี่ยน และไม่มีแม้แต่กลิ่นควันไฟ", "en": "Hair unsinged, robes unharmed, not even the smell of fire" },
+      { "th": "เสื้อผ้าขาดวิ่นหมดแต่รอดชีวิต", "en": "Clothes burned away though they survived" },
+      { "th": "ผมไหม้เล็กน้อยและต้องพักรักษาตัว", "en": "Slightly burned and needing rest" },
+      { "th": "เกราะเหล็กช่วยกันความร้อนไว้", "en": "Iron armor shielded them" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 3, "verseStart": 26, "verseEnd": 27 }
+  },
+  {
+    "id": "w2-c02",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดโยชูวา 1:9 — เหตุใดพระเจ้าจึงตรัสย้ำให้โยชูวาอย่ากลัวหรือตกใจเลย?",
+      "en": "Open Joshua 1:9 — Why did God assure Joshua not to be frightened or dismayed?"
+    },
+    "options": [
+      { "th": "เพราะกองทัพอิสราเอลมีอาวุธดีที่สุด", "en": "Because Israel had superior weapons" },
+      { "th": "เพราะพระเจ้าสถิตอยู่กับเขาทุกหนแห่งที่เขาไป", "en": "Because the LORD his God is with him wherever he goes" },
+      { "th": "เพราะกำแพงเมืองศัตรูผุพังอยู่แล้ว", "en": "Because enemy walls were already crumbling" },
+      { "th": "เพราะไม่มีศัตรูเหลือในแผ่นดิน", "en": "Because no enemies remained" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "JOS", "chapter": 1, "verseStart": 9 }
+  },
+  {
+    "id": "w2-c03",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดดาเนียล 6:4 — ศัตรูทางการเมืองของดาเนียลพยายามจับผิดเรื่องงานราชการของเขาแต่หาข้อบกพร่องไม่ได้เลย",
+      "en": "Open Daniel 6:4 — Daniel's rivals tried to find corruption in his official duties, yet found no fault in him."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 4 }
+  },
+  {
+    "id": "w2-c04",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดเอสเธอร์ 5:1–3 — เมื่อกษัตริย์เห็นราชินีเอสเธอร์ยืนอยู่ที่ลานชั้นใน พระองค์ทรงทำอย่างไร?",
+      "en": "Open Esther 5:1-3 — How did the king respond when he saw Queen Esther standing in the inner court?"
+    },
+    "options": [
+      { "th": "สั่งให้ทหารไล่เธอกลับทันที", "en": "Ordered guards to turn her away" },
+      { "th": "เมินเฉยไม่ตรัสด้วย", "en": "Ignored her presence" },
+      { "th": "ทรงโปรดปรานและยื่นคทาทองคำให้เธอเข้ามาขอได้แม้ครึ่งราชอาณาจักร", "en": "Showed favor, held out the golden scepter, and offered up to half the kingdom" },
+      { "th": "สั่งปรับเงินชาวยิว", "en": "Imposed a fine on the city" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "EST", "chapter": 5, "verseStart": 1, "verseEnd": 3 }
+  },
+  {
+    "id": "w2-c05",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดดาเนียล 1:17 — พระเจ้าทรงประทานของประทานด้านใดแก่ชายหนุ่มทั้งสี่คนในบาบิโลน?",
+      "en": "Open Daniel 1:17 — What special gifts did God give the four young men in Babylon?"
+    },
+    "options": [
+      { "th": "ความร่ำรวยและที่ดิน", "en": "Land and estates" },
+      { "th": "ฝีมือในการหลอมอาวุธ", "en": "Skill in forging weapons" },
+      { "th": "ความเร็วในการขี่ม้า", "en": "Speed in horsemanship" },
+      { "th": "ความรู้ ปัญญาในอักษรศาสตร์ และดาเนียลเข้าใจนิมิตกับความฝัน", "en": "Learning, skill in literature and wisdom, and Daniel understood visions and dreams" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "DAN", "chapter": 1, "verseStart": 17 }
+  },
+  {
+    "id": "w2-c06",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดเอสเธอร์ 7:1–6 — ในงานเลี้ยงวันที่สอง เอสเธอร์เปิดโปงแผนร้ายของฮามานต่อหน้ากษัตริย์อย่างกล้าหาญ",
+      "en": "Open Esther 7:1-6 — At the second banquet, Esther boldly exposed Haman's plot before the king."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EST", "chapter": 7, "verseStart": 1, "verseEnd": 6 }
+  },
+  {
+    "id": "w2-c07",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 2,
+    "prompt": {
+      "th": "เปิดดาเนียล 6:22 — ดาเนียลทูลกษัตริย์ดาริอัสว่าใครเป็นผู้ปิดปากสิงโตไว้?",
+      "en": "Open Daniel 6:22 — Whom did Daniel credit with shutting the lions' mouths?"
+    },
+    "options": [
+      { "th": "พระเจ้าทรงส่งทูตสวรรค์มาปิดปากสิงโต", "en": "God sent His angel to shut the lions' mouths" },
+      { "th": "ผู้คุมแอบให้อาหารสิงโตจนอิ่ม", "en": "Guards secretly fed the lions" },
+      { "th": "ดาเนียลใช้คบไฟไล่สิงโต", "en": "Daniel used a torch to scare them" },
+      { "th": "สิงโตแก่และไม่มีแรง", "en": "The lions were too old" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 22 }
+  },
+  {
+    "id": "w3-q01",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในกิจการ 2:42 ผู้เชื่อในคริสตจักรยุคแรกอุทิศตนอยู่กับ 4 สิ่งสำคัญใด?",
+      "en": "In Acts 2:42, to which four practices did the early believers devote themselves?"
+    },
+    "options": [
+      { "th": "คำสอนอัครทูต สามัคคีธรรม หักขนมปัง และอธิษฐาน", "en": "Apostles' teaching, fellowship, breaking of bread, and prayers" },
+      { "th": "การสร้างกำแพง การค้า การแข่งกีฬา และการเดินทาง", "en": "Wall building, trade, athletics, and travel" },
+      { "th": "การเขียนกฎหมาย การเก็บภาษี และดนตรี", "en": "Lawmaking, tax collecting, and music" },
+      { "th": "การอยู่ลำพังและงดพูดกับผู้อื่น", "en": "Isolation and silence" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ACT", "chapter": 2, "verseStart": 42 }
+  },
+  {
+    "id": "w3-q02",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในปัญญาจารย์ 4:9–10 เหตุใดสองคนจึงดีกว่าคนเดียวเมื่อเผชิญความยากลำบาก?",
+      "en": "In Ecclesiastes 4:9-10, why are two better than one?"
+    },
+    "options": [
+      { "th": "เพราะคุยเสียงดังกว่า", "en": "Because they can shout louder" },
+      { "th": "เพราะถ้าคนหนึ่งล้มลง อีกคนจะได้พยุงเพื่อนขึ้นมาได้", "en": "Because if one falls, the other can lift up his fellow" },
+      { "th": "เพราะไม่ต้องทำงานหนักเลย", "en": "Because neither has to work" },
+      { "th": "เพราะได้พักผ่อนมากกว่าสองเท่า", "en": "Because they get double holidays" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "ECC", "chapter": 4, "verseStart": 9, "verseEnd": 10 }
+  },
+  {
+    "id": "w3-q03",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ปัญญาจารย์ 4:12 เปรียบเทียบว่าเชือกสามเกลียวขาดยาก",
+      "en": "Ecclesiastes 4:12 states that a threefold cord is not quickly broken."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ECC", "chapter": 4, "verseStart": 12 }
+  },
+  {
+    "id": "w3-q04",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ก่อนขอลาไปซ่อมกำแพงเยรูซาเล็ม เนหะมีย์รับราชการตำแหน่งใดอยู่ในราชสำนักกษัตริย์อารทาเซอร์ซีส?",
+      "en": "Before returning to rebuild Jerusalem's walls, what role did Nehemiah serve for King Artaxerxes?"
+    },
+    "options": [
+      { "th": "หัวหน้านายทหารม้า", "en": "Commander of cavalry" },
+      { "th": "สถาปนิกหลวง", "en": "Royal architect" },
+      { "th": "พนักงานเชิญถ้วยเสวย", "en": "Cupbearer to the king" },
+      { "th": "โหรประจำราชสำนัก", "en": "Palace astrologer" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "NEH", "chapter": 1, "verseStart": 11 }
+  },
+  {
+    "id": "w3-q05",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เมื่อมีศัตรูข่มขู่จะบุกขัดขวางงานก่อสร้าง เนหะมีย์จัดให้คนงานทำงานอย่างไร?",
+      "en": "When enemies threatened to attack the builders, how did Nehemiah organize the work?"
+    },
+    "options": [
+      { "th": "หยุดก่อสร้างและกลับบ้านทั้งหมด", "en": "Stopped all construction and sent everyone home" },
+      { "th": "จ้างทหารต่างชาติทำแทนทั้งหมด", "en": "Hired foreign mercenaries to build instead" },
+      { "th": "ซ่อมเฉพาะตอนกลางวันปีละครั้ง", "en": "Worked only once a year" },
+      { "th": "มือหนึ่งถือเครื่องมือก่อสร้าง อีกมือหนึ่งถืออาวุธและแบ่งคนเฝ้ายาม", "en": "Each labored with one hand on the work and held a weapon with the other" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "NEH", "chapter": 4, "verseStart": 16, "verseEnd": 18 }
+  },
+  {
+    "id": "w3-q06",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในกิจการ 2:44–45 ผู้เชื่อยุคแรกไม่ยอมแบ่งปันสิ่งของให้กันเลย ต่างคนต่างเก็บไว้เฉพาะของตน",
+      "en": "In Acts 2:44-45, early believers refused to share possessions with one another."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "ACT", "chapter": 2, "verseStart": 44, "verseEnd": 45 }
+  },
+  {
+    "id": "w3-q07",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในวันเพ็นเทคอสต์ (กิจการ 2) มีเหตุการณ์อัศจรรย์ใดเกิดขึ้นกับเหล่าผู้เชื่อ?",
+      "en": "What miraculous event happened to the believers on the Day of Pentecost in Acts 2?"
+    },
+    "options": [
+      { "th": "เปลวไฟประทับอยู่บนแต่ละคนและพูดภาษาต่างๆ ได้ตามพระวิญญาณทรงโปรด", "en": "Tongues as of fire rested on them and they spoke in other languages by the Spirit" },
+      { "th": "ดวงอาทิตย์หยุดนิ่งกลางท้องฟ้า", "en": "The sun stood still for a whole day" },
+      { "th": "น้ำทะเลแยกออกเป็นสองฝั่ง", "en": "The sea parted in two" },
+      { "th": "ผู้เชื่อถูกพายุพัดหายไปจากเมือง", "en": "They were carried away by a whirlwind" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ACT", "chapter": 2, "verseStart": 3, "verseEnd": 4 }
+  },
+  {
+    "id": "w3-q08",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ใครในกิจการ 4:36–37 ที่ได้รับฉายาว่า \"ลูกแห่งการหนุนใจ\" และขายที่นามามอบให้คริสตจักรช่วยผู้ขัดสน?",
+      "en": "Who in Acts 4:36-37 was called 'son of encouragement' and sold a field to help the needy?"
+    },
+    "options": [
+      { "th": "กาเมลิเอล", "en": "Gamaliel" },
+      { "th": "บารนาบัส", "en": "Barnabas" },
+      { "th": "คอร์เนลิอัส", "en": "Cornelius" },
+      { "th": "สเทเฟนัส", "en": "Stephanas" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "ACT", "chapter": 4, "verseStart": 36, "verseEnd": 37 }
+  },
+  {
+    "id": "w3-q09",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เนหะมีย์ซ่อมกำแพงเยรูซาเล็มคนเดียวทั้งหมดโดยไม่ให้ครอบครัวหรือเพื่อนบ้านมีส่วนร่วม",
+      "en": "Nehemiah rebuilt Jerusalem's walls completely by himself without involving any neighbors."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "NEH", "chapter": 3, "verseStart": 1, "verseEnd": 12 }
+  },
+  {
+    "id": "w3-q10",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เนหะมีย์และชาวยิวใช้เวลากี่วันในการซ่อมกำแพงกรุงเยรูซาเล็มจนเสร็จสมบูรณ์?",
+      "en": "In how many days was Jerusalem's wall completed under Nehemiah's leadership?"
+    },
+    "options": [
+      { "th": "เจ็ดวัน", "en": "Seven days" },
+      { "th": "สามร้อยวัน", "en": "Three hundred days" },
+      { "th": "ห้าสิบสองวัน", "en": "Fifty-two days" },
+      { "th": "เจ็ดปี", "en": "Seven years" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "NEH", "chapter": 6, "verseStart": 15 }
+  },
+  {
+    "id": "w3-q11",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในกิจการ 2:41 หลังคำเทศนาของเปโตรในวันเพ็นเทคอสต์ มีผู้รับเชื่อและรับบัพติศมาประมาณกี่คน?",
+      "en": "In Acts 2:41, about how many souls were added after Peter's Pentecost sermon?"
+    },
+    "options": [
+      { "th": "หนึ่งร้อยคน", "en": "One hundred" },
+      { "th": "ห้าร้อยคน", "en": "Five hundred" },
+      { "th": "หนึ่งหมื่นคน", "en": "Ten thousand" },
+      { "th": "สามพันคน", "en": "Three thousand" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "ACT", "chapter": 2, "verseStart": 41 }
+  },
+  {
+    "id": "w3-q12",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในกิจการ 4:32 ผู้เชื่อจำนวนมากมีใจเป็นอันหนึ่งอันเดียวกันและน้ำใจเดียวกัน",
+      "en": "In Acts 4:32, the full number of believers were of one heart and soul."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ACT", "chapter": 4, "verseStart": 32 }
+  },
+  {
+    "id": "w3-q13",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เมื่อเนหะมีย์ได้ข่าวว่ากำแพงเยรูซาเล็มพังทลาย สิ่งแรกที่ท่านทำคืออะไร?",
+      "en": "When Nehemiah heard Jerusalem's walls were broken down, what did he do first?"
+    },
+    "options": [
+      { "th": "ร้องไห้ ไว้ทุกข์ อดอาหาร และอธิษฐานต่อพระเจ้า", "en": "Wept, mourned, fasted, and prayed to the God of heaven" },
+      { "th": "ลาออกจากวังในวันรุ่งขึ้นทันที", "en": "Resigned from the palace the next hour" },
+      { "th": "เขียนจดหมายต่อว่าเพื่อนในเยรูซาเล็ม", "en": "Blamed friends in Jerusalem" },
+      { "th": "จัดขบวนกองทัพไปรบ", "en": "Marched an army right away" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "NEH", "chapter": 1, "verseStart": 4 }
+  },
+  {
+    "id": "w3-q14",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในเนหะมีย์ 2:11–16 เนหะมีย์ออกไปสำรวจกำแพงที่พังทลายในเวลาใดเพื่อเก็บเป็นความลับก่อนปลุกใจประชาชน?",
+      "en": "In Nehemiah 2:11-16, when did Nehemiah inspect the ruined walls before rallying the people?"
+    },
+    "options": [
+      { "th": "ตอนเที่ยงวันพร้อมขบวนดนตรี", "en": "At noon with a parade" },
+      { "th": "ตอนกลางคืนอย่างเงียบๆ", "en": "Quietly by night" },
+      { "th": "ตอนเช้าตรู่ในตลาด", "en": "In the morning market" },
+      { "th": "ไม่เคยไปดูด้วยตนเอง", "en": "He never inspected them himself" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "NEH", "chapter": 2, "verseStart": 12, "verseEnd": 15 }
+  },
+  {
+    "id": "w3-q15",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "สันบาลลัทและโทบียาห์พยายามเยาะเย้ยและทำให้ช่างก่อสร้างของเนหะมีย์ท้อแท้ใจ",
+      "en": "Sanballat and Tobiah mocked and tried to discourage Nehemiah's builders."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "NEH", "chapter": 4, "verseStart": 1, "verseEnd": 3 }
+  },
+  {
+    "id": "w3-q16",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ในเนหะมีย์ 4:14 เนหะมีย์เตือนสติประชาชนที่กลัวศัตรูให้ระลึกถึงผู้ใดเป็นอันดับแรก?",
+      "en": "In Nehemiah 4:14, whom did Nehemiah urge the fearful people to remember?"
+    },
+    "options": [
+      { "th": "กษัตริย์เปอร์เซีย", "en": "The king of Persia" },
+      { "th": "บรรดาแม่ทัพบาบิโลน", "en": "Babylonian generals" },
+      { "th": "องค์พระผู้เป็นเจ้าผู้ยิ่งใหญ่และน่าเกรงขาม", "en": "The Lord, who is great and awesome" },
+      { "th": "ช่างหินจากต่างเมือง", "en": "Foreign stonemasons" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "NEH", "chapter": 4, "verseStart": 14 }
+  },
+  {
+    "id": "w3-q17",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "คริสตจักรยุคแรกในกิจการ 2:46–47 มีบรรยากาศการรวมตัวแบบใดทุกวัน?",
+      "en": "What characterized the daily gatherings of the early church in Acts 2:46-47?"
+    },
+    "options": [
+      { "th": "โต้เถียงกันเรื่องตำแหน่ง", "en": "Arguing over status" },
+      { "th": "แยกกลุ่มตามฐานะการเงิน", "en": "Dividing by wealth" },
+      { "th": "ปิดประตูไม่รับคนใหม่", "en": "Closing doors to newcomers" },
+      { "th": "ร่วมใจในพระวิหาร หักขนมปังตามบ้านด้วยใจยินดี และสรรเสริญพระเจ้า", "en": "Meeting in the temple, breaking bread in homes with gladness, and praising God" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "ACT", "chapter": 2, "verseStart": 46, "verseEnd": 47 }
+  },
+  {
+    "id": "w3-q18",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "ปัญญาจารย์ 4:11 ชี้ว่าคนที่นอนคนเดียวจะอบอุ่นได้ง่ายกว่าสองคน",
+      "en": "Ecclesiastes 4:11 says sleeping alone keeps a person warmer than lying with another."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "ECC", "chapter": 4, "verseStart": 11 }
+  },
+  {
+    "id": "w3-q19",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เมื่อศัตรูพยายามหลอกลวงเนหะมีย์ให้ออกจากงานมาพบกัน ท่านปฏิเสธเพราะกำลังทำงานใหญ่",
+      "en": "When enemies tried to lure Nehemiah away from the wall, he refused because he was doing a great work."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "NEH", "chapter": 6, "verseStart": 3 }
+  },
+  {
+    "id": "w3-q20",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เมื่อกษัตริย์ถามคำขอ เนหะมีย์ปฏิเสธไม่กล้าทูลตอบและไม่ยอมอธิษฐานต่อพระเจ้า",
+      "en": "When the king asked what he requested, Nehemiah walked out without praying to God."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "NEH", "chapter": 2, "verseStart": 4 }
+  },
+  {
+    "id": "w3-c01",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดเนหะมีย์ 2:17–18 — ประชาชนตอบสนองอย่างไรเมื่อเนหะมีย์เล่าถึงพระหัตถ์อันดีของพระเจ้า?",
+      "en": "Open Nehemiah 2:17-18 — How did the people respond when Nehemiah told them of God's good hand?"
+    },
+    "options": [
+      { "th": "ลุกขึ้นตั้งมือแข็งขันลงมือสร้างทันที", "en": "They resolved to rise up and build, strengthening their hands for the good work" },
+      { "th": "ขอเลื่อนงานไปอีกหนึ่งปี", "en": "Asked to postpone for one year" },
+      { "th": "ปฏิเสธไม่ช่วยกัน", "en": "Refused to participate" },
+      { "th": "รื้อประตูเมืองออกเพิ่ม", "en": "Tore down more gates" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "NEH", "chapter": 2, "verseStart": 17, "verseEnd": 18 }
+  },
+  {
+    "id": "w3-c02",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดกิจการ 4:34–35 — เหตุใดในกลุ่มผู้เชื่อจึงไม่มีผู้ใดขัดสนเลย?",
+      "en": "Open Acts 4:34-35 — Why was there not a needy person among the believers?"
+    },
+    "options": [
+      { "th": "เพราะทุกคนได้รับมรดกจากกษัตริย์", "en": "Because the king funded them" },
+      { "th": "เพราะผู้มีที่ดินหรือบ้านเรือนขายนำมาวางและแจกจ่ายตามความจำเป็น", "en": "Owners sold property and distributed to each as any had need" },
+      { "th": "เพราะทุกคนย้ายไปอยู่ต่างแดน", "en": "Because everyone moved abroad" },
+      { "th": "เพราะไม่ต้องใช้เงินซื้ออาหาร", "en": "Because food required no money" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "ACT", "chapter": 4, "verseStart": 34, "verseEnd": 35 }
+  },
+  {
+    "id": "w3-c03",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดปัญญาจารย์ 4:7–8 — ผู้เขียนเตือนว่าการทำงานหนักคนเดียวโดยไม่มีเพื่อนหรือครอบครัวร่วมยินดีด้วยเป็นเรื่องน่าเศร้า",
+      "en": "Open Ecclesiastes 4:7-8 — The writer warns of the loneliness of working endlessly alone with no one to share with."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ECC", "chapter": 4, "verseStart": 7, "verseEnd": 8 }
+  },
+  {
+    "id": "w3-c04",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดเนหะมีย์ 6:15–16 — เมื่อกำแพงสร้างเสร็จใน 52 วัน บรรดาศัตรูรอบข้างตระหนักถึงความจริงข้อใด?",
+      "en": "Open Nehemiah 6:15-16 — When the wall finished in 52 days, what did the surrounding enemies realize?"
+    },
+    "options": [
+      { "th": "ว่าเป็นเพียงความบังเอิญ", "en": "That it was mere luck" },
+      { "th": "ว่าเนหะมีย์ใช้เงินซื้อวัสดุจากกรีก", "en": "That Greek merchants built it" },
+      { "th": "ว่างานนี้สำเร็จได้ด้วยความช่วยเหลือจากพระเจ้าของพวกเขา", "en": "That this work had been accomplished with the help of their God" },
+      { "th": "ว่ากำแพงไม่แข็งแรงพอ", "en": "That the wall was fragile" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "NEH", "chapter": 6, "verseStart": 15, "verseEnd": 16 }
+  },
+  {
+    "id": "w3-c05",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดกิจการ 2:47 — เมื่อคริสตจักรมีสามัคคีธรรมและสรรเสริญพระเจ้าทุกวัน ผลที่เกิดขึ้นคืออะไร?",
+      "en": "Open Acts 2:47 — What happened daily as the believers praised God and had favor with the people?"
+    },
+    "options": [
+      { "th": "จำนวนผู้เชื่อลดลงครึ่งหนึ่ง", "en": "The community shrank by half" },
+      { "th": "ประชาชนห้ามไม่ให้พูดเรื่องพระเยซู", "en": "The city praised silence" },
+      { "th": "พระวิหารปิดประตูถาวร", "en": "The temple closed permanently" },
+      { "th": "องค์พระผู้เป็นเจ้าทรงเพิ่มจำนวนผู้ที่กำลังจะรอดเข้ามาทุกวัน", "en": "The Lord added to their number day by day those who were being saved" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "ACT", "chapter": 2, "verseStart": 47 }
+  },
+  {
+    "id": "w3-c06",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดเนหะมีย์ 4:6 — สาเหตุที่สร้างกำแพงขึ้นได้ถึงครึ่งหนึ่งเร็วมากเพราะประชาชนมีใจทำงานร่วมกัน",
+      "en": "Open Nehemiah 4:6 — The wall reached half its height because the people had a mind to work together."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "NEH", "chapter": 4, "verseStart": 6 }
+  },
+  {
+    "id": "w3-c07",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 3,
+    "prompt": {
+      "th": "เปิดเนหะมีย์ 4:20 — เนหะมีย์นัดหมายว่าเมื่อได้ยินเสียงแตรดังขึ้นจากจุดใด ให้ทุกคนรีบมารวมตัวกันเพื่อสิ่งใด?",
+      "en": "Open Nehemiah 4:20 — When the trumpet sounded at any spot, why were the builders to rally there?"
+    },
+    "options": [
+      { "th": "รวมพลังกันเพราะพระเจ้าของเราจะทรงสู้รบเพื่อเรา", "en": "Rally together, knowing our God will fight for us" },
+      { "th": "แยกย้ายกันหนีกลับบาบิโลน", "en": "Scatter back to Babylon" },
+      { "th": "หยุดงานไปรับประทานอาหาร", "en": "Break early for dinner" },
+      { "th": "นับคะแนนว่าใครสร้างเร็วกว่า", "en": "Score who built faster" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "NEH", "chapter": 4, "verseStart": 20 }
+  },
+  {
+    "id": "w4-q01",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ใน 1 ทิโมธี 4:12 เปาโลหนุนใจคนหนุ่มสาวไม่ให้คนดูหมิ่นวัยหนุ่ม แต่ให้เป็นแบบอย่างในด้านใด?",
+      "en": "In 1 Timothy 4:12, Paul urges young believers to set an example in which areas?"
+    },
+    "options": [
+      { "th": "คำพูด ความประพฤติ ความรัก ความเชื่อ และความบริสุทธิ์", "en": "Speech, conduct, love, faith, and purity" },
+      { "th": "ฐานะการเงิน เสื้อผ้า และความดัง", "en": "Wealth, fashion, and popularity" },
+      { "th": "การถกเถียงเอาชนะผู้ใหญ่", "en": "Debating elders to win arguments" },
+      { "th": "การเก็บตัวเงียบไม่รับใช้ใคร", "en": "Staying quiet and inactive" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1TI", "chapter": 4, "verseStart": 12 }
+  },
+  {
+    "id": "w4-q02",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "พระกิตติคุณมาระโกเน้นนำเสนอพระเยซูในบทบาทใดเป็นหลักผ่านการกระทำที่ฉับไว?",
+      "en": "How does the Gospel of Mark primarily portray Jesus through its fast-paced narrative?"
+    },
+    "options": [
+      { "th": "ผู้ปกครองอาณาจักรโรมัน", "en": "As a Roman magistrate" },
+      { "th": "ผู้รับใช้ที่ทรงฤทธิ์และผู้ทรงพลีพระชนม์", "en": "As the Servant of action who came to serve and give His life" },
+      { "th": "นักธุรกิจผู้มั่งคั่ง", "en": "As a wealthy merchant" },
+      { "th": "ผู้วิพากษ์วิจารณ์การเมือง", "en": "As a political debater" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "MRK", "chapter": 10, "verseStart": 45 }
+  },
+  {
+    "id": "w4-q03",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "พระกิตติคุณมาระโกเป็นพระกิตติคุณที่ยาวที่สุดในบรรดา 4 พระกิตติคุณ",
+      "en": "The Gospel of Mark is the longest of the four New Testament Gospels."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "MRK", "chapter": 1, "verseStart": 1 }
+  },
+  {
+    "id": "w4-q04",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ในมาระโก 2:3–5 เพื่อน 4 คนช่วยคนง่อยเข้าพบพระเยซูที่บ้านแน่นขนัดด้วยวิธีใด?",
+      "en": "In Mark 2:3-5, how did four friends bring a paralyzed man to Jesus through a crowded house?"
+    },
+    "options": [
+      { "th": "ขอรอจนถึงสัปดาห์ถัดไป", "en": "Waited until the next week" },
+      { "th": "ขุดอุโมงค์ใต้ดิน", "en": "Dug a tunnel underground" },
+      { "th": "รื้อเปิดหลังคาแล้วหย่อนแคร่ลงมาตรงหน้าพระเยซู", "en": "Uncovered the roof and lowered the mat right in front of Jesus" },
+      { "th": "ตะโกนถามจากนอกรั้ว", "en": "Shouted from outside the gate" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "MRK", "chapter": 2, "verseStart": 3, "verseEnd": 5 }
+  },
+  {
+    "id": "w4-q05",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปาโล (เซาโล) กำลังเดินทางไปยังเมืองใดเมื่อได้พบแสงสว่างและพระสุรเสียงของพระเยซูในกิจการ 9?",
+      "en": "To which city was Saul traveling when he encountered Jesus on the road in Acts 9?"
+    },
+    "options": [
+      { "th": "กรุงโรม", "en": "Rome" },
+      { "th": "เมืองเอเฟซัส", "en": "Ephesus" },
+      { "th": "เมืองเบธเลเฮม", "en": "Bethlehem" },
+      { "th": "เมืองดามัสกัส", "en": "Damascus" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "ACT", "chapter": 9, "verseStart": 3, "verseEnd": 6 }
+  },
+  {
+    "id": "w4-q06",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "นางรูธตัดสินใจทิ้งแม่สามีนาโอมีกลับบ้านเกิดเมื่อพบความลำบาก",
+      "en": "Ruth abandoned her mother-in-law Naomi and returned home when hardship hit."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "RUT", "chapter": 1, "verseStart": 16 }
+  },
+  {
+    "id": "w4-q07",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เมื่อนางรูธย้ายมาเบธเลเฮมกับนาโอมี เธอออกไปทำงานใดเพื่อเลี้ยงดูทั้งสองคน?",
+      "en": "When Ruth arrived in Bethlehem with Naomi, how did she work to provide food?"
+    },
+    "options": [
+      { "th": "ไปเก็บข้าวตกตามหลังคนเกี่ยวในนา", "en": "Gleaning leftover grain in the fields" },
+      { "th": "เปิดร้านขายเครื่องเทศ", "en": "Opening a spice shop" },
+      { "th": "ทำงานเป็นล่ามในวัง", "en": "Working as a court translator" },
+      { "th": "จับปลาในทะเลสาบ", "en": "Fishing on the lake" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "RUT", "chapter": 2, "verseStart": 2, "verseEnd": 3 }
+  },
+  {
+    "id": "w4-q08",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เจ้าของนาผู้ใจดีในเบธเลเฮมที่คอยคุ้มครองและช่วยเหลือนางรูธและนาโอมีชื่อว่าอะไร?",
+      "en": "Who was the kind landowner in Bethlehem who protected and redeemed Ruth and Naomi?"
+    },
+    "options": [
+      { "th": "ซาอูล", "en": "Saul" },
+      { "th": "โบอาส", "en": "Boaz" },
+      { "th": "เอลีเมเลค", "en": "Elimelech" },
+      { "th": "คิเลโอน", "en": "Chilion" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "RUT", "chapter": 2, "verseStart": 8, "verseEnd": 9 }
+  },
+  {
+    "id": "w4-q09",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "พระเจ้าทรงส่งอานาเนียผู้เป็นสาวกในดามัสกัสให้ไปวางมือและต้อนรับเซาโลแม้จะเคยกลัวกิตติศัพท์ของเขามาก่อน",
+      "en": "God sent Ananias in Damascus to pray for and welcome Saul despite Ananias's initial fear."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ACT", "chapter": 9, "verseStart": 10, "verseEnd": 17 }
+  },
+  {
+    "id": "w4-q10",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ในมาระโก 6:38–41 พระเยซูทรงใช้ขนมปังและปลากี่ชิ้นเลี้ยงฝูงชนผู้ชายห้าพันคน?",
+      "en": "In Mark 6:38-41, how many loaves and fish did Jesus use to feed five thousand men?"
+    },
+    "options": [
+      { "th": "ขนมปัง 1 ก้อน ปลา 1 ตัว", "en": "1 loaf and 1 fish" },
+      { "th": "ขนมปัง 7 ก้อน ปลา 7 ตัว", "en": "7 loaves and 7 fish" },
+      { "th": "ขนมปัง 5 ก้อน ปลา 2 ตัว", "en": "5 loaves and 2 fish" },
+      { "th": "ขนมปัง 12 ก้อน ไม่มีปลา", "en": "12 loaves and no fish" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "MRK", "chapter": 6, "verseStart": 38, "verseEnd": 41 }
+  },
+  {
+    "id": "w4-q11",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ในมาระโก 4:39 พระเยซูทรงห้ามพายุใหญ่กลางทะเลสาบด้วยพระดำรัสใด?",
+      "en": "In Mark 4:39, what did Jesus speak to calm the raging storm on the sea?"
+    },
+    "options": [
+      { "th": "ให้ทุกคนพายเรือกลับฝั่งเร็วๆ", "en": "Row faster back to shore" },
+      { "th": "ให้โยนสัมภาระลงทะเล", "en": "Throw the cargo overboard" },
+      { "th": "ให้รอจนเช้าพรุ่งนี้", "en": "Wait until morning" },
+      { "th": "จงสงบเงียบเสียเถิด", "en": "Peace! Be still!" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "MRK", "chapter": 4, "verseStart": 39 }
+  },
+  {
+    "id": "w4-q12",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "นางรูธกลายเป็นย่าทวดของกษัตริย์ดาวิดในลำดับวงศ์ตระกูลพระเมสสิยาห์",
+      "en": "Ruth became the great-grandmother of King David in the lineage of the Messiah."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "RUT", "chapter": 4, "verseStart": 17, "verseEnd": 22 }
+  },
+  {
+    "id": "w4-q13",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ใน 1 ทิโมธี 4:14–16 เปาโลเตือนทิโมธีอย่าละเลยสิ่งใดที่ได้รับมอบไว้?",
+      "en": "In 1 Timothy 4:14-16, what did Paul tell Timothy not to neglect?"
+    },
+    "options": [
+      { "th": "ของประทานฝ่ายวิญญาณและการใส่ใจตนเองและคำสอน", "en": "His spiritual gift, watching his life and teaching closely" },
+      { "th": "การสะสมเครื่องประดับ", "en": "Collecting silver ornaments" },
+      { "th": "การย้ายไปอยู่ทะเลทราย", "en": "Moving into the desert" },
+      { "th": "การงดคุยกับคนรุ่นใหม่", "en": "Avoiding young people" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1TI", "chapter": 4, "verseStart": 14, "verseEnd": 16 }
+  },
+  {
+    "id": "w4-q14",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "หลังพบพระเยซูบนถนนไปดามัสกัส เซาโลมองไม่เห็นเป็นเวลากี่วันก่อนอานาเนียมาอธิษฐานให้?",
+      "en": "For how many days was Saul without sight in Damascus before Ananias prayed for him?"
+    },
+    "options": [
+      { "th": "หนึ่งวัน", "en": "One day" },
+      { "th": "สามวัน", "en": "Three days" },
+      { "th": "เจ็ดวัน", "en": "Seven days" },
+      { "th": "สิบสี่วัน", "en": "Fourteen days" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "ACT", "chapter": 9, "verseStart": 9 }
+  },
+  {
+    "id": "w4-q15",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "หลังรับการรักษาและรับบัพติศมา เซาโลก็เริ่มประกาศเรื่องพระเยซูในธรรมศาลาทันที",
+      "en": "Immediately after regaining sight and being baptized, Saul proclaimed Jesus in the synagogues."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ACT", "chapter": 9, "verseStart": 20 }
+  },
+  {
+    "id": "w4-q16",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ในมาระโก 12:41–44 หญิงม่ายยากจนถวายเหรียญเล็กน้อยสองอัน แต่พระเยซูตรัสว่าเธอถวายมากกว่าทุกคนเพราะเหตุใด?",
+      "en": "In Mark 12:41-44, why did Jesus say the poor widow gave more than all the rich donors?"
+    },
+    "options": [
+      { "th": "เพราะเหรียญของเธอทำจากทองคำ", "en": "Because her coins were solid gold" },
+      { "th": "เพราะเธอถวายเป็นคนแรก", "en": "Because she arrived first" },
+      { "th": "เพราะเธอถวายหมดทั้งชีวิตที่ขาดแคลน ขณะที่คนอื่นถวายแค่ส่วนเหลือ", "en": "Because out of her poverty she put in everything she had to live on" },
+      { "th": "เพราะปุโรหิตนับผิด", "en": "Because the priests miscounted" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "MRK", "chapter": 12, "verseStart": 43, "verseEnd": 44 }
+  },
+  {
+    "id": "w4-q17",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ในมาระโก 1:16–18 เมื่อพระเยซูทรงเรียกซีโมนและอันดรูว์ที่เป็นชาวประมง ทั้งสองตอบสนองอย่างไร?",
+      "en": "In Mark 1:16-18, how did Simon and Andrew respond when Jesus called them to follow Him?"
+    },
+    "options": [
+      { "th": "ขอเวลาคิดอีกหนึ่งปี", "en": "Asked for a year to think" },
+      { "th": "ขอขายเรือให้ได้ราคาสูงก่อน", "en": "Waited to sell their fleet" },
+      { "th": "ปฏิเสธเพราะงานจับปลากำลังดี", "en": "Refused because fishing was busy" },
+      { "th": "ละทิ้งอวนตามพระองค์ไปทันที", "en": "Immediately left their nets and followed Him" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "MRK", "chapter": 1, "verseStart": 17, "verseEnd": 18 }
+  },
+  {
+    "id": "w4-q18",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "บารนาบัสช่วยพาเซาโลมาแนะนำให้เหล่าอัครทูตในเยรูซาเล็มรู้จักเมื่อหลายคนยังสงสัยอยู่",
+      "en": "Barnabas brought Saul to the apostles in Jerusalem and vouched for him when others were afraid."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "ACT", "chapter": 9, "verseStart": 27 }
+  },
+  {
+    "id": "w4-q19",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "พระเยซูทรงส่งสาวกออกไปรับใช้ในมาระโก 6:7 เพียงคนเดียวลำพังเพื่อจะได้ประหยัดเวลา",
+      "en": "In Mark 6:7, Jesus sent the twelve out completely alone one by one."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "MRK", "chapter": 6, "verseStart": 7 }
+  },
+  {
+    "id": "w4-q20",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "ในมาระโก 10:45 พระเยซูตรัสว่าบุตรมนุษย์มิได้มาเพื่อรับการปรนนิบัติ แต่มาเพื่อปรนนิบัติผู้อื่น",
+      "en": "In Mark 10:45, Jesus declared the Son of Man came not to be served, but to serve."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "MRK", "chapter": 10, "verseStart": 45 }
+  },
+  {
+    "id": "w4-c01",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิดนางรูธ 1:16 — นางรูธกล่าวคำมั่นสัญญาต่อนาโอมีว่าจะร่วมทางกันอย่างไร?",
+      "en": "Open Ruth 1:16 — What faithful pledge did Ruth make to Naomi?"
+    },
+    "options": [
+      { "th": "แม่ไปไหนลูกจะไปด้วย ชนชาติของแม่จะเป็นชนชาติของลูก และพระเจ้าของแม่จะเป็นพระเจ้าของลูก", "en": "Where you go I will go; your people will be my people, and your God my God" },
+      { "th": "ลูกจะส่งเงินมาให้จากโมอับ", "en": "I will send help from Moab" },
+      { "th": "เราจะเจอกันปีละครั้งในเทศกาล", "en": "We will meet once a year" },
+      { "th": "แม่ควรเดินทางไปเบธเลเฮมก่อน", "en": "Travel ahead to Bethlehem alone" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "RUT", "chapter": 1, "verseStart": 16 }
+  },
+  {
+    "id": "w4-c02",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิด 1 ทิโมธี 4:7–8 — เปาโลสอนว่าสิ่งใดมีประโยชน์รอบด้านทั้งชีวิตปัจจุบันและชีวิตหน้า ยิ่งกว่าการฝึกกาย?",
+      "en": "Open 1 Timothy 4:7-8 — While bodily training has some value, what holds promise for both this life and the life to come?"
+    },
+    "options": [
+      { "th": "การวิ่งมาราธอน", "en": "Marathon running" },
+      { "th": "การฝึกตนในทางธรรมและยำเกรงพระเจ้า", "en": "Training yourself for godliness" },
+      { "th": "การสะสมเหรียญรางวัล", "en": "Collecting medals" },
+      { "th": "การโต้แย้งเรื่องตำนาน", "en": "Debating myths" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "1TI", "chapter": 4, "verseStart": 7, "verseEnd": 8 }
+  },
+  {
+    "id": "w4-c03",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิดมาระโก 12:30–31 — พระบัญญัติสำคัญที่สุดคือการรักพระเจ้าสุดจิตใจ และรักเพื่อนบ้านเหมือนรักตนเอง",
+      "en": "Open Mark 12:30-31 — The greatest commandments call us to love God wholeheartedly and love our neighbor as ourselves."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "MRK", "chapter": 12, "verseStart": 30, "verseEnd": 31 }
+  },
+  {
+    "id": "w4-c04",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิดกิจการ 9:15 — พระเจ้าทรงตรัสกับอานาเนียว่าพระองค์ทรงเลือกเซาโลไว้เป็นภาชนะเพื่อภารกิจใด?",
+      "en": "Open Acts 9:15 — For what mission did the Lord call Saul a chosen instrument?"
+    },
+    "options": [
+      { "th": "ให้เก็บตัวเงียบตลอดชีวิต", "en": "To remain hidden for life" },
+      { "th": "ให้เป็นเจ้าเมืองดามัสกัส", "en": "To govern Damascus" },
+      { "th": "ให้นำพระนามพระองค์ไปยังต่างชาติ กษัตริย์ และชนชาติอิสราเอล", "en": "To carry His name before Gentiles, kings, and the children of Israel" },
+      { "th": "ให้สร้างเรือเดินสมุทร", "en": "To build merchant ships" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "ACT", "chapter": 9, "verseStart": 15 }
+  },
+  {
+    "id": "w4-c05",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิดมาระโก 9:35 — พระเยซูทรงสอนว่าผู้ใดอยากเป็นใหญ่ที่สุดจะต้องวางตัวอย่างไร?",
+      "en": "Open Mark 9:35 — How did Jesus define greatness among His followers?"
+    },
+    "options": [
+      { "th": "นั่งเก้าอี้แถวหน้าเสมอ", "en": "Always sit in the front row" },
+      { "th": "สะสมลูกน้องให้มากที่สุด", "en": "Gather the most attendants" },
+      { "th": "หลีกเลี่ยงงานหนักทุกชนิด", "en": "Avoid lowly tasks" },
+      { "th": "เป็นคนสุดท้ายและเป็นผู้รับใช้คนทั้งปวง", "en": "Be last of all and servant of all" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "MRK", "chapter": 9, "verseStart": 35 }
+  },
+  {
+    "id": "w4-c06",
+    "type": "DAILY_CIPHER",
+    "format": "TRUE_FALSE",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิดนางรูธ 2:15–16 — โบอาสสั่งคนงานให้แกล้งด่าว่านางรูธเพื่อทดสอบความอดทนของเธอ",
+      "en": "Open Ruth 2:15-16 — Boaz ordered his workers to insult Ruth to test her patience."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "RUT", "chapter": 2, "verseStart": 15, "verseEnd": 16 }
+  },
+  {
+    "id": "w4-c07",
+    "type": "DAILY_CIPHER",
+    "format": "MCQ_4",
+    "weekNumber": 4,
+    "prompt": {
+      "th": "เปิด 1 ทิโมธี 4:13 — เปาโลกำชับให้ทิโมธีเอาใจใส่อ่าน หนุนใจ และทำสิ่งใดในที่ประชุมคริสตจักร?",
+      "en": "Open 1 Timothy 4:13 — What three public ministries did Paul urge Timothy to devote himself to?"
+    },
+    "options": [
+      { "th": "อ่านพระคัมภีร์ให้ฟัง การตักเตือนหนุนใจ และการสั่งสอน", "en": "Public reading of Scripture, exhortation, and teaching" },
+      { "th": "จัดโต๊ะอาหารและบัญชีเท่านั้น", "en": "Accounts and banquet seating only" },
+      { "th": "แข่งขับร้องประสานเสียง", "en": "Choir competitions" },
+      { "th": "สร้างอนุสาวรีย์หิน", "en": "Carving stone monuments" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "1TI", "chapter": 4, "verseStart": 13 }
+  },
+  {
+    "id": "ev-q01",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": null,
+    "prompt": {
+      "th": "ในปฐมกาล 1 พระเจ้าทรงสร้างสิ่งใดในวันแรกเมื่อตรัสว่า \"จงเกิดความสว่าง\"?",
+      "en": "In Genesis 1, what did God create on the first day when He spoke?"
+    },
+    "options": [
+      { "th": "ความสว่าง", "en": "Light" },
+      { "th": "ฝูงปลาในทะเล", "en": "Sea creatures" },
+      { "th": "นกในอากาศ", "en": "Birds of the air" },
+      { "th": "ต้นไม้และผลไม้", "en": "Fruit trees" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "GEN", "chapter": 1, "verseStart": 3, "verseEnd": 5 }
+  },
+  {
+    "id": "ev-q02",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": null,
+    "prompt": {
+      "th": "พระเจ้าทรงประทานหมายสำคัญใดบนท้องฟ้าหลังน้ำท่วมโลกแก่โนอาห์ว่าเป็นการทรงสัญญาว่าจะไม่ทำลายโลกด้วยน้ำท่วมอีก?",
+      "en": "What sign in the clouds did God set after the flood as His covenant promise to Noah?"
+    },
+    "options": [
+      { "th": "ดาวหางสีทอง", "en": "A golden comet" },
+      { "th": "รุ้งกินน้ำ", "en": "A rainbow" },
+      { "th": "สุริยุปราคา", "en": "A solar eclipse" },
+      { "th": "ก้อนเมฆรูปเรือ", "en": "An ark-shaped cloud" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "GEN", "chapter": 9, "verseStart": 13 }
+  },
+  {
+    "id": "ev-q03",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": null,
+    "prompt": {
+      "th": "โมเสสยื่นมือออกเหนือทะเลใดเมื่อพระเจ้าทรงแยกน้ำให้ชนชาติอิสราเอลเดินข้ามบนดินแห้ง?",
+      "en": "Over which sea did Moses stretch out his hand as God divided the waters for Israel?"
+    },
+    "options": [
+      { "th": "ทะเลเมดิเตอร์เรเนียน", "en": "The Mediterranean Sea" },
+      { "th": "ทะเลกาลิลี", "en": "The Sea of Galilee" },
+      { "th": "ทะเลแดง", "en": "The Red Sea" },
+      { "th": "ทะเลตาย", "en": "The Dead Sea" }
+    ],
+    "correctIndex": 2,
+    "scriptureRef": { "bookId": "EXO", "chapter": 14, "verseStart": 21 }
+  },
+  {
+    "id": "ev-q04",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": null,
+    "prompt": {
+      "th": "ผู้เผยพระวจนะเอลียาห์อธิษฐานขอไฟจากฟ้าบนภูเขาใดต่อหน้าผู้พยากรณ์ของพระบาอัล?",
+      "en": "On which mountain did Elijah pray for fire from heaven before the prophets of Baal?"
+    },
+    "options": [
+      { "th": "ภูเขาซีนาย", "en": "Mount Sinai" },
+      { "th": "ภูเขามะกอกเทศ", "en": "Mount of Olives" },
+      { "th": "ภูเขาเฮอร์โมน", "en": "Mount Hermon" },
+      { "th": "ภูเขาคารเมล", "en": "Mount Carmel" }
+    ],
+    "correctIndex": 3,
+    "scriptureRef": { "bookId": "1KI", "chapter": 18, "verseStart": 19, "verseEnd": 38 }
+  },
+  {
+    "id": "ev-q05",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": null,
+    "prompt": {
+      "th": "ในฟีลิปปี 4:13 เปาโลยืนยันว่าตนสามารถทำทุกสิ่งได้โดยทางผู้ใดผู้ทรงเสริมกำลัง?",
+      "en": "In Philippians 4:13, through whom can Paul do all things?"
+    },
+    "options": [
+      { "th": "โดยพระองค์ผู้ทรงเสริมกำลังข้าพเจ้า", "en": "Through Him who strengthens me" },
+      { "th": "โดยกองทัพแห่งเอเฟซัส", "en": "Through the army of Ephesus" },
+      { "th": "โดยความสามารถส่วนตัว", "en": "Through willpower alone" },
+      { "th": "โดยโชคชะตา", "en": "Through good fortune" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "PHP", "chapter": 4, "verseStart": 13 }
+  },
+  {
+    "id": "ev-q06",
+    "type": "QUIZ_CLASH",
+    "format": "MCQ_4",
+    "weekNumber": null,
+    "prompt": {
+      "th": "ทูตสวรรค์องค์ใดมาแจ้งข่าวแก่หญิงพรหมจารีมารีย์ว่าเธอจะได้เป็นมารดาของพระเยซูในลูกา 1?",
+      "en": "Which angel announced to Mary in Luke 1 that she would bear Jesus?"
+    },
+    "options": [
+      { "th": "มีคาเอล", "en": "Michael" },
+      { "th": "กาเบรียล", "en": "Gabriel" },
+      { "th": "ราฟาเอล", "en": "Raphael" },
+      { "th": "อุรีเอล", "en": "Uriel" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "LUK", "chapter": 1, "verseStart": 26, "verseEnd": 38 }
+  },
+  {
+    "id": "ev-q07",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": null,
+    "prompt": {
+      "th": "พี่น้องของโยเซฟขายเขาไปยังอียิปต์ แต่ต่อมาพระเจ้าทรงเปลี่ยนเรื่องร้ายนั้นให้เป็นการช่วยชีวิตผู้คนมากมาย",
+      "en": "Joseph's brothers sold him into Egypt, yet God used it for good to save many lives."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "GEN", "chapter": 50, "verseStart": 20 }
+  },
+  {
+    "id": "ev-q08",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": null,
+    "prompt": {
+      "th": "พระเจ้าทรงประทานบัญญัติ 10 ประการแก่โมเสสบนภูเขาซีนาย",
+      "en": "God gave the Ten Commandments to Moses at Mount Sinai."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "EXO", "chapter": 20, "verseStart": 1, "verseEnd": 17 }
+  },
+  {
+    "id": "ev-q09",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": null,
+    "prompt": {
+      "th": "อับราฮัมปฏิเสธไม่ยอมออกจากบ้านเกิดในเมืองฮารานเมื่อพระเจ้าทรงเรียกเขา",
+      "en": "Abraham refused to leave Haran when God called him to go to a new land."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "GEN", "chapter": 12, "verseStart": 1, "verseEnd": 4 }
+  },
+  {
+    "id": "ev-q10",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": null,
+    "prompt": {
+      "th": "พระเยซูทรงเรียกเปโตรว่า \"ศิลา\" หลังจากเปโตรทูลตอบว่าพระเยซูทรงเป็นพระคริสต์พระบุตรของพระเจ้า",
+      "en": "Jesus called Peter 'rock' after Peter confessed Jesus is the Christ, the Son of the living God."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "MAT", "chapter": 16, "verseStart": 16, "verseEnd": 18 }
+  },
+  {
+    "id": "ev-q11",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": null,
+    "prompt": {
+      "th": "คำเทศนาบนภูเขาของพระเยซูบันทึกอยู่ในหนังสือมาระโกบทที่ 5–7",
+      "en": "Jesus' Sermon on the Mount is recorded in Mark chapters 5-7."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 1,
+    "scriptureRef": { "bookId": "MAT", "chapter": 5, "verseStart": 1, "verseEnd": 12 }
+  },
+  {
+    "id": "ev-q12",
+    "type": "QUIZ_CLASH",
+    "format": "TRUE_FALSE",
+    "weekNumber": null,
+    "prompt": {
+      "th": "มารีย์ทูลตอบทูตสวรรค์อย่างถ่อมใจว่าเธอเป็นผู้รับใช้ขององค์พระผู้เป็นเจ้า ขอให้เป็นไปตามพระวจนะ",
+      "en": "Mary humbly replied to the angel that she was the Lord's servant, ready for His word."
+    },
+    "options": [
+      { "th": "จริง", "en": "True" },
+      { "th": "เท็จ", "en": "False" }
+    ],
+    "correctIndex": 0,
+    "scriptureRef": { "bookId": "LUK", "chapter": 1, "verseStart": 38 }
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "name": "bible-adventure-game-1",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:unit": "vitest run --project unit",
+    "test:int": "vitest run --project int",
+    "test:e2e": "playwright test",
+    "db:up": "docker compose -f docker-compose.test.yml up -d",
+    "db:down": "docker compose -f docker-compose.test.yml down -v",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/server/db/seed.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "next": "15.5.29",
+    "postgres": "^3.4.5",
+    "qrcode": "^1.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.0",
+    "@playwright/test": "^1.50.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.13.4",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^16.4.7",
+    "drizzle-kit": "0.31.11",
+    "eslint": "^9.21.0",
+    "eslint-config-next": "15.5.29",
+    "jsdom": "^26.0.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "appTitle": "Bible Adventure — Sanctuary Core",
+  "navIsland": "เกาะคริสตจักร",
+  "navArena": "สนามประลอง",
+  "navCipher": "รหัสพระคัมภีร์",
+  "navDeck": "จัดเด็ค",
+  "lampOilLabel": "น้ำมันตะเกียง",
+  "sanctuaryAtHome": "เล่นที่บ้าน",
+  "sanctuaryOpen": "เปิดเช็คอินที่โบสถ์",
+  "worshipLockTitle": "กำลังนมัสการและฟังเทศนา",
+  "worshipLockDesc": "ระบบพักการแข่งขันชั่วคราวเพื่อให้ทุกคนโฟกัสกับพระเจ้า",
+  "sabbathRestTitle": "มาสคอตพักซะบาโตแล้ว",
+  "sabbathRestDesc": "โควตาวันนี้ครบแล้ว ชวนเปิดพระคัมภีร์เล่มจริงหรือคุยกับเพื่อนที่โบสถ์",
+  "bibleVersionLabel": "เวอร์ชันพระคัมภีร์",
+  "bibleVersionLoading": "กำลังโหลดชุดชื่อพระธรรม...",
+  "bibleVersionError": "โหลดเวอร์ชันใหม่ไม่สำเร็จ ใช้ชุดเดิมชั่วคราว",
+  "pdpaConsentLabel": "ผู้ปกครองรับทราบและยินยอมให้ใช้งาน Pilot สำหรับอายุต่ำกว่า 20 ปี"
+}

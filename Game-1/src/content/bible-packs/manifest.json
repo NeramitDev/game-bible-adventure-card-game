@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "th": "TH1971",
+    "en": "ESV"
+  },
+  "versions": [
+    {
+      "code": "TH1971",
+      "locale": "th",
+      "label": "พระคริสตธรรมคัมภีร์ ฉบับ 1971 (ค่าเริ่มต้นไทย)",
+      "shortLabel": "TH 1971"
+    },
+    {
+      "code": "THSV11",
+      "locale": "th",
+      "label": "พระคริสตธรรมคัมภีร์ ฉบับมาตรฐาน 2011",
+      "shortLabel": "THSV11"
+    },
+    {
+      "code": "ESV",
+      "locale": "en",
+      "label": "English Standard Version (Default EN)",
+      "shortLabel": "ESV"
+    },
+    {
+      "code": "NIV",
+      "locale": "en",
+      "label": "New International Version",
+      "shortLabel": "NIV"
+    }
+  ]
+}

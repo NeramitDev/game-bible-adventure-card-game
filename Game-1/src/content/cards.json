@@ -1,0 +1,248 @@
+[
+  {
+    "id": "david",
+    "name": { "th": "ดาวิด", "en": "David" },
+    "isStarter": true,
+    "cost": 2,
+    "baseAtk": 2,
+    "baseHp": 2,
+    "awakenedAtk": 3,
+    "awakenedHp": 2,
+    "keyword": "Battlecry",
+    "baseDesc": {
+      "th": "ทำ 2 ดาเมจหากบอสหรือเป้าหมายมี ATK >= 4",
+      "en": "Deal 2 dmg if Boss/target ATK >= 4 (Giant Slayer)."
+    },
+    "awakenedDesc": {
+      "th": "ทำ 3 ดาเมจหากบอสหรือเป้าหมายมี ATK >= 4",
+      "en": "Deal 3 dmg if Boss/target ATK >= 4 (Giant Slayer)."
+    },
+    "scriptureRef": { "bookId": "1SA", "chapter": 17, "verseStart": 45, "verseEnd": 50 }
+  },
+  {
+    "id": "esther",
+    "name": { "th": "เอสเธอร์", "en": "Esther" },
+    "isStarter": true,
+    "cost": 3,
+    "baseAtk": 1,
+    "baseHp": 4,
+    "awakenedAtk": 2,
+    "awakenedHp": 5,
+    "keyword": "Shield",
+    "baseDesc": {
+      "th": "มอบ Shield ให้การ์ดฝ่ายเราอีก 1 ใบ",
+      "en": "Give another friendly card Shield."
+    },
+    "awakenedDesc": {
+      "th": "มอบ Shield ทั้งบอร์ด และกัน Combo ขาดใน Quiz ถัดไป 1 ครั้ง",
+      "en": "Give Shield to all allies + protect Combo on 1 missed Quiz next turn."
+    },
+    "awakenedQuizBuff": "SECOND_CHANCE",
+    "scriptureRef": { "bookId": "EST", "chapter": 4, "verseStart": 14, "verseEnd": 16 }
+  },
+  {
+    "id": "daniel",
+    "name": { "th": "ดาเนียล", "en": "Daniel" },
+    "isStarter": true,
+    "cost": 3,
+    "baseAtk": 2,
+    "baseHp": 3,
+    "awakenedAtk": 3,
+    "awakenedHp": 4,
+    "keyword": "Inspire",
+    "baseDesc": {
+      "th": "ถ้า Combo >= 2 ได้ +2/+2 และตัดตัวเลือกผิด 2 ข้อใน Quiz ถัดไป",
+      "en": "If Combo >= 2, gain +2/+2; Battlecry: 50/50 Discernment next Quiz."
+    },
+    "awakenedDesc": {
+      "th": "Combo >= 1 ได้ +2/+2 และตัดตัวเลือกผิด 2 ข้อใน Quiz ถัดไป",
+      "en": "Combo >= 1 triggers +2/+2 and grants 50/50 Discernment next Quiz."
+    },
+    "baseQuizBuff": "ELIMINATE_TWO",
+    "awakenedQuizBuff": "ELIMINATE_TWO",
+    "scriptureRef": { "bookId": "DAN", "chapter": 6, "verseStart": 10, "verseEnd": 22 }
+  },
+  {
+    "id": "peter",
+    "name": { "th": "เปโตร", "en": "Peter" },
+    "isStarter": true,
+    "cost": 2,
+    "baseAtk": 2,
+    "baseHp": 3,
+    "awakenedAtk": 3,
+    "awakenedHp": 4,
+    "keyword": "Taunt",
+    "baseDesc": {
+      "th": "บอสต้องโจมตีเปโตรก่อน",
+      "en": "Boss must attack Peter first."
+    },
+    "awakenedDesc": {
+      "th": "รับ Shield ทันทีเมื่อ Hero แปลงร่าง Transform",
+      "en": "Gains Shield whenever your Hero Transforms."
+    },
+    "scriptureRef": { "bookId": "MAT", "chapter": 16, "verseStart": 18 }
+  },
+  {
+    "id": "paul",
+    "name": { "th": "เปาโล", "en": "Paul" },
+    "isStarter": false,
+    "cost": 4,
+    "baseAtk": 3,
+    "baseHp": 4,
+    "awakenedAtk": 4,
+    "awakenedHp": 5,
+    "keyword": "Inspire",
+    "baseDesc": {
+      "th": "ท้ายเทิร์นรับ +15 Spirit",
+      "en": "At turn end, gain +15 Spirit."
+    },
+    "awakenedDesc": {
+      "th": "+20 Spirit จั่ว 1 ใบ และ Quiz ถัดไปรับ Spirit 1.5x + โบนัส Combo",
+      "en": "+20 Spirit, draw 1 card, and next right Quiz grants 1.5x Spirit + 1 Combo."
+    },
+    "awakenedQuizBuff": "DOUBLE_SPIRIT_NEXT",
+    "scriptureRef": { "bookId": "PHP", "chapter": 4, "verseStart": 13 }
+  },
+  {
+    "id": "nehemiah",
+    "name": { "th": "เนหะมีย์", "en": "Nehemiah" },
+    "isStarter": true,
+    "cost": 3,
+    "baseAtk": 1,
+    "baseHp": 5,
+    "awakenedAtk": 2,
+    "awakenedHp": 6,
+    "keyword": "Taunt",
+    "baseDesc": {
+      "th": "Battlecry: ฟื้น 3 HP ให้ Hero",
+      "en": "Battlecry: Restore 3 HP to your Hero."
+    },
+    "awakenedDesc": {
+      "th": "ฟื้น 4 HP ให้ Hero และมอบ +1 HP ให้การ์ดฝ่ายเรา",
+      "en": "Restore 4 HP to Hero and grant +1 HP to all allies."
+    },
+    "scriptureRef": { "bookId": "NEH", "chapter": 4, "verseStart": 14, "verseEnd": 18 }
+  },
+  {
+    "id": "moses",
+    "name": { "th": "โมเสส", "en": "Moses" },
+    "isStarter": false,
+    "cost": 5,
+    "baseAtk": 3,
+    "baseHp": 5,
+    "awakenedAtk": 4,
+    "awakenedHp": 6,
+    "keyword": "Battlecry",
+    "baseDesc": {
+      "th": "โจมตีบอส 2 ดาเมจ และกำแพงอุปสรรคของบอส 2 ดาเมจ",
+      "en": "Deal 2 dmg to Boss and 2 dmg to all Boss barriers."
+    },
+    "awakenedDesc": {
+      "th": "โจมตีบอสและกำแพงอุปสรรค 3 ดาเมจ พร้อมฟื้น Hero 2 HP",
+      "en": "Deal 3 dmg to Boss & barriers and heal Hero 2 HP."
+    },
+    "scriptureRef": { "bookId": "EXO", "chapter": 14, "verseStart": 21 }
+  },
+  {
+    "id": "ruth",
+    "name": { "th": "นางรูธ", "en": "Ruth" },
+    "isStarter": true,
+    "cost": 1,
+    "baseAtk": 1,
+    "baseHp": 2,
+    "awakenedAtk": 2,
+    "awakenedHp": 3,
+    "keyword": "Heal",
+    "baseDesc": {
+      "th": "Battlecry: ฟื้น 2 HP ให้เพื่อน 1 ใบ",
+      "en": "Battlecry: Heal an ally 2 HP."
+    },
+    "awakenedDesc": {
+      "th": "ฟื้นเพื่อน 3 HP และมอบ +1 ATK",
+      "en": "Heal an ally 3 HP and grant +1 ATK."
+    },
+    "scriptureRef": { "bookId": "RUT", "chapter": 1, "verseStart": 16 }
+  },
+  {
+    "id": "joshua",
+    "name": { "th": "โยชูวา", "en": "Joshua" },
+    "isStarter": false,
+    "cost": 4,
+    "baseAtk": 4,
+    "baseHp": 3,
+    "awakenedAtk": 5,
+    "awakenedHp": 4,
+    "keyword": "Battlecry",
+    "baseDesc": {
+      "th": "หากตอบ Quiz เทิร์นนี้ไว <= 6 วิ ได้ +2 ATK ทันที",
+      "en": "If answered within 6s, gain +2 ATK this turn."
+    },
+    "awakenedDesc": {
+      "th": "มอบ +1 ATK ให้เพื่อนทั้งบอร์ดเมื่อลงสนาม",
+      "en": "Grants +1 ATK to all allies on play."
+    },
+    "scriptureRef": { "bookId": "JOS", "chapter": 1, "verseStart": 9 }
+  },
+  {
+    "id": "hannah",
+    "name": { "th": "นางฮันนาห์", "en": "Hannah" },
+    "isStarter": true,
+    "cost": 2,
+    "baseAtk": 1,
+    "baseHp": 3,
+    "awakenedAtk": 2,
+    "awakenedHp": 4,
+    "keyword": "Heal",
+    "baseDesc": {
+      "th": "ต้นเทิร์น: ฟื้น Hero 1 HP และรับ +10 Spirit",
+      "en": "Start of turn: Heal Hero 1 HP and gain +10 Spirit."
+    },
+    "awakenedDesc": {
+      "th": "ต้นเทิร์น: ฟื้น Hero 2 HP และรับ +15 Spirit",
+      "en": "Start of turn: Heal Hero 2 HP and gain +15 Spirit."
+    },
+    "scriptureRef": { "bookId": "1SA", "chapter": 1, "verseStart": 27 }
+  },
+  {
+    "id": "elijah",
+    "name": { "th": "เอลียาห์", "en": "Elijah" },
+    "isStarter": false,
+    "cost": 5,
+    "baseAtk": 4,
+    "baseHp": 4,
+    "awakenedAtk": 5,
+    "awakenedHp": 5,
+    "keyword": "Battlecry",
+    "baseDesc": {
+      "th": "หากถือ Turn Relic ทำ 3 ดาเมจใส่บอสทันที",
+      "en": "If holding a Turn Relic, deal 3 dmg to Boss."
+    },
+    "awakenedDesc": {
+      "th": "ทำ 4 ดาเมจใส่บอสและสลายเกราะบอส",
+      "en": "Deal 4 dmg to Boss and clear Boss Shield."
+    },
+    "scriptureRef": { "bookId": "1KI", "chapter": 18, "verseStart": 36, "verseEnd": 38 }
+  },
+  {
+    "id": "mary",
+    "name": { "th": "มารีย์", "en": "Mary" },
+    "isStarter": true,
+    "cost": 1,
+    "baseAtk": 1,
+    "baseHp": 2,
+    "awakenedAtk": 1,
+    "awakenedHp": 3,
+    "keyword": "Inspire",
+    "baseDesc": {
+      "th": "Battlecry: การ์ดถัดไปลด 1 Mana และเพิ่มเวลา Quiz +5 วิ",
+      "en": "Battlecry: Next card costs 1 less Mana and grant +5s on next Quiz."
+    },
+    "awakenedDesc": {
+      "th": "ลด 1 Mana +10 Spirit และเพิ่มเวลา Quiz +5 วิ",
+      "en": "Next card costs 1 less, +10 Spirit, and +5s on next Quiz."
+    },
+    "baseQuizBuff": "EXTEND_TIMER",
+    "awakenedQuizBuff": "EXTEND_TIMER",
+    "scriptureRef": { "bookId": "LUK", "chapter": 1, "verseStart": 38 }
+  }
+]

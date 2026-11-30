@@ -1,0 +1,38 @@
+[
+  {
+    "id": "chai_beaver",
+    "name": { "th": "พี่ชัย บีเวอร์ช่างเขื่อน", "en": "Chai the Dam Beaver" },
+    "species": "beaver",
+    "flavorDesc": {
+      "th": "ขยันก่อสร้างบนเกาะสามัคคีธรรม และพักซะบาโตตรงเวลา",
+      "en": "Builds fellowship landmarks and rests faithfully on Sabbath."
+    }
+  },
+  {
+    "id": "eli_dove",
+    "name": { "th": "เอลี นกพิราบส่งสาร", "en": "Eli the Messenger Dove" },
+    "species": "dove",
+    "flavorDesc": {
+      "th": "นำข่าวดีและคำหนุนใจจากผู้ใหญ่มาส่งให้อนุชน",
+      "en": "Carries elder blessings and Scripture reminders across the island."
+    }
+  },
+  {
+    "id": "mimi_lamb",
+    "name": { "th": "มีมี่ ลูกแกะน่ารัก", "en": "Mimi the Woolly Lamb" },
+    "species": "lamb",
+    "flavorDesc": {
+      "th": "คอยต้อนรับเพื่อนใหม่และเตือนให้ใจสงบช่วงนมัสการ",
+      "en": "Welcomes new youth and reminds everyone to stay peaceful in worship."
+    }
+  },
+  {
+    "id": "toby_beaver",
+    "name": { "th": "โทบี้ บีเวอร์ช่างไม้", "en": "Toby the Carpenter Beaver" },
+    "species": "beaver",
+    "flavorDesc": {
+      "th": "ชอบช่วยเพื่อน Merge ไทล์ให้กลายเป็นศาลาใหญ่",
+      "en": "Loves helping teammates merge adjacent tiles into landmarks."
+    }
+  }
+]

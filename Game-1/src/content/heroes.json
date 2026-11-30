@@ -1,0 +1,71 @@
+[
+  {
+    "id": "worshipper",
+    "name": { "th": "ผู้สรรเสริญ", "en": "Worshipper" },
+    "role": { "th": "สายเร่งจังหวะและเสริมพลัง", "en": "Tempo / Buff" },
+    "baseHp": 20,
+    "heroPowerCost": 2,
+    "heroPowerTitle": { "th": "บทเพลงแห่งความกล้า", "en": "Song of Courage" },
+    "heroPowerDesc": {
+      "th": "การ์ดฝ่ายเรา 1 ใบได้รับ +1 ATK / +1 HP เทิร์นนี้",
+      "en": "Give a friendly card +1 ATK / +1 HP this turn."
+    },
+    "awakenedTitle": { "th": "การสรรเสริญอันเจิดจรัส", "en": "Radiant Praise" },
+    "awakenedDesc": {
+      "th": "การ์ดฝ่ายเราที่ลงสนามได้ +2 ATK และ Shield; Hero Power ใช้ 0 Mana",
+      "en": "Friendly cards gain +2 ATK and Shield on play; Hero Power costs 0 Mana."
+    }
+  },
+  {
+    "id": "intercessor",
+    "name": { "th": "ผู้อธิษฐานเผื่อ", "en": "Intercessor" },
+    "role": { "th": "สายควบคุมและเยียวยา", "en": "Control / Heal" },
+    "baseHp": 20,
+    "heroPowerCost": 2,
+    "heroPowerTitle": { "th": "โล่แห่งคำอธิษฐาน", "en": "Prayer Shield" },
+    "heroPowerDesc": {
+      "th": "ฟื้นฟู 2 HP ให้ Hero หรือการ์ดฝ่ายเรา 1 ใบ",
+      "en": "Restore 2 HP to your Hero or a friendly card."
+    },
+    "awakenedTitle": { "th": "พระคุณแห่งหอสังเกตการณ์", "en": "Watchtower Grace" },
+    "awakenedDesc": {
+      "th": "ฟื้นฟู 4 HP ทันที และ Hero รับดาเมจลดลง 1 หน่วยเป็นเวลา 2 เทิร์น",
+      "en": "Restore 4 HP immediately; Hero takes -1 damage from all hits for 2 turns."
+    }
+  },
+  {
+    "id": "messenger",
+    "name": { "th": "ผู้ประกาศพระคำ", "en": "Messenger" },
+    "role": { "th": "สายคอมโบและ Quiz", "en": "Combo / Quiz" },
+    "baseHp": 20,
+    "heroPowerCost": 2,
+    "heroPowerTitle": { "th": "ความจำอันเฉียบคม", "en": "Sharp Recall" },
+    "heroPowerDesc": {
+      "th": "จั่วการ์ด 1 ใบ และเปิดคำใบ้ชื่อพระธรรม-บท ใน Quiz ถัดไป",
+      "en": "Draw 1 card and reveal the Book & Chapter hint on your next Quiz."
+    },
+    "heroPowerQuizBuff": "REVEAL_SCRIPTURE_HINT",
+    "awakenedTitle": { "th": "เสียงแห่งความจริง", "en": "Voice of Truth" },
+    "awakenedDesc": {
+      "th": "คอมโบ Quiz คูณ Spirit 1.5x และทุกครั้งที่ลงการ์ดทำ 1 ดาเมจใส่บอส",
+      "en": "Quiz Combo multiplies Spirit by 1.5x; playing a card deals 1 direct damage."
+    }
+  },
+  {
+    "id": "servant_builder",
+    "name": { "th": "ผู้รับใช้ก่อสร้าง", "en": "Servant-Builder" },
+    "role": { "th": "สายตั้งรับและเสริมบอร์ด", "en": "Board / Defense" },
+    "baseHp": 20,
+    "heroPowerCost": 2,
+    "heroPowerTitle": { "th": "เสริมกำลัง", "en": "Reinforce" },
+    "heroPowerDesc": {
+      "th": "เรียกโทเคน 1/2 บีเวอร์ผู้ช่วย ลงสนาม",
+      "en": "Summon a 1/2 Helper Beaver token on your board."
+    },
+    "awakenedTitle": { "th": "นายช่างผู้สัตย์ซื่อ", "en": "Master Builder" },
+    "awakenedDesc": {
+      "th": "การ์ดฝ่ายเราทุกใบได้รับออร่า +1/+1 และฟื้น 2 HP ท้ายเทิร์น",
+      "en": "Friendly board gains +1/+1 aura; heal 2 HP at turn end."
+    }
+  }
+]

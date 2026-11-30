@@ -1,0 +1,54 @@
+[
+  {
+    "id": "goliath_of_doubt",
+    "weekNumber": 1,
+    "name": { "th": "ยักษ์แห่งความสงสัย", "en": "Goliath of Doubt" },
+    "pveHp": 26,
+    "pveAtk": 4,
+    "startingBarriers": 1,
+    "barrierHp": 3,
+    "mechanicDesc": {
+      "th": "ATK สูง (4) — แพ้ทางสกิล Giant Slayer ของดาวิด",
+      "en": "High ATK (4) — vulnerable to David's Giant Slayer."
+    }
+  },
+  {
+    "id": "walls_of_fear",
+    "weekNumber": 2,
+    "name": { "th": "กำแพงความกลัว", "en": "Walls of Fear" },
+    "pveHp": 24,
+    "pveAtk": 3,
+    "startingBarriers": 2,
+    "barrierHp": 4,
+    "mechanicDesc": {
+      "th": "เริ่มด้วยกำแพง Taunt 2 ชิ้นที่ต้องทำลายก่อน",
+      "en": "Starts with two 0/4 Fear Barrier Taunt units."
+    }
+  },
+  {
+    "id": "storm_of_anxiety",
+    "weekNumber": 3,
+    "name": { "th": "พายุความกังวล", "en": "Storm of Anxiety" },
+    "pveHp": 28,
+    "pveAtk": 3,
+    "startingBarriers": 0,
+    "barrierHp": 0,
+    "mechanicDesc": {
+      "th": "โจมตีกระจายเบาๆ ทุกเทิร์น — เน้นทีมฮีลและสามัคคีธรรม",
+      "en": "Deals steady AoE pressure each turn — rewards healing & shields."
+    }
+  },
+  {
+    "id": "wilderness_fatigue",
+    "weekNumber": 4,
+    "name": { "th": "ความอ่อนล้าในถิ่นทุรกันดาร", "en": "Wilderness Fatigue" },
+    "pveHp": 30,
+    "pveAtk": 3,
+    "startingBarriers": 1,
+    "barrierHp": 4,
+    "mechanicDesc": {
+      "th": "HP สูง — ต้องต่อ Combo ตอบ Quiz ไวและ Transform ปิดเกม",
+      "en": "High HP endurance trial — rewards fast Quiz Combos & Transform."
+    }
+  }
+]

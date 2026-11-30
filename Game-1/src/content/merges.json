@@ -1,0 +1,57 @@
+[
+  {
+    "id": "upper_room",
+    "name": { "th": "ห้องชั้นบน", "en": "Upper Room" },
+    "ingredients": ["prayer_tent", "worship_camp"],
+    "wellbeingBonus": 10,
+    "xpReward": 50,
+    "effectDesc": {
+      "th": "+10 Wellbeing และ +5% การฟื้นฟูใน Sunday Raid",
+      "en": "+10 Wellbeing and +5% Raid Healing."
+    }
+  },
+  {
+    "id": "lighthouse_tower",
+    "name": { "th": "หอคอยส่องสว่าง", "en": "Lighthouse Tower" },
+    "ingredients": ["word_scroll", "prayer_tent"],
+    "wellbeingBonus": 10,
+    "xpReward": 50,
+    "effectDesc": {
+      "th": "+10 Wellbeing และเปิดคำใบ้ Daily Cipher สัปดาห์ละ 1 ครั้ง",
+      "en": "+10 Wellbeing and reveals 1 Cipher book hint per week."
+    }
+  },
+  {
+    "id": "agape_feast_hall",
+    "name": { "th": "ศาลาเลี้ยงรัก", "en": "Agape Feast Hall" },
+    "ingredients": ["fellowship_fire", "garden_plot"],
+    "wellbeingBonus": 12,
+    "xpReward": 60,
+    "effectDesc": {
+      "th": "+12 Wellbeing และ +5 Awakening Shards ประจำสัปดาห์ให้กลุ่ม",
+      "en": "+12 Wellbeing and +5 weekly group Awakening Shards."
+    }
+  },
+  {
+    "id": "youth_cell_hub",
+    "name": { "th": "บ้านกลุ่มย่อย", "en": "Youth Cell Hub" },
+    "ingredients": ["word_scroll", "fellowship_fire"],
+    "wellbeingBonus": 10,
+    "xpReward": 50,
+    "effectDesc": {
+      "th": "+10 Wellbeing และโบนัส +1 Shards ต่อสัปดาห์",
+      "en": "+10 Wellbeing and +1 Awakening Shard per week."
+    }
+  },
+  {
+    "id": "sanctuary_amphitheater",
+    "name": { "th": "ลานนมัสการกลางแจ้ง", "en": "Sanctuary Amphitheater" },
+    "ingredients": ["worship_camp", "fellowship_fire"],
+    "wellbeingBonus": 12,
+    "xpReward": 60,
+    "effectDesc": {
+      "th": "+12 Wellbeing และ +10% ดาเมจทีมใน Sunday Raid",
+      "en": "+12 Wellbeing and +10% Sunday Raid Damage."
+    }
+  }
+]

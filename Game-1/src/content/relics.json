@@ -1,0 +1,34 @@
+[
+  {
+    "id": "shield_of_faith",
+    "name": { "th": "โล่แห่งความเชื่อ", "en": "Shield of Faith" },
+    "effectDesc": {
+      "th": "Hero ได้รับเกราะชั่วคราว 3 หน่วยในเทิร์นนี้",
+      "en": "Your Hero gains 3 temporary Armor this turn."
+    }
+  },
+  {
+    "id": "davids_sling",
+    "name": { "th": "สลิงของดาวิด", "en": "David's Sling" },
+    "effectDesc": {
+      "th": "การโจมตีถัดไปของการ์ดหรือ Hero แรงขึ้น +2 ดาเมจ",
+      "en": "Your next card or Hero attack deals +2 damage."
+    }
+  },
+  {
+    "id": "oil_lamp",
+    "name": { "th": "ตะเกียงน้ำมัน", "en": "Oil Lamp" },
+    "effectDesc": {
+      "th": "รับ +1 Mana ชั่วคราวในเทิร์นนี้",
+      "en": "Gain +1 temporary Mana Crystal this turn."
+    }
+  },
+  {
+    "id": "scroll_of_wisdom",
+    "name": { "th": "ม้วนหนังสือปัญญา", "en": "Scroll of Wisdom" },
+    "effectDesc": {
+      "th": "จั่วการ์ด 1 ใบ (หากมือเต็มรับ +10 Spirit แทน)",
+      "en": "Draw 1 card (+10 Spirit if hand is full)."
+    }
+  }
+]

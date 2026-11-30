@@ -1,0 +1,18 @@
+{
+  "appTitle": "Bible Adventure — Sanctuary Core",
+  "navIsland": "Church Island",
+  "navArena": "Arena",
+  "navCipher": "Daily Cipher",
+  "navDeck": "My Deck",
+  "lampOilLabel": "Lamp Oil",
+  "sanctuaryAtHome": "At Home",
+  "sanctuaryOpen": "Sanctuary Open",
+  "worshipLockTitle": "Worship & Sermon in Progress",
+  "worshipLockDesc": "Gameplay is calmly paused so everyone can focus together.",
+  "sabbathRestTitle": "Mascots Entered Sabbath Rest",
+  "sabbathRestDesc": "Daily limit reached! Open your paper Bible or chat with friends at church.",
+  "bibleVersionLabel": "Bible Version",
+  "bibleVersionLoading": "Loading Bible book pack...",
+  "bibleVersionError": "Failed to load Bible version; keeping previous pack.",
+  "pdpaConsentLabel": "Parent/guardian consent confirmed for pilot user under age 20"
+}

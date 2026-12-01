@@ -29,6 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Bible Adventure — Sanctuary Core",
   description: "Bilingual Church Youth RPG & Physical Bible Companion",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({

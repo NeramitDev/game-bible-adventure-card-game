@@ -17,28 +17,28 @@ interface WeeklyFocusSeed {
 const WEEKLY_FOCUSES: readonly WeeklyFocusSeed[] = [
   {
     weekNumber: 1,
-    weekKey: "ANCHORED-W1",
+    weekKey: "PILOT-W01",
     titleI18n: { th: "สัปดาห์ 1: อัตลักษณ์ในพระเจ้า", en: "Week 1: Identity in God" },
     scriptureRef: { bookId: "PSA", chapter: 139, verseStart: 13, verseEnd: 16 },
     isActive: true,
   },
   {
     weekNumber: 2,
-    weekKey: "ANCHORED-W2",
+    weekKey: "PILOT-W02",
     titleI18n: { th: "สัปดาห์ 2: ความกล้าหาญในการยืนหยัด", en: "Week 2: Courage to Stand" },
     scriptureRef: { bookId: "DAN", chapter: 3, verseStart: 16, verseEnd: 18 },
     isActive: false,
   },
   {
     weekNumber: 3,
-    weekKey: "ANCHORED-W3",
+    weekKey: "PILOT-W03",
     titleI18n: { th: "สัปดาห์ 3: ชุมชนและสามัคคีธรรม", en: "Week 3: Real Community" },
     scriptureRef: { bookId: "ACT", chapter: 2, verseStart: 42, verseEnd: 47 },
     isActive: false,
   },
   {
     weekNumber: 4,
-    weekKey: "ANCHORED-W4",
+    weekKey: "PILOT-W04",
     titleI18n: { th: "สัปดาห์ 4: ความเชื่อที่ลงมือทำ", en: "Week 4: Active Faith" },
     scriptureRef: { bookId: "1TI", chapter: 4, verseStart: 12 },
     isActive: false,

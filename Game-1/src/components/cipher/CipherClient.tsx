@@ -1,0 +1,245 @@
+"use client";
+
+import { useState, type ReactElement } from "react";
+import { BookOpen } from "lucide-react";
+import { formatScriptureRef } from "@/domain/quiz/bible-pack";
+import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
+import { WorshipLockScreen } from "@/components/shared/WorshipLockScreen";
+import { BottomNav } from "@/components/shared/BottomNav";
+import type {
+  BiblePack,
+  BibleVersionCode,
+  Locale,
+  LocalizedText,
+  QuizFormat,
+  SanctuaryWindowStatus,
+  ScriptureRef,
+} from "@/domain/shared/types";
+
+export type SerializableCipherState =
+  | {
+      ok: true;
+      dayKey: string;
+      alreadyCompleted: boolean;
+      sanctuaryWindow: {
+        status: SanctuaryWindowStatus;
+        activeLabel: LocalizedText | null;
+        nextOpenAtUtc: string | null;
+      };
+      cipher: {
+        id: string;
+        format: QuizFormat;
+        prompt: string;
+        options: string[];
+        scriptureRef: ScriptureRef;
+        scriptureRefFormatted: string;
+      };
+    }
+  | { ok: false; error: string };
+
+export function CipherClient({
+  initialLocale,
+  initialBibleVersion,
+  initialLampOil,
+  hasSwordCarrier,
+  initialAwakeningShards,
+  initialCipherState,
+}: {
+  initialLocale: Locale;
+  initialBibleVersion: BibleVersionCode;
+  initialLampOil: number;
+  hasSwordCarrier: boolean;
+  initialAwakeningShards: number;
+  initialCipherState: SerializableCipherState;
+}): ReactElement {
+  const [locale, setLocale] = useState<Locale>(initialLocale);
+  const [bibleVersion, setBibleVersion] =
+    useState<BibleVersionCode>(initialBibleVersion);
+  const [activePack, setActivePack] = useState<BiblePack | null>(null);
+  const [shards, setShards] = useState(initialAwakeningShards);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [completed, setCompleted] = useState(
+    initialCipherState.ok ? initialCipherState.alreadyCompleted : false,
+  );
+  const [result, setResult] = useState<{
+    isCorrect: boolean;
+    shardsAwarded: number;
+    basicTileGranted: string | null;
+  } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleLocaleChange(next: Locale): Promise<void> {
+    setLocale(next);
+    await fetch("/api/me/preferences", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ preferredLocale: next }),
+    }).catch(() => {});
+  }
+
+  function handlePackChange(code: BibleVersionCode, pack: BiblePack): void {
+    setBibleVersion(code);
+    setActivePack(pack);
+  }
+
+  async function handleSubmit(): Promise<void> {
+    if (selectedIndex === null) return;
+    setError(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/cipher/today", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ choiceIndex: selectedIndex }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        isCorrect?: boolean;
+        shardsAwarded?: number;
+        nextAwakeningShards?: number;
+        basicTileGranted?: string | null;
+      };
+      if (!res.ok) {
+        setError(body.error ?? "Failed to submit Daily Cipher");
+        return;
+      }
+      setCompleted(true);
+      setResult({
+        isCorrect: Boolean(body.isCorrect),
+        shardsAwarded: body.shardsAwarded ?? 0,
+        basicTileGranted: body.basicTileGranted ?? null,
+      });
+      if (typeof body.nextAwakeningShards === "number") {
+        setShards(body.nextAwakeningShards);
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const windowStatus = initialCipherState.ok
+    ? initialCipherState.sanctuaryWindow.status
+    : "AT_HOME";
+
+  const formattedRef = initialCipherState.ok
+    ? activePack
+      ? formatScriptureRef(initialCipherState.cipher.scriptureRef, activePack)
+      : initialCipherState.cipher.scriptureRefFormatted
+    : "";
+
+  return (
+    <div className="min-h-screen bg-parchment pb-24">
+      <SanctuaryBanner
+        lampOil={initialLampOil}
+        windowStatus={windowStatus}
+        locale={locale}
+        onLocaleChange={(n) => void handleLocaleChange(n)}
+        bibleVersion={bibleVersion}
+        onBiblePackChange={handlePackChange}
+        hasSwordCarrier={hasSwordCarrier}
+      />
+
+      <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
+        <div className="flex items-center justify-between rounded-2xl border border-wood bg-card p-4">
+          <div className="flex items-center gap-2.5">
+            <BookOpen className="h-6 w-6 text-emerald" aria-hidden="true" />
+            <div>
+              <h1 className="thai-title-safe text-xl font-bold text-ink">
+                {locale === "en" ? "Daily Paper Bible Cipher" : "รหัสพระคัมภีร์ประจำวัน (ไม่จับเวลา)"}
+              </h1>
+              <p className="text-xs text-ink-muted">
+                {locale === "en"
+                  ? "Open your physical Bible to read and unlock Awakening Shards."
+                  : "เปิดพระคัมภีร์เล่มจริงคู่กัน เพื่อรับ Awakening Shards"}
+              </p>
+            </div>
+          </div>
+          <span className="font-tabular rounded-xl border border-gold bg-amber/50 px-3 py-1.5 text-xs font-bold text-ink">
+            {shards} Shards
+          </span>
+        </div>
+
+        {!initialCipherState.ok ? (
+          <p className="rounded-2xl border border-wood bg-card p-5 text-sm text-ink-muted">
+            {initialCipherState.error}
+          </p>
+        ) : windowStatus === "WORSHIP_LOCK" ? (
+          <WorshipLockScreen
+            locale={locale}
+            activeLabel={
+              initialCipherState.sanctuaryWindow.activeLabel?.[locale] ?? null
+            }
+          />
+        ) : (
+          <section className="rounded-2xl border-2 border-wood bg-card p-5 shadow-xs">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-xl border border-gold bg-amber/40 px-3.5 py-1.5 text-sm font-bold text-ink">
+              <span>{formattedRef}</span>
+            </div>
+
+            <p className="text-base font-semibold text-ink">
+              {initialCipherState.cipher.prompt}
+            </p>
+
+            <div className="mt-4 flex flex-col gap-2.5">
+              {initialCipherState.cipher.options.map((opt, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={completed}
+                  aria-pressed={selectedIndex === idx}
+                  onClick={() => setSelectedIndex(idx)}
+                  className={`min-h-[48px] rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                    selectedIndex === idx
+                      ? "border-2 border-emerald bg-emerald/10 text-ink"
+                      : "border-wood bg-parchment text-ink hover:bg-warm"
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+
+            {error && (
+              <p role="alert" className="mt-3 rounded-xl bg-coral/10 px-3 py-2 text-sm text-coral">
+                {error}
+              </p>
+            )}
+
+            {result ? (
+              <div
+                role="status"
+                className="mt-4 rounded-xl border border-emerald bg-emerald/10 p-4 text-sm font-semibold text-ink"
+              >
+                {result.isCorrect
+                  ? locale === "en"
+                    ? `Correct! +${result.shardsAwarded} Awakening Shards earned.`
+                    : `ถูกต้อง! ได้รับ +${result.shardsAwarded} Awakening Shards`
+                  : locale === "en"
+                    ? `Nice try! +${result.shardsAwarded} Shard consolation reward.`
+                    : `ดีมากที่ร่วมอ่าน! ได้รับ +${result.shardsAwarded} Shard`}
+              </div>
+            ) : completed ? (
+              <p className="mt-4 rounded-xl bg-warm px-4 py-3 text-sm font-semibold text-ink">
+                {locale === "en"
+                  ? "You already completed today's Cipher. See you tomorrow!"
+                  : "คุณทำรหัสพระคัมภีร์วันนี้ครบแล้ว พบกันใหม่พรุ่งนี้!"}
+              </p>
+            ) : (
+              <button
+                type="button"
+                disabled={selectedIndex === null || submitting}
+                onClick={() => void handleSubmit()}
+                className="mt-5 min-h-[48px] w-full rounded-xl bg-emerald px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:opacity-50"
+              >
+                {locale === "en" ? "Submit Cipher Answer" : "ส่งคำตอบ"}
+              </button>
+            )}
+          </section>
+        )}
+      </main>
+
+      <BottomNav locale={locale} />
+    </div>
+  );
+}

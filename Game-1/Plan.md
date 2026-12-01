@@ -30,13 +30,13 @@
 | **Task 5** | Domain: Unified Battle Reducer `step(state, action, nowMs)` | `[x]` | `Antigravity` | `typecheck, lint, test:unit (26/26)` |
 | **Task 6** | Domain: 37-Hex Shared Church Island Lite (5 Merges) | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (6 files / 31 tests PASS) |
 | **Task 7** | Server: Hardened Auth/PDPA, Leader Bootstrap, SSE & Pack API | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (31/31), `test:int` (7/7) |
-| **Task 8** | Server: Battle Service (`version` lock, Pause), Cipher & Deck | `[ ]` | — | — |
-| **Task 9A** | Server: Transactional Island & Sanctuary Presence APIs | `[ ]` | — | — |
-| **Task 9B** | Server: Boot-Rehydrating Raid Ticker, Elder QR & Leader APIs | `[ ]` | — | — |
-| **Task 10A** | UI Foundation: Tokens, `<GameAsset>` Manifest, Auth, Tutorial & Dropdown | `[ ]` | — | — |
-| **Task 10B** | UI Hub: 37-Hex Island SVG, Daily Cipher, Deck & Check-in | `[ ]` | — | — |
-| **Task 11** | UI Combat: Arena (PvE/1v1), Raid Client & Dark 16:9 Projector | `[ ]` | — | — |
-| **Task 12** | UI/Ops: Elder Printable QR, Leader Panel, Playwright E2E & VPS | `[ ]` | — | — |
+| **Task 8** | Server: Battle Service (`version` lock, Pause), Cipher & Deck | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (31/31), `test:int` (14/14) |
+| **Task 9A** | Server: Transactional Island & Sanctuary Presence APIs | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (31/31), `test:int` (18/18) |
+| **Task 9B** | Server: Boot-Rehydrating Raid Ticker, Elder QR & Leader APIs | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (31/31), `test:int` (22/22) |
+| **Task 10A** | UI Foundation: Tokens, `<GameAsset>` Manifest, Auth, Tutorial & Dropdown | `[x]` | `Antigravity` | `assets:manifest`, `typecheck`, `lint`, `test:unit` (36/36), `test:int` (22/22) |
+| **Task 10B** | UI Hub: 37-Hex Island SVG, Daily Cipher, Deck & Check-in | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (40/40), `test:int` (22/22) |
+| **Task 11** | UI Combat: Arena (PvE/1v1), Raid Client & Dark 16:9 Projector | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (44/44), `test:int` (22/22), `build` |
+| **Task 12** | UI/Ops: Elder Printable QR, Leader Panel, Playwright E2E & VPS | `[x]` | `Antigravity` | `typecheck`, `lint`, `test:unit` (44/44), `test:int` (22/22), `build`, `test:e2e` (1/1) |
 
 ---
 
@@ -131,10 +131,10 @@
 
 **Files:** `src/server/services/{battle,cipher}.ts`, `src/app/api/{battles/{route,[id]/route,[id]/answer,[id]/action,[id]/abandon,[id]/events},cipher/today,me/{deck,cards/[id]/awaken}}/route.ts`, `tests/server/battle-and-cipher.test.ts`
 
-- [ ] **Step 1:** Write failing real-Postgres tests (`tests/server/battle-and-cipher.test.ts`) covering concurrent P1/P2 `POST` conflict retry on `battle_matches.version` (Review Focus #1), lazy `TICK` phase advance, `WORSHIP_LOCK` hard pause freezing timer + blocking actions (`423`) + `abandon` clamping Oil refund `min(3, oil + 1)` (`0` on Sparring) (Review Focus #3), `APPROVED`-only & `user_seen_questions` selection + telemetry emissions, daily Cipher, and Deck/Awakening atomicity.
-- [ ] **Step 2:** Run `npm run test:int -- tests/server/battle-and-cipher.test.ts` → Expected: FAIL.
-- [ ] **Step 3:** Implement `BattleService`, `CipherService`, and battle/cipher/deck routes (`await params`, `await cookies()`).
-- [ ] **Step 4:** Run `npm run test:int -- tests/server/battle-and-cipher.test.ts` → Expected: PASS.
+- [x] **Step 1:** Write failing real-Postgres tests (`tests/server/battle-and-cipher.test.ts`) covering concurrent P1/P2 `POST` conflict retry on `battle_matches.version` (Review Focus #1), lazy `TICK` phase advance, `WORSHIP_LOCK` hard pause freezing timer + blocking actions (`423`) + `abandon` clamping Oil refund `min(3, oil + 1)` (`0` on Sparring) (Review Focus #3), `APPROVED`-only & `user_seen_questions` selection + telemetry emissions, daily Cipher, and Deck/Awakening atomicity.
+- [x] **Step 2:** Run `npm run test:int -- tests/server/battle-and-cipher.test.ts` → Expected: FAIL.
+- [x] **Step 3:** Implement `BattleService`, `CipherService`, and battle/cipher/deck routes (`await params`, `await cookies()`).
+- [x] **Step 4:** Run `npm run test:int -- tests/server/battle-and-cipher.test.ts` → Expected: PASS.
 
 ---
 
@@ -142,10 +142,10 @@
 
 **Files:** `src/server/services/{island,sanctuary}.ts`, `src/app/api/{island/{route,place,events},sanctuary/{status,checkin}}/route.ts`, `tests/server/island-sanctuary.test.ts`
 
-- [ ] **Step 1:** Write failing real-Postgres tests (`tests/server/island-sanctuary.test.ts`) covering concurrent `Promise.all` hex placements (`FOR UPDATE` yielding 1 merge + meadow recycling — Review Focus #2), `POST` JSON-body GPS arrival pulse with zero raw-body/Zod GPS logging on error, rotating QR/PIN verification, `WORSHIP_LOCK` rejection, and `island_tile_placed`/`island_merge_triggered`/`sanctuary_checkin_completed` telemetry.
-- [ ] **Step 2:** Run `npm run test:int -- tests/server/island-sanctuary.test.ts` → Expected: FAIL.
-- [ ] **Step 3:** Implement `IslandService`, `SanctuaryService`, and routes.
-- [ ] **Step 4:** Run `npm run test:int -- tests/server/island-sanctuary.test.ts` → Expected: PASS.
+- [x] **Step 1:** Write failing real-Postgres tests (`tests/server/island-sanctuary.test.ts`) covering concurrent `Promise.all` hex placements (`FOR UPDATE` yielding 1 merge + meadow recycling — Review Focus #2), `POST` JSON-body GPS arrival pulse with zero raw-body/Zod GPS logging on error, rotating QR/PIN verification, `WORSHIP_LOCK` rejection, and `island_tile_placed`/`island_merge_triggered`/`sanctuary_checkin_completed` telemetry.
+- [x] **Step 2:** Run `npm run test:int -- tests/server/island-sanctuary.test.ts` → Expected: FAIL.
+- [x] **Step 3:** Implement `IslandService`, `SanctuaryService`, and routes.
+- [x] **Step 4:** Run `npm run test:int -- tests/server/island-sanctuary.test.ts` → Expected: PASS.
 
 ---
 
@@ -153,10 +153,10 @@
 
 **Files:** `src/instrumentation.ts`, `src/server/services/{raid,elder,leader}.ts`, `src/app/api/{elder/[token]/{route,note,question},elders/scan,raids/{route,[id]/join,[id]/round-action,[id]/events},leader/{schedules,override,questions/import,bible-verify/[userId],elders/print-cards,reset-pin,telemetry}}/route.ts`, `tests/server/raid-elder-leader.test.ts`
 
-- [ ] **Step 1:** Write failing real-Postgres tests (`tests/server/raid-elder-leader.test.ts`) covering `instrumentation.ts` `register()` calling `rehydrateActiveRaidsOnBoot()` (`NEXT_RUNTIME === 'nodejs'` + `globalThis` guard), latecomer `+150 HP` scaling, Unity Miracle, `WORSHIP_LOCK` Raid pause, `projectorToken` gating, signed Printed Elder QR (requires `SANCTUARY_OPEN` + daily check-in + `3`/week cap) vs SHA-256 hashed `/elder/[token]` magic link, and Leader CSV/JSON importer rejecting full verse text (`PENDING` → `APPROVED` flow).
-- [ ] **Step 2:** Run `npm run test:int -- tests/server/raid-elder-leader.test.ts` → Expected: FAIL.
-- [ ] **Step 3:** Implement `RaidService`, `ElderService`, `LeaderService`, `src/instrumentation.ts`, and routes.
-- [ ] **Step 4:** Run `npm run test:int -- tests/server/raid-elder-leader.test.ts` → Expected: PASS.
+- [x] **Step 1:** Write failing real-Postgres tests (`tests/server/raid-elder-leader.test.ts`) covering `instrumentation.ts` `register()` calling `rehydrateActiveRaidsOnBoot()` (`NEXT_RUNTIME === 'nodejs'` + `globalThis` guard), latecomer `+150 HP` scaling, Unity Miracle, `WORSHIP_LOCK` Raid pause, `projectorToken` gating, signed Printed Elder QR (requires `SANCTUARY_OPEN` + daily check-in + `3`/week cap) vs SHA-256 hashed `/elder/[token]` magic link, and Leader CSV/JSON importer rejecting full verse text (`PENDING` → `APPROVED` flow).
+- [x] **Step 2:** Run `npm run test:int -- tests/server/raid-elder-leader.test.ts` → Expected: FAIL.
+- [x] **Step 3:** Implement `RaidService`, `ElderService`, `LeaderService`, `src/instrumentation.ts`, and routes.
+- [x] **Step 4:** Run `npm run test:int -- tests/server/raid-elder-leader.test.ts` → Expected: PASS.
 
 ---
 
@@ -164,10 +164,10 @@
 
 **Files:** `scripts/build-asset-manifest.ts`, `src/app/{manifest.ts,layout.tsx,globals.css,(auth)/{join,login}/page.tsx}`, `src/components/shared/{GameAsset,LocaleToggle,BibleVersionDropdown,FirstTimeTutorialModal,SanctuaryBanner,WorshipLockScreen,SabbathRestModal}.tsx`, `src/components/svg/{heroes,cards,bosses,tiles,mascots,relics}/*`, `tests/ui/{game-asset,bible-version-dropdown}.test.tsx`
 
-- [ ] **Step 1:** Write failing `jsdom` + `@testing-library/react` tests covering `<GameAsset>` build-time manifest lookup (`<img>` `object-contain` when custom asset exists, SVG placeholder fallback otherwise, build script failure if custom file `> 60KB`), `BibleVersionDropdown` lazy fetch/cache/`PATCH /api/me/preferences` + failed-fetch fallback (Review Focus #4), and PDPA `< 20` consent toggle on Join.
-- [ ] **Step 2:** Run `npm run test:unit -- tests/ui/` → Expected: FAIL.
-- [ ] **Step 3:** Implement `build-asset-manifest.ts` (`prebuild`), Tailwind v4 `@theme` tokens (`--color-parchment`, etc.), Google Fonts (`Plus Jakarta Sans, Noto Sans Thai`, `Prompt`, `JetBrains Mono` `subsets: ['latin','thai']`), `<GameAsset>`, SVG placeholders, Auth/PDPA/Tutorial, and `BibleVersionDropdown`.
-- [ ] **Step 4:** Run `npm run typecheck && npm run lint && npm run test:unit -- tests/ui/` → Expected: PASS.
+- [x] **Step 1:** Write failing `jsdom` + `@testing-library/react` tests covering `<GameAsset>` build-time manifest lookup (`<img>` `object-contain` when custom asset exists, SVG placeholder fallback otherwise, build script failure if custom file `> 60KB`), `BibleVersionDropdown` lazy fetch/cache/`PATCH /api/me/preferences` + failed-fetch fallback (Review Focus #4), and PDPA `< 20` consent toggle on Join.
+- [x] **Step 2:** Run `npm run test:unit -- tests/ui/` → Expected: FAIL.
+- [x] **Step 3:** Implement `build-asset-manifest.ts` (`prebuild`), Tailwind v4 `@theme` tokens (`--color-parchment`, etc.), Google Fonts (`Plus Jakarta Sans, Noto Sans Thai`, `Prompt`, `JetBrains Mono` `subsets: ['latin','thai']`), `<GameAsset>`, SVG placeholders, Auth/PDPA/Tutorial, and `BibleVersionDropdown`.
+- [x] **Step 4:** Run `npm run typecheck && npm run lint && npm run test:unit -- tests/ui/` → Expected: PASS.
 
 ---
 
@@ -175,10 +175,10 @@
 
 **Files:** `src/app/{page.tsx,cipher/page.tsx,deck/page.tsx,checkin/page.tsx}`, `src/components/island/{HexIslandMap,MascotBuilders,MergeSilhouetteTooltip}.tsx`, `tests/ui/island-cipher.test.tsx`
 
-- [ ] **Step 1:** Write failing `jsdom` tests (`tests/ui/island-cipher.test.tsx`) covering 37-hex Silhouette Hint selection, `WORSHIP_LOCK` screen blocking interactive actions, `0`-Oil Sabbath Rest modal, and Daily Cipher untimed submission.
-- [ ] **Step 2:** Run `npm run test:unit -- tests/ui/island-cipher.test.tsx` → Expected: FAIL.
-- [ ] **Step 3:** Implement `HexIslandMap`, `MascotBuilders`, `MergeSilhouetteTooltip`, Home Hub (`force-dynamic`), Daily Cipher, 8-card Deck/Awakening editor, and QR + optional GPS Arrival Check-in page.
-- [ ] **Step 4:** Run `npm run typecheck && npm run test:unit -- tests/ui/island-cipher.test.tsx` → Expected: PASS.
+- [x] **Step 1:** Write failing `jsdom` tests (`tests/ui/island-cipher.test.tsx`) covering 37-hex Silhouette Hint selection, `WORSHIP_LOCK` screen blocking interactive actions, `0`-Oil Sabbath Rest modal, and Daily Cipher untimed submission.
+- [x] **Step 2:** Run `npm run test:unit -- tests/ui/island-cipher.test.tsx` → Expected: FAIL.
+- [x] **Step 3:** Implement `HexIslandMap`, `MascotBuilders`, `MergeSilhouetteTooltip`, Home Hub (`force-dynamic`), Daily Cipher, 8-card Deck/Awakening editor, and QR + optional GPS Arrival Check-in page.
+- [x] **Step 4:** Run `npm run typecheck && npm run test:unit -- tests/ui/island-cipher.test.tsx` → Expected: PASS.
 
 ---
 
@@ -186,10 +186,10 @@
 
 **Files:** `src/app/{arena,battle/[id],raid/[id],projector/[raidId]}/page.tsx`, `src/components/battle/{BattleArena,QuizClashPanel,QuizLifelineBar,TurnRelicBanner,HeroPortrait,CardView,PostMatchStudyList}.tsx`, `tests/ui/battle-arena.test.tsx`
 
-- [ ] **Step 1:** Write failing `jsdom` tests (`tests/ui/battle-arena.test.tsx`) covering `CardView` generic `2:3` TCG anatomy (no full verse text), `QuizClashPanel` rendering server-masked `ELIMINATE_TWO` disabled choices cleanly, `PostMatchStudyList` formatting refs in active `BiblePack`, and `/projector/[raidId]` rejecting missing `projectorToken`.
-- [ ] **Step 2:** Run `npm run test:unit -- tests/ui/battle-arena.test.tsx` → Expected: FAIL.
-- [ ] **Step 3:** Implement Arena Lobby (`PvE` + `1v1 Shared-Boss` + `0`-Oil Sparring), `BattleArena`, `QuizClashPanel`, `QuizLifelineBar`, Transform VFX, `/raid/[id]` (`Interceding Spirit`), and Dark High-Contrast (`#121622`, `32–72px`) 16:9 `/projector/[raidId]`.
-- [ ] **Step 4:** Run `npm run typecheck && npm run test:unit -- tests/ui/battle-arena.test.tsx && npm run build` → Expected: PASS.
+- [x] **Step 1:** Write failing `jsdom` tests (`tests/ui/battle-arena.test.tsx`) covering `CardView` generic `2:3` TCG anatomy (no full verse text), `QuizClashPanel` rendering server-masked `ELIMINATE_TWO` disabled choices cleanly, `PostMatchStudyList` formatting refs in active `BiblePack`, and `/projector/[raidId]` rejecting missing `projectorToken`.
+- [x] **Step 2:** Run `npm run test:unit -- tests/ui/battle-arena.test.tsx` → Expected: FAIL.
+- [x] **Step 3:** Implement Arena Lobby (`PvE` + `1v1 Shared-Boss` + `0`-Oil Sparring), `BattleArena`, `QuizClashPanel`, `QuizLifelineBar`, Transform VFX, `/raid/[id]` (`Interceding Spirit`), and Dark High-Contrast (`#121622`, `32–72px`) 16:9 `/projector/[raidId]`.
+- [x] **Step 4:** Run `npm run typecheck && npm run test:unit -- tests/ui/battle-arena.test.tsx && npm run build` → Expected: PASS.
 
 ---
 
@@ -197,7 +197,7 @@
 
 **Files:** `src/app/{elder/[token],leader}/page.tsx`, `Game-1/{Dockerfile,docker-compose.yml,Caddyfile}`, `scripts/backup-db.sh`, `docs/DEPLOYMENT.md`, `tests/e2e/pilot-flows.spec.ts`
 
-- [ ] **Step 1:** Build WCAG AAA `/elder/[token]` (`>= 20px`, `#2B2118` espresso ink only, `Referrer-Policy: no-referrer`) and `/leader` (including `@media print` A4 `2×4` `85×55mm` Printable Elder QR Cards, schedule CRUD, 1-tap `WORSHIP_LOCK`, rotating Check-in QR/PIN, Physical Bible approval, CSV/JSON importer, Raid + tokenized Projector launcher, PIN reset, telemetry summary).
-- [ ] **Step 2:** Write & run Playwright E2E (`tests/e2e/pilot-flows.spec.ts`) with fake clock: Youth join + PDPA → Bible dropdown (`TH1971` → `ESV`) → Cipher → Island tile → PvE Quiz Turns 1/3/5 (`ELIMINATE_TWO`) → `09:45 WORSHIP_LOCK` hard pause + resume/refund → `SANCTUARY_OPEN` Raid + tokenized `/projector/[raidId]` + Elder QR (Review Focus #3).
-- [ ] **Step 3:** Author `Dockerfile` (`output: 'standalone'`, explicit `COPY --from=builder /app/public ./public` and `.next/static`), `docker-compose.yml` (`replicas: 1` pinned), `Caddyfile` (`flush_interval -1`, gzip off for `text/event-stream`, token redaction on `/elder/*` & `/projector/*`), `scripts/backup-db.sh` (`pg_dump`), and `docs/DEPLOYMENT.md` (with 1-week internal Playtest & Balance Gate checklist).
-- [ ] **Step 4:** Run full verification suite: `npm run typecheck && npm run lint && npm run test:unit && npm run test:int && npm run build && npm run test:e2e` → Expected: ALL PASS.
+- [x] **Step 1:** Build WCAG AAA `/elder/[token]` (`>= 20px`, `#2B2118` espresso ink only, `Referrer-Policy: no-referrer`) and `/leader` (including `@media print` A4 `2×4` `85×55mm` Printable Elder QR Cards, schedule CRUD, 1-tap `WORSHIP_LOCK`, rotating Check-in QR/PIN, Physical Bible approval, CSV/JSON importer, Raid + tokenized Projector launcher, PIN reset, telemetry summary).
+- [x] **Step 2:** Write & run Playwright E2E (`tests/e2e/pilot-flows.spec.ts`) with fake clock: Youth join + PDPA → Bible dropdown (`TH1971` → `ESV`) → Cipher → Island tile → PvE Quiz Turns 1/3/5 (`ELIMINATE_TWO`) → `09:45 WORSHIP_LOCK` hard pause + resume/refund → `SANCTUARY_OPEN` Raid + tokenized `/projector/[raidId]` + Elder QR (Review Focus #3).
+- [x] **Step 3:** Author `Dockerfile` (`output: 'standalone'`, explicit `COPY --from=builder /app/public ./public` and `.next/static`), `docker-compose.yml` (`replicas: 1` pinned), `Caddyfile` (`flush_interval -1`, gzip off for `text/event-stream`, token redaction on `/elder/*` & `/projector/*`), `scripts/backup-db.sh` (`pg_dump`), and `docs/DEPLOYMENT.md` (with 1-week internal Playtest & Balance Gate checklist).
+- [x] **Step 4:** Run full verification suite: `npm run typecheck && npm run lint && npm run test:unit && npm run test:int && npm run build && npm run test:e2e` → Expected: ALL PASS.

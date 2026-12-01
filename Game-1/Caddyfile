@@ -1,0 +1,37 @@
+{$SITE_DOMAIN:localhost} {
+	# Scrub sensitive tokens & query strings from access logs
+	log {
+		output stdout
+		format filter {
+			fields {
+				request>uri query {
+					replace [REDACTED]
+				}
+				request>uri path_regexp ^(/elder/|/projector/)(.+)$ ${1}[REDACTED]
+				request>headers>Cookie delete
+			}
+		}
+	}
+
+	@sensitiveTokens path /elder/* /projector/*
+	header @sensitiveTokens {
+		Referrer-Policy "no-referrer"
+		X-Robots-Tag "noindex, nofollow"
+	}
+
+	# SSE endpoints: bypass compression and flush chunks immediately
+	@sseEvents {
+		path /api/island/events /api/battles/*/events /api/raids/*/events
+	}
+	handle @sseEvents {
+		reverse_proxy app:3000 {
+			flush_interval -1
+			header_down -Content-Encoding
+		}
+	}
+
+	handle {
+		encode zstd gzip
+		reverse_proxy app:3000
+	}
+}

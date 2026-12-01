@@ -14,5 +14,18 @@
   "bibleVersionLabel": "Bible Version",
   "bibleVersionLoading": "Loading Bible book pack...",
   "bibleVersionError": "Failed to load Bible version; keeping previous pack.",
-  "pdpaConsentLabel": "Parent/guardian consent confirmed for pilot user under age 20"
+  "pdpaConsentLabel": "Parent/guardian consent confirmed for pilot user under age 20",
+  "retry": "Retry",
+  "joinTitle": "Join Church Youth",
+  "loginTitle": "Sign In to Sanctuary",
+  "inviteCodeLabel": "Invite Code",
+  "displayNameLabel": "Display Name",
+  "pinLabel": "6-Digit PIN",
+  "passphraseOrPinLabel": "6-Digit PIN or Leader Passphrase",
+  "joinSubmit": "Join Church",
+  "loginSubmit": "Sign In",
+  "pdpaRequiredError": "Parent/guardian PDPA consent is required for users under 20.",
+  "tutorialSkip": "Skip",
+  "tutorialNext": "Next",
+  "tutorialDone": "Let's Go!"
 }

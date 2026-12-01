@@ -32,4 +32,57 @@
     font-family: var(--font-sans);
     line-height: 1.6;
   }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.thai-title-safe {
+  line-height: 1.375;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #2B2118 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .elder-print-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 85mm);
+    grid-auto-rows: 55mm;
+    gap: 6mm;
+  }
+
+  .elder-print-card {
+    width: 85mm;
+    height: 55mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

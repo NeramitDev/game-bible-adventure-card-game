@@ -14,5 +14,18 @@
   "bibleVersionLabel": "เวอร์ชันพระคัมภีร์",
   "bibleVersionLoading": "กำลังโหลดชุดชื่อพระธรรม...",
   "bibleVersionError": "โหลดเวอร์ชันใหม่ไม่สำเร็จ ใช้ชุดเดิมชั่วคราว",
-  "pdpaConsentLabel": "ผู้ปกครองรับทราบและยินยอมให้ใช้งาน Pilot สำหรับอายุต่ำกว่า 20 ปี"
+  "pdpaConsentLabel": "ผู้ปกครองรับทราบและยินยอมให้ใช้งาน Pilot สำหรับอายุต่ำกว่า 20 ปี",
+  "retry": "ลองใหม่",
+  "joinTitle": "เข้าร่วมกลุ่มอนุชน",
+  "loginTitle": "เข้าสู่ระบบ Sanctuary",
+  "inviteCodeLabel": "รหัสเชิญโบสถ์",
+  "displayNameLabel": "ชื่อที่ใช้แสดง",
+  "pinLabel": "PIN 6 หลัก",
+  "passphraseOrPinLabel": "PIN 6 หลัก หรือ Passphrase พี่เลี้ยง",
+  "joinSubmit": "เข้าร่วมคริสตจักร",
+  "loginSubmit": "เข้าสู่ระบบ",
+  "pdpaRequiredError": "กรุณายืนยันความยินยอมผู้ปกครอง (PDPA) สำหรับผู้ใช้อายุต่ำกว่า 20 ปี",
+  "tutorialSkip": "ข้าม",
+  "tutorialNext": "ถัดไป",
+  "tutorialDone": "เริ่มเลย!"
 }

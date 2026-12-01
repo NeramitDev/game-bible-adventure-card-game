@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/build-asset-manifest.ts",
+    "assets:manifest": "tsx scripts/build-asset-manifest.ts",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

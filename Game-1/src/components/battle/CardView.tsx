@@ -12,6 +12,8 @@ export interface CardViewProps {
   biblePack: BiblePack;
   locale: Locale;
   canPlay?: boolean;
+  /** Shown on the disabled Play button so players know why they cannot play it. */
+  disabledReason?: string;
   onPlay?: () => void;
 }
 
@@ -21,11 +23,13 @@ export function CardView({
   biblePack,
   locale,
   canPlay = false,
+  disabledReason,
   onPlay,
 }: CardViewProps): ReactElement | null {
   const card = cardsCatalog.find((c) => c.id === cardId);
   if (!card) return null;
 
+  const th = locale === "th";
   const atk = isAwakened ? card.awakenedAtk : card.baseAtk;
   const hp = isAwakened ? card.awakenedHp : card.baseHp;
   const desc = isAwakened ? card.awakenedDesc[locale] : card.baseDesc[locale];
@@ -41,22 +45,24 @@ export function CardView({
 
   return (
     <article
-      className={`flex aspect-[2/3] w-[136px] shrink-0 flex-col justify-between rounded-2xl border-2 p-2.5 shadow-sm transition-transform ${
-        isAwakened
-          ? "border-gold bg-gradient-to-b from-amber/30 to-card"
-          : "border-wood bg-card"
-      } ${canPlay && onPlay ? "cursor-pointer hover:-translate-y-0.5" : ""}`}
+      className={`flex aspect-[2/3] w-[148px] shrink-0 snap-start flex-col justify-between gap-1 rounded-2xl border-2 p-2.5 ${
+        isAwakened ? "border-gold bg-amber/25" : "border-wood bg-card"
+      }`}
     >
       <div className="flex items-center justify-between gap-1">
-        <span className="font-tabular inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-sky px-1.5 text-xs font-bold text-white">
+        <span
+          role="img"
+          aria-label={`${th ? "ค่ามานา" : "Mana cost"} ${card.cost}`}
+          className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-sky px-1.5 text-sm font-bold tabular-nums text-white"
+        >
           {card.cost}
         </span>
-        <span className="rounded-md bg-warm px-1.5 py-0.5 text-[10px] font-bold text-ink">
+        <span className="rounded-md bg-warm px-1.5 py-0.5 text-xs font-bold text-ink">
           {card.keyword}
         </span>
       </div>
 
-      <div className="my-1 aspect-[5/4] w-full overflow-hidden rounded-xl bg-parchment">
+      <div className="aspect-[5/4] w-full overflow-hidden rounded-xl bg-parchment">
         <GameAsset
           slot="cards"
           id={card.id}
@@ -66,35 +72,40 @@ export function CardView({
       </div>
 
       <div>
-        <h3 className="thai-title-safe truncate text-xs font-bold text-ink">
+        <h3 className="thai-title-safe truncate text-sm font-bold text-ink">
           {card.name[locale]}
         </h3>
-        <p className="line-clamp-2 text-[10px] leading-snug text-ink-muted">
-          {desc}
-        </p>
-        <p className="mt-0.5 truncate text-[10px] font-semibold text-sky">
-          {refFormatted}
-        </p>
+        <p className="line-clamp-2 text-xs leading-[1.5] text-ink-muted">{desc}</p>
+        <p className="mt-0.5 truncate text-xs font-semibold text-sky">{refFormatted}</p>
       </div>
 
-      <div className="mt-1 flex items-center justify-between gap-1">
-        <span className="font-tabular rounded-md bg-coral px-1.5 py-0.5 text-[11px] font-bold text-white">
+      <div className="flex items-center justify-between gap-1">
+        <span
+          role="img"
+          aria-label={`${th ? "พลังโจมตี" : "Attack"} ${atk}`}
+          className="rounded-md bg-coral px-2 py-0.5 text-sm font-bold tabular-nums text-white"
+        >
           {atk}
         </span>
-        {onPlay && (
-          <button
-            type="button"
-            disabled={!canPlay}
-            onClick={onPlay}
-            className="min-h-[32px] rounded-lg bg-emerald px-2 py-0.5 text-[10px] font-bold text-white disabled:opacity-40"
-          >
-            {locale === "en" ? "Play" : "ลง"}
-          </button>
-        )}
-        <span className="font-tabular rounded-md bg-emerald px-1.5 py-0.5 text-[11px] font-bold text-white">
+        <span
+          role="img"
+          aria-label={`${th ? "พลังชีวิต" : "Health"} ${hp}`}
+          className="rounded-md bg-emerald px-2 py-0.5 text-sm font-bold tabular-nums text-white"
+        >
           {hp}
         </span>
       </div>
+
+      {onPlay && (
+        <button
+          type="button"
+          disabled={!canPlay}
+          onClick={onPlay}
+          className="min-h-[48px] w-full rounded-xl bg-emerald px-2 py-1 text-sm font-bold leading-tight text-white disabled:bg-warm disabled:text-ink-muted"
+        >
+          {canPlay ? (th ? "ลงการ์ด" : "Play") : (disabledReason ?? (th ? "ลงการ์ด" : "Play"))}
+        </button>
+      )}
     </article>
   );
 }

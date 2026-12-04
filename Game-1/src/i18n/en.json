@@ -27,5 +27,15 @@
   "pdpaRequiredError": "Parent/guardian PDPA consent is required for users under 20.",
   "tutorialSkip": "Skip",
   "tutorialNext": "Next",
-  "tutorialDone": "Let's Go!"
+  "tutorialDone": "Let's Go!",
+  "navPrimaryLabel": "Primary navigation",
+  "languageSwitcherLabel": "Language switcher",
+  "sabbathSparringCta": "Play 0-Oil Friendly Sparring at Church",
+  "sabbathGotIt": "Got it",
+  "worshipRefundCta": "Return & Refund Lamp Oil",
+  "errorTitle": "Something went wrong",
+  "errorRetry": "Try again",
+  "backHome": "Back to Home",
+  "notFoundTitle": "Page not found",
+  "loadingLabel": "Loading…"
 }

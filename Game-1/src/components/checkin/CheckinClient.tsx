@@ -182,7 +182,7 @@ export function CheckinClient({
                 <button
                   type="button"
                   onClick={handleArrivalPulse}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-wood bg-warm px-3 py-1.5 text-xs font-semibold text-ink"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-wood bg-warm px-3 py-1.5 text-sm font-semibold text-ink"
                 >
                   <MapPin className="h-4 w-4 text-sky" aria-hidden="true" />
                   {nearSanctuary
@@ -211,7 +211,8 @@ export function CheckinClient({
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
                     aria-label={locale === "en" ? "Rotating 6-Digit Church PIN" : "PIN โบสถ์ 6 หลัก"}
-                    className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-4 py-2 text-base font-bold text-ink"
+                    autoComplete="one-time-code"
+                    className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-4 py-2 text-lg font-bold tracking-widest text-ink"
                   />
                   <button
                     type="submit"
@@ -244,7 +245,8 @@ export function CheckinClient({
                   placeholder={locale === "en" ? "Elder ID (from QR card)" : "รหัสผู้ใหญ่ (Elder ID)"}
                   value={elderId}
                   onChange={(e) => setElderId(e.target.value)}
-                  className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-sm text-ink"
+                  aria-label={locale === "en" ? "Elder ID" : "รหัสผู้ใหญ่ (Elder ID)"}
+                  className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink"
                 />
                 <input
                   type="text"
@@ -252,7 +254,8 @@ export function CheckinClient({
                   placeholder={locale === "en" ? "4-Char Backup Code or QR Token" : "รหัส 4 ตัวบนการ์ด หรือ Token"}
                   value={elderCode}
                   onChange={(e) => setElderCode(e.target.value)}
-                  className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-sm text-ink"
+                  aria-label={locale === "en" ? "Elder backup code or QR token" : "รหัสสำรองหรือ Token ของการ์ด"}
+                  className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink"
                 />
                 <button
                   type="submit"

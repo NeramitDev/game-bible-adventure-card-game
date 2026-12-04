@@ -27,15 +27,17 @@ export default async function RaidPage({
   if (!snapshot || snapshot.raid.churchId !== user.churchId) {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center p-6 text-center">
-        <div className="rounded-2xl border border-wood bg-card p-6">
-          <h1 className="text-lg font-bold text-ink">Raid not found</h1>
+        <section role="alert" className="rounded-2xl border-2 border-wood bg-card p-6">
+          <h1 className="thai-title-safe text-xl font-bold text-ink">
+            {user.preferredLocale === "th" ? "ไม่พบ Raid นี้" : "Raid not found"}
+          </h1>
           <Link
             href="/arena"
-            className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-emerald px-5 py-2.5 text-sm font-bold text-white"
+            className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-emerald px-5 py-2.5 text-base font-bold text-white"
           >
-            Back to Arena
+            {user.preferredLocale === "th" ? "กลับไป Arena" : "Back to Arena"}
           </Link>
-        </div>
+        </section>
       </main>
     );
   }

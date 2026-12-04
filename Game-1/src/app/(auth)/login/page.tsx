@@ -69,7 +69,7 @@ export default function LoginPage(): ReactElement {
               required
               value={inviteCode}
               onChange={(e) => setInviteCode(e.target.value)}
-              className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base font-medium text-ink focus:border-gold focus:outline-none"
+              className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base font-medium text-ink focus:border-gold"
             />
           </div>
 
@@ -83,7 +83,7 @@ export default function LoginPage(): ReactElement {
               required
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold focus:outline-none"
+              className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold"
             />
           </div>
 
@@ -97,7 +97,7 @@ export default function LoginPage(): ReactElement {
               required
               value={secret}
               onChange={(e) => setSecret(e.target.value)}
-              className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold focus:outline-none"
+              className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold"
             />
           </div>
 

@@ -12,6 +12,7 @@ import { BottomNav } from "@/components/shared/BottomNav";
 import { HexIslandMap } from "./HexIslandMap";
 import { MergeSilhouetteTooltip } from "./MergeSilhouetteTooltip";
 import { MascotBuilders } from "./MascotBuilders";
+import { tileName } from "./tile-labels";
 import type {
   BasicTileType,
   BiblePack,
@@ -155,16 +156,20 @@ export function HomeHubClient({
         placement?: { mergedLandmark: string | null; unityHaloGranted: boolean };
       };
       if (!res.ok || !body.snapshot) {
-        setFeedback(body.error ?? "Could not place tile");
+        setFeedback(
+          body.error ??
+            (locale === "en" ? "Could not place the tile. Please try again." : "วางไทล์ไม่สำเร็จ ลองอีกครั้ง"),
+        );
         return;
       }
       setSnapshot(body.snapshot);
       setSelectedCoord(null);
       if (body.placement?.mergedLandmark) {
+        const landmark = tileName(body.placement.mergedLandmark, locale);
         setFeedback(
           locale === "en"
-            ? `Merged into ${body.placement.mergedLandmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`
-            : `รวมสำเร็จเป็น ${body.placement.mergedLandmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`,
+            ? `Merged into ${landmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`
+            : `รวมสำเร็จเป็น ${landmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`,
         );
       } else {
         setFeedback(locale === "en" ? "Tile placed on Church Island!" : "วางไทล์บนเกาะเรียบร้อย!");
@@ -174,11 +179,14 @@ export function HomeHubClient({
     }
   }
 
-  const occupiedSelected =
-    selectedCoord !== null &&
-    snapshot.tiles.some(
-      (t) => t.q === selectedCoord.q && t.r === selectedCoord.r,
-    );
+  const th = locale === "th";
+  const occupiedTile =
+    selectedCoord !== null
+      ? snapshot.tiles.find((t) => t.q === selectedCoord.q && t.r === selectedCoord.r)
+      : undefined;
+  const occupiedSelected = Boolean(occupiedTile);
+  const noPlacementsLeft = snapshot.userWeeklyPlacementsRemaining <= 0;
+  const wellbeingPct = Math.min(100, Math.max(0, snapshot.wellbeingScore));
 
   return (
     <div className="min-h-screen bg-parchment pb-24">
@@ -201,28 +209,44 @@ export function HomeHubClient({
 
       <main className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-5">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-wood bg-card p-4">
-          <div>
+          <div className="min-w-0 flex-1">
             <h1 className="thai-title-safe text-xl font-bold text-ink">
-              {locale === "en" ? "Shared Church Island" : "เกาะสามัคคีธรรม (37 ช่อง)"}
+              {th ? "เกาะสามัคคีธรรม (37 ช่อง)" : "Shared Church Island"}
             </h1>
-            <p className="text-xs text-ink-muted">
-              {locale === "en"
-                ? `Wellbeing ${snapshot.wellbeingScore}/100 · XP ${snapshot.xp} · ${snapshot.userWeeklyPlacementsRemaining}/2 tiles left this week`
-                : `ความสุขเกาะ ${snapshot.wellbeingScore}/100 · XP ${snapshot.xp} · เหลือวางอีก ${snapshot.userWeeklyPlacementsRemaining}/2 ชิ้นสัปดาห์นี้`}
+            <div className="mt-1 max-w-xs">
+              <div className="flex items-center justify-between text-sm font-semibold text-ink">
+                <span>{th ? "ความสุขเกาะ" : "Wellbeing"}</span>
+                <span className="tabular-nums">{snapshot.wellbeingScore}/100</span>
+              </div>
+              <div
+                role="progressbar"
+                aria-label={th ? "ความสุขเกาะ" : "Island wellbeing"}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={snapshot.wellbeingScore}
+                className="mt-0.5 h-2.5 w-full overflow-hidden rounded-full bg-warm"
+              >
+                <div className="h-full bg-emerald transition-[width] duration-300" style={{ width: `${wellbeingPct}%` }} />
+              </div>
+            </div>
+            <p className="mt-1 text-sm text-ink-muted">
+              {th
+                ? `XP ${snapshot.xp} · เหลือวางอีก ${snapshot.userWeeklyPlacementsRemaining}/2 ชิ้นสัปดาห์นี้`
+                : `XP ${snapshot.xp} · ${snapshot.userWeeklyPlacementsRemaining}/2 tiles left this week`}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <Link
               href="/checkin"
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-emerald bg-emerald/10 px-3.5 py-2 text-xs font-semibold text-emerald"
+              className="inline-flex min-h-[44px] items-center rounded-xl border border-emerald bg-emerald/10 px-3.5 py-2 text-sm font-semibold text-emerald"
             >
               {locale === "en" ? "Church Check-in & Elder QR" : "เช็คอินโบสถ์ & QR ผู้ใหญ่"}
             </Link>
             {role === "LEADER" && (
               <Link
                 href="/leader"
-                className="inline-flex min-h-[44px] items-center rounded-xl border border-sky bg-sky/10 px-3.5 py-2 text-xs font-semibold text-sky"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-sky bg-sky/10 px-3.5 py-2 text-sm font-semibold text-sky"
               >
                 {locale === "en" ? "Leader Panel" : "แผงควบคุมพี่เลี้ยง"}
               </Link>
@@ -238,7 +262,7 @@ export function HomeHubClient({
         ) : (
           <>
             <section className="rounded-2xl border border-wood bg-card p-3.5">
-              <p className="mb-2 text-xs font-semibold text-ink-muted">
+              <p className="mb-2 text-sm font-semibold text-ink">
                 {locale === "en"
                   ? "1) Pick a Basic Tile to see dashed gold Merge Silhouettes:"
                   : "1) เลือกไทล์เพื่อดูกรอบ Merge สีทองบนเกาะ:"}
@@ -269,6 +293,11 @@ export function HomeHubClient({
               </div>
             </section>
 
+            <p className="-mb-2 text-sm font-semibold text-ink">
+              {th
+                ? "2) แตะช่องบนเกาะที่ต้องการวางไทล์ (ช่องที่มี ★ จะรวมเป็นอาคารพิเศษ)"
+                : "2) Tap a hex to place your tile (★ hexes can merge into a landmark)"}
+            </p>
             <HexIslandMap
               tiles={snapshot.tiles}
               mergeHints={activeHints}
@@ -285,21 +314,36 @@ export function HomeHubClient({
             />
 
             {selectedCoord && !occupiedSelected && (
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald bg-card p-3.5">
-                <p className="text-sm font-medium text-ink">
-                  {locale === "en"
-                    ? `Place ${tileInHand} at (${selectedCoord.q}, ${selectedCoord.r})`
-                    : `วาง ${tileInHand} ที่ช่อง (${selectedCoord.q}, ${selectedCoord.r})`}
-                </p>
+              <div className="sticky bottom-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald bg-card p-3.5">
+                <div className="min-w-0 flex-1">
+                  <p className="text-base font-semibold text-ink">
+                    {th
+                      ? `วาง ${tileName(tileInHand, locale)} ที่ช่อง (${selectedCoord.q}, ${selectedCoord.r})`
+                      : `Place ${tileName(tileInHand, locale)} at (${selectedCoord.q}, ${selectedCoord.r})`}
+                  </p>
+                  {noPlacementsLeft && (
+                    <p className="text-sm font-semibold text-coral">
+                      {th ? "สัปดาห์นี้วางครบ 2 ชิ้นแล้ว รอสัปดาห์หน้า" : "You've placed all 2 tiles this week — back next week."}
+                    </p>
+                  )}
+                </div>
                 <button
                   type="button"
-                  disabled={placing || snapshot.userWeeklyPlacementsRemaining <= 0}
+                  disabled={placing || noPlacementsLeft}
                   onClick={() => void handlePlaceTile()}
-                  className="min-h-[48px] rounded-xl bg-emerald px-5 py-2.5 text-sm font-bold text-white hover:opacity-95 disabled:opacity-50"
+                  className="min-h-[48px] rounded-xl bg-emerald px-5 py-2.5 text-base font-bold text-white hover:opacity-95 disabled:bg-warm disabled:text-ink-muted"
                 >
                   {locale === "en" ? "Place Tile" : "วางไทล์"}
                 </button>
               </div>
+            )}
+
+            {occupiedTile && (
+              <p className="rounded-2xl border border-wood bg-card p-3.5 text-base text-ink">
+                {th
+                  ? `ช่องนี้มี ${tileName(occupiedTile.tileType, locale)} อยู่แล้ว เลือกช่องว่างเพื่อวางไทล์`
+                  : `${tileName(occupiedTile.tileType, locale)} is already here — pick an empty hex to place a tile.`}
+              </p>
             )}
 
             {feedback && (

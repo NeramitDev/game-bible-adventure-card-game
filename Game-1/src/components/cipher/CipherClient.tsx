@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactElement } from "react";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Check } from "lucide-react";
 import { formatScriptureRef } from "@/domain/quiz/bible-pack";
 import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
 import { WorshipLockScreen } from "@/components/shared/WorshipLockScreen";
@@ -148,14 +148,14 @@ export function CipherClient({
               <h1 className="thai-title-safe text-xl font-bold text-ink">
                 {locale === "en" ? "Daily Paper Bible Cipher" : "รหัสพระคัมภีร์ประจำวัน (ไม่จับเวลา)"}
               </h1>
-              <p className="text-xs text-ink-muted">
+              <p className="text-sm text-ink-muted">
                 {locale === "en"
                   ? "Open your physical Bible to read and unlock Awakening Shards."
                   : "เปิดพระคัมภีร์เล่มจริงคู่กัน เพื่อรับ Awakening Shards"}
               </p>
             </div>
           </div>
-          <span className="font-tabular rounded-xl border border-gold bg-amber/50 px-3 py-1.5 text-xs font-bold text-ink">
+          <span className="shrink-0 rounded-xl border border-gold bg-amber/50 px-3 py-1.5 text-sm font-bold tabular-nums text-ink">
             {shards} Shards
           </span>
         </div>
@@ -189,13 +189,16 @@ export function CipherClient({
                   disabled={completed}
                   aria-pressed={selectedIndex === idx}
                   onClick={() => setSelectedIndex(idx)}
-                  className={`min-h-[48px] rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                  className={`flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-base font-semibold leading-relaxed transition-colors disabled:cursor-not-allowed ${
                     selectedIndex === idx
                       ? "border-2 border-emerald bg-emerald/10 text-ink"
-                      : "border-wood bg-parchment text-ink hover:bg-warm"
-                  }`}
+                      : "border-wood bg-parchment text-ink hover:bg-warm disabled:hover:bg-parchment"
+                  } ${completed && selectedIndex !== idx ? "opacity-70" : ""}`}
                 >
-                  {opt}
+                  <span>{opt}</span>
+                  {selectedIndex === idx && (
+                    <Check className="h-5 w-5 shrink-0 text-emerald" aria-hidden="true" />
+                  )}
                 </button>
               ))}
             </div>
@@ -226,14 +229,23 @@ export function CipherClient({
                   : "คุณทำรหัสพระคัมภีร์วันนี้ครบแล้ว พบกันใหม่พรุ่งนี้!"}
               </p>
             ) : (
-              <button
-                type="button"
-                disabled={selectedIndex === null || submitting}
-                onClick={() => void handleSubmit()}
-                className="mt-5 min-h-[48px] w-full rounded-xl bg-emerald px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:opacity-50"
-              >
-                {locale === "en" ? "Submit Cipher Answer" : "ส่งคำตอบ"}
-              </button>
+              <>
+                <button
+                  type="button"
+                  disabled={selectedIndex === null || submitting}
+                  onClick={() => void handleSubmit()}
+                  className="mt-5 min-h-[48px] w-full rounded-xl bg-emerald px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:bg-warm disabled:text-ink-muted"
+                >
+                  {submitting
+                    ? locale === "en" ? "Submitting…" : "กำลังส่ง…"
+                    : locale === "en" ? "Submit Cipher Answer" : "ส่งคำตอบ"}
+                </button>
+                {selectedIndex === null && (
+                  <p className="mt-2 text-center text-sm text-ink-muted">
+                    {locale === "en" ? "Pick an answer first" : "เลือกคำตอบก่อน"}
+                  </p>
+                )}
+              </>
             )}
           </section>
         )}

@@ -27,5 +27,15 @@
   "pdpaRequiredError": "กรุณายืนยันความยินยอมผู้ปกครอง (PDPA) สำหรับผู้ใช้อายุต่ำกว่า 20 ปี",
   "tutorialSkip": "ข้าม",
   "tutorialNext": "ถัดไป",
-  "tutorialDone": "เริ่มเลย!"
+  "tutorialDone": "เริ่มเลย!",
+  "navPrimaryLabel": "เมนูหลัก",
+  "languageSwitcherLabel": "สลับภาษา",
+  "sabbathSparringCta": "ซ้อมกับเพื่อนที่โบสถ์ (ไม่ใช้น้ำมัน)",
+  "sabbathGotIt": "เข้าใจแล้ว",
+  "worshipRefundCta": "ออกจากแมตช์และรับน้ำมันตะเกียงคืน",
+  "errorTitle": "มีบางอย่างผิดพลาด",
+  "errorRetry": "ลองอีกครั้ง",
+  "backHome": "กลับหน้าหลัก",
+  "notFoundTitle": "ไม่พบหน้านี้",
+  "loadingLabel": "กำลังโหลด…"
 }

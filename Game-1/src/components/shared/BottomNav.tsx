@@ -21,10 +21,10 @@ export function BottomNav({ locale }: { locale: Locale }): ReactElement {
 
   return (
     <nav
-      aria-label="Primary navigation"
-      className="fixed bottom-0 left-0 right-0 z-30 border-t border-wood bg-warm/95 backdrop-blur"
+      aria-label={msg.navPrimaryLabel}
+      className="fixed bottom-0 left-0 right-0 z-30 border-t border-wood bg-warm pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="mx-auto grid max-w-4xl grid-cols-4 gap-1 px-2 py-1.5">
+      <div className="mx-auto grid max-w-xl grid-cols-4 gap-1 px-2 py-1.5">
         {tabs.map((tab) => {
           const active =
             tab.href === "/"
@@ -35,14 +35,15 @@ export function BottomNav({ locale }: { locale: Locale }): ReactElement {
             <Link
               key={tab.href}
               href={tab.href}
-              className={`flex min-h-[48px] flex-col items-center justify-center rounded-xl px-2 py-1 text-xs font-semibold transition-colors ${
+              aria-current={active ? "page" : undefined}
+              className={`flex min-h-[52px] flex-col items-center justify-center rounded-xl px-1 py-1 text-xs font-semibold leading-tight transition-colors ${
                 active
-                  ? "bg-card text-ink border border-gold shadow-xs"
+                  ? "bg-card text-ink border border-gold"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
-              <Icon className="h-4 w-4 mb-0.5" aria-hidden="true" />
-              <span className="truncate max-w-full">{tab.label}</span>
+              <Icon className="h-5 w-5 mb-0.5" aria-hidden="true" />
+              <span className="text-center">{tab.label}</span>
             </Link>
           );
         })}

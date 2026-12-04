@@ -93,7 +93,7 @@ export function BibleVersionDropdown({
           disabled={loading}
           value={selected}
           onChange={(e) => void switchVersion(e.target.value as BibleVersionCode)}
-          className="min-h-[44px] rounded-xl border border-wood bg-card px-3 py-1.5 text-sm font-semibold text-ink focus:border-gold focus:outline-none"
+          className="min-h-[44px] rounded-xl border border-wood bg-card px-3 py-1.5 text-sm font-semibold text-ink focus:border-gold"
         >
           {manifest.versions.map((v) => (
             <option key={v.code} value={v.code}>

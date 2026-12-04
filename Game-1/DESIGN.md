@@ -39,7 +39,8 @@ Viewed at `8–12 meters` on 16:9 youth-room projectors:
 
 - **Font Stack (`next/font/google` with `subsets: ['latin', 'thai']`):**
   - **CSS Order:** `'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif` (body) and `'Prompt', 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif` (headings/card titles).
-  - **Numeric / Timers / Codes:** `'JetBrains Mono', monospace` with `font-variant-numeric: tabular-nums`.
+  - **Numeric / Timers / Codes:** `'JetBrains Mono', monospace` with `font-variant-numeric: tabular-nums`. Use it ONLY for countdown timers, room codes, PINs and check-in codes. Labels, stats text and sentences (`Turn 1/6`, `Boss HP`, `Spirit 35/100`) use the body face with `tabular-nums` (no mono).
+  - **Minimum text size:** `12px` anywhere (no `text-[10px]`/`text-[11px]`); Thai needs the room for tone marks.
 - **Thai Diacritic Safety:** Body text enforces `line-height: 1.6`; card titles enforce `line-height: 1.375` with `>= 6px` vertical padding so upper Thai tone marks never clip.
 - **Role-Based Sizing & Tap Floors:**
   - **Mobile PWA (`360px–430px`):** Body `15–16px`, buttons/quiz choices `min-h-[48px]`.
@@ -51,12 +52,15 @@ Viewed at `8–12 meters` on 16:9 youth-room projectors:
 ## 4. Core Screen & Component Specifications
 
 - **Global Top Bar & Bottom Nav:** Top bar shows Lamp Oil (`●●○ 2/3`), Sanctuary Window pill, `LocaleToggle` (`TH | EN`), and **`BibleVersionDropdown`** (`TH1971` / `THSV11` / `ESV` / `NIV` — shows inline spinner while lazy-fetching pack and retains previous pack with retry toast on error). Bottom nav has 4 thumb-reachable tabs: `Island`, `Arena`, `Cipher`, `Deck`.
-- **Generic TCG Card Anatomy (`2:3` ratio, `w-[136px] sm:w-[152px]`):** Mana gem (`--color-sky`), bilingual title (`--color-ink`), `<GameAsset slot="cards" />` (`5:4` box, `viewBox="0 0 240 192"`), keyword pill, concise effect (`max 2 lines`), version-formatted Scripture Ref (`Book Ch:Vs` only), ATK/HP badges, and gold border gradient on `2A`.
+- **Generic TCG Card Anatomy (`2:3` ratio, `w-[136px] sm:w-[152px]`):** Mana gem (`--color-sky`), bilingual title (`--color-ink`), `<GameAsset slot="cards" />` (`5:4` box, `viewBox="0 0 240 192"`), keyword pill, concise effect (`max 2 lines`), version-formatted Scripture Ref (`Book Ch:Vs` only), ATK/HP badges, and flat `2px` gold border on `2A` (no gradients). Play/primary card action is a `min-h-[48px]` button.
 - **37-Hex Interactive Island (`HexIslandMap.tsx`):** Pointy-top SVG hex grid (`viewBox="-260 -260 520 520"`), `(0,0)` Sanctuary Spring, TerraScape dashed gold silhouette hints (`"Merge -> Upper Room"`), pulsing gold Unity Halo for `>= 2` contributors, and roaming Mascots (sleeping campfire state at `0` Lamp Oil).
 - **Quiz Clash Panel (`QuizClashPanel.tsx`):** Server-synced timer bar (`15s` `MCQ_4` / `10s` `TRUE_FALSE`), Combo chip, 5 Lifeline chips, strike-through disabled state for server-masked `ELIMINATE_TWO` wrong choices, and reference-only flash on miss.
 - **Calm States & Printable Elder QR:** `WORSHIP_LOCK` Sabbath Amber lantern screen (pausing matches cleanly); A4 `@media print` `2 × 4` (`85 × 55mm`) high-contrast Elder QR Cards in `/leader` displaying signed weekly QR, Elder name, and 4-char weekly backup code.
 
 ---
+
+- **Focus & Dialogs:** One global keyboard ring (`:focus-visible`, `3px solid --color-sky`, `2px` offset); never remove it. Modals (`role="dialog"`) move focus inside, trap Tab, close on `Esc`, and restore focus on close.
+- **State Patterns (every screen):** *Loading* = spinner + text (never blank); *Error* = `role="alert"` card with a retry action and a way home (never raw server error strings); *Disabled* = reduced opacity AND the reason shown next to the control; *Connection lost* (SSE) = visible "reconnecting" banner; *Image load failure* falls back to the built-in SVG placeholder.
 
 ## 5. Build-Time Modular Asset Slot & Custom Art Override Spec
 

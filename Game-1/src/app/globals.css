@@ -35,12 +35,28 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    line-height: 1.375; /* Thai tone marks need >1.3 or they clip */
+  }
+
+  /* Keyboard focus: one visible ring everywhere (never removed, only on keyboard) */
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 2px;
   }
 }
 
 .font-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes halo-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.halo-pulse {
+  animation: halo-pulse 2.4s ease-in-out infinite;
 }
 
 .thai-title-safe {

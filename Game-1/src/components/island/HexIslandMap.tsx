@@ -9,6 +9,7 @@ import type {
   Locale,
   MergeHint,
 } from "@/domain/shared/types";
+import { SHORT_TILE_LABELS, tileName } from "./tile-labels";
 
 const HEX_SIZE = 38;
 const DRAW_RADIUS = 34;
@@ -29,20 +30,6 @@ function hexPolygonPoints(cx: number, cy: number, radius: number): string {
   }
   return pts.join(" ");
 }
-
-const SHORT_LABELS: Record<string, string> = {
-  prayer_tent: "Pray",
-  worship_camp: "Camp",
-  word_scroll: "Word",
-  fellowship_fire: "Fire",
-  water_dam: "Dam",
-  garden_plot: "Farm",
-  upper_room: "Upper",
-  lighthouse_tower: "Light",
-  agape_feast_hall: "Agape",
-  youth_cell_hub: "Cell",
-  sanctuary_amphitheater: "Hall",
-};
 
 const ALL_COORDS = allValidIslandCoords();
 
@@ -78,7 +65,7 @@ export function HexIslandMap({
   return (
     <div className="rounded-2xl border-2 border-wood bg-card p-3">
       <svg
-        viewBox="-260 -260 520 520"
+        viewBox="-232 -212 464 424"
         className="mx-auto w-full max-w-[440px] select-none"
         role="img"
         aria-label={
@@ -96,31 +83,43 @@ export function HexIslandMap({
             selectedCoord.r === coord.r;
           const { x, y } = axialToPixel(coord.q, coord.r);
 
-          let fill = "#F2E8D5";
-          let stroke = "#DECBB1";
+          // Colours come from the design tokens in globals.css (never hard-coded hex).
+          let fill = "var(--color-warm)";
+          let fillOpacity = 1;
+          let stroke = "var(--color-wood)";
           let strokeWidth = 2;
           let dash: string | undefined;
 
           if (isCenter) {
-            fill = "#E5EFFA";
-            stroke = "#2B6CB0";
+            fill = "var(--color-sky)";
+            fillOpacity = 0.18;
+            stroke = "var(--color-sky)";
             strokeWidth = 3;
           } else if (tile) {
-            fill = tile.isMerged ? "#F4E3B8" : "#FFFDF8";
-            stroke = tile.isUnityHalo ? "#D99B26" : "#2B2118";
+            fill = tile.isMerged ? "var(--color-amber)" : "var(--color-card)";
+            stroke = tile.isUnityHalo ? "var(--color-gold)" : "var(--color-ink)";
             strokeWidth = tile.isUnityHalo ? 3.5 : 2;
           } else if (hint) {
-            fill = "#FAF6EE";
-            stroke = "#D99B26";
+            fill = "var(--color-parchment)";
+            stroke = "var(--color-gold)";
             strokeWidth = 2.5;
             dash = "6 4";
           }
 
           if (isSelected && !isCenter) {
-            stroke = "#2E7D5B";
-            strokeWidth = 3.5;
+            stroke = "var(--color-emerald)";
+            strokeWidth = 4;
             dash = undefined;
           }
+
+          const th = locale === "th";
+          const cellName = isCenter
+            ? th ? "น้ำพุแห่งสถานนมัสการ" : "Sanctuary Spring"
+            : tile
+              ? tileName(tile.tileType, locale)
+              : hint
+                ? `${th ? "คำใบ้รวมเป็น" : "Merge hint"} ${tileName(hint.targetLandmark, locale)}`
+                : th ? "ช่องว่าง" : "Empty";
 
           return (
             <g
@@ -129,15 +128,8 @@ export function HexIslandMap({
               data-merge-hint={hint?.targetLandmark ?? undefined}
               role={isCenter ? undefined : "button"}
               tabIndex={isCenter ? undefined : 0}
-              aria-label={`Hex (${coord.q}, ${coord.r})${
-                isCenter
-                  ? " Sanctuary Spring"
-                  : tile
-                    ? ` ${tile.tileType}`
-                    : hint
-                      ? ` Merge hint ${hint.targetLandmark}`
-                      : " Empty"
-              }`}
+              aria-label={`${th ? "ช่อง" : "Hex"} (${coord.q}, ${coord.r}) ${cellName}`}
+              aria-pressed={isCenter ? undefined : isSelected}
               onClick={() => {
                 if (!isCenter) onSelectHex(coord);
               }}
@@ -152,38 +144,53 @@ export function HexIslandMap({
               <polygon
                 points={hexPolygonPoints(x, y, DRAW_RADIUS)}
                 fill={fill}
+                fillOpacity={fillOpacity}
                 stroke={stroke}
                 strokeWidth={strokeWidth}
                 strokeDasharray={dash}
               />
               {tile?.isUnityHalo && (
                 <polygon
+                  className="halo-pulse"
                   points={hexPolygonPoints(x, y, DRAW_RADIUS - 5)}
                   fill="none"
-                  stroke="#D99B26"
-                  strokeWidth={1.5}
+                  stroke="var(--color-gold)"
+                  strokeWidth={2}
                 />
               )}
               <text
                 x={x}
-                y={y + 4}
+                y={y + 4.5}
                 textAnchor="middle"
-                fontSize={isCenter ? 10 : 9.5}
+                fontSize={tile || isCenter ? 12 : 16}
                 fontWeight="700"
-                fill="#2B2118"
+                fill={tile || isCenter ? "var(--color-ink)" : "var(--color-ink-muted)"}
+                aria-hidden="true"
               >
                 {isCenter
-                  ? "Spring"
+                  ? th ? "น้ำพุ" : "Spring"
                   : tile
-                    ? SHORT_LABELS[tile.tileType] ?? tile.tileType
+                    ? (SHORT_TILE_LABELS[tile.tileType]?.[locale] ?? tile.tileType)
                     : hint
                       ? "★"
-                      : `${coord.q},${coord.r}`}
+                      : tileInHand
+                        ? "+"
+                        : ""}
               </text>
             </g>
           );
         })}
       </svg>
+      <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-ink">
+        <li>
+          <span aria-hidden="true" className="font-bold text-gold">★</span>{" "}
+          {locale === "th" ? "วางแล้วรวมเป็นอาคารพิเศษได้" : "Placing here can merge"}
+        </li>
+        <li>
+          <span aria-hidden="true" className="font-bold text-gold">◇</span>{" "}
+          {locale === "th" ? "กรอบทอง = ช่วยกันสร้าง (Unity Halo)" : "Gold ring = built together (Unity Halo)"}
+        </li>
+      </ul>
     </div>
   );
 }

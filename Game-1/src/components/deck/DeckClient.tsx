@@ -92,7 +92,7 @@ export function DeckClient({
       });
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setStatusMsg(body.error ?? "Failed to save deck");
+        setStatusMsg(body.error ?? (locale === "en" ? "Could not save the deck. Please try again." : "บันทึกเด็คไม่สำเร็จ ลองอีกครั้ง"));
         return;
       }
       setStatusMsg(locale === "en" ? "8-Card Deck saved!" : "บันทึกเด็ค 8 ใบสำเร็จ!");
@@ -115,7 +115,7 @@ export function DeckClient({
         nextAwakeningShards?: number;
       };
       if (!res.ok) {
-        setStatusMsg(body.error ?? "Failed to awaken card");
+        setStatusMsg(body.error ?? (locale === "en" ? "Could not awaken the card. Please try again." : "ปลุกพลังการ์ดไม่สำเร็จ ลองอีกครั้ง"));
         return;
       }
       setOwnedMap((prev) => {
@@ -129,8 +129,9 @@ export function DeckClient({
       if (typeof body.nextAwakeningShards === "number") {
         setShards(body.nextAwakeningShards);
       }
+      const awakenedName = cardsCatalog.find((c) => c.id === cardId)?.name[locale] ?? cardId;
       setStatusMsg(
-        locale === "en" ? `Awakened ${cardId} to 2A!` : `ปลุกพลัง (2A) การ์ด ${cardId} สำเร็จ!`,
+        locale === "en" ? `Awakened ${awakenedName} to 2A!` : `ปลุกพลัง (2A) ${awakenedName} สำเร็จ!`,
       );
     } finally {
       setAwakeningId(null);
@@ -149,27 +150,51 @@ export function DeckClient({
         hasSwordCarrier={hasSwordCarrier}
       />
 
-      <main className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-wood bg-card p-4">
+      <main className="mx-auto flex max-w-4xl flex-col gap-4 px-4 pb-5">
+        <header className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b border-wood bg-parchment px-4 py-3">
           <div>
             <h1 className="thai-title-safe text-xl font-bold text-ink">
               {locale === "en" ? "8-Card Deck & 2A Awakening" : "จัดเด็ค 8 ใบ & ปลุกพลัง 2A"}
             </h1>
-            <p className="font-tabular text-xs text-ink-muted">
-              {locale === "en"
-                ? `Selected: ${deckIds.length}/${BALANCE.DECK_SIZE} · Awakening Shards: ${shards}`
-                : `เลือกแล้ว: ${deckIds.length}/${BALANCE.DECK_SIZE} ใบ · Shards: ${shards}`}
+            <p className="flex items-center gap-2 text-sm text-ink">
+              <span
+                role="img"
+                aria-label={locale === "en" ? `Selected ${deckIds.length} of ${BALANCE.DECK_SIZE}` : `เลือกแล้ว ${deckIds.length} จาก ${BALANCE.DECK_SIZE} ใบ`}
+                className="flex gap-1"
+              >
+                {Array.from({ length: BALANCE.DECK_SIZE }, (_, i) => (
+                  <span
+                    key={i}
+                    aria-hidden="true"
+                    className={`h-3 w-3 rounded-full border-2 border-emerald ${i < deckIds.length ? "bg-emerald" : "bg-transparent"}`}
+                  />
+                ))}
+              </span>
+              <span className="tabular-nums">
+                {locale === "en"
+                  ? `${deckIds.length}/${BALANCE.DECK_SIZE} · Shards ${shards}`
+                  : `${deckIds.length}/${BALANCE.DECK_SIZE} ใบ · Shards ${shards}`}
+              </span>
             </p>
           </div>
-          <button
-            type="button"
-            disabled={deckIds.length !== BALANCE.DECK_SIZE || savingDeck}
-            onClick={() => void handleSaveDeck()}
-            className="min-h-[48px] rounded-xl bg-emerald px-5 py-2.5 text-sm font-bold text-white hover:opacity-95 disabled:opacity-50"
-          >
-            {locale === "en" ? "Save 8-Card Deck" : "บันทึกเด็ค 8 ใบ"}
-          </button>
-        </div>
+          <div className="flex flex-col items-end">
+            <button
+              type="button"
+              disabled={deckIds.length !== BALANCE.DECK_SIZE || savingDeck}
+              onClick={() => void handleSaveDeck()}
+              className="min-h-[48px] rounded-xl bg-emerald px-5 py-2.5 text-base font-bold text-white hover:opacity-95 disabled:bg-warm disabled:text-ink-muted"
+            >
+              {locale === "en" ? "Save 8-Card Deck" : "บันทึกเด็ค 8 ใบ"}
+            </button>
+            {deckIds.length !== BALANCE.DECK_SIZE && (
+              <p className="mt-0.5 text-sm text-ink-muted">
+                {locale === "en"
+                  ? `Pick ${BALANCE.DECK_SIZE - deckIds.length} more`
+                  : `เลือกอีก ${BALANCE.DECK_SIZE - deckIds.length} ใบ`}
+              </p>
+            )}
+          </div>
+        </header>
 
         {statusMsg && (
           <p
@@ -180,7 +205,7 @@ export function DeckClient({
           </p>
         )}
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
           {cardsCatalog.map((card) => {
             const id = card.id as CardId;
             const owned = ownedMap.get(id);
@@ -201,21 +226,21 @@ export function DeckClient({
             return (
               <article
                 key={id}
-                className={`flex flex-col justify-between rounded-2xl border-2 bg-card p-3.5 ${
-                  isAwakened ? "border-gold" : "border-wood"
-                }`}
+                className={`flex flex-col justify-between rounded-2xl border-2 p-2.5 ${
+                  isAwakened ? "border-gold bg-amber/25" : inDeck ? "border-emerald bg-card" : "border-wood bg-card"
+                } ${isOwned ? "" : "opacity-80"}`}
               >
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-tabular rounded-lg bg-sky px-2 py-0.5 text-xs font-bold text-white">
-                      {card.cost} Mana
+                    <span className="rounded-lg bg-sky px-2 py-0.5 text-sm font-bold tabular-nums text-white">
+                      {card.cost} {locale === "en" ? "Mana" : "มานา"}
                     </span>
-                    <span className="rounded-lg bg-warm px-2 py-0.5 text-xs font-semibold text-ink">
+                    <span className="rounded-lg bg-warm px-2 py-0.5 text-xs font-bold text-ink">
                       {card.keyword}
                     </span>
                   </div>
 
-                  <div className="mx-auto mb-2 aspect-[5/4] w-full max-w-[180px]">
+                  <div className="mx-auto mb-2 aspect-[5/4] w-full max-w-[160px]">
                     <GameAsset
                       slot="cards"
                       id={id}
@@ -224,20 +249,20 @@ export function DeckClient({
                     />
                   </div>
 
-                  <h2 className="thai-title-safe text-base font-bold text-ink">
+                  <h2 className="thai-title-safe text-base font-bold leading-snug text-ink">
                     {card.name[locale]} {isAwakened ? "(2A)" : ""}
                   </h2>
-                  <p className="line-clamp-2 text-xs text-ink-muted">
+                  <p className="line-clamp-2 text-xs leading-[1.5] text-ink-muted">
                     {isAwakened ? card.awakenedDesc[locale] : card.baseDesc[locale]}
                   </p>
-                  <p className="mt-1 text-[11px] font-semibold text-sky">
+                  <p className="mt-1 text-xs font-semibold text-sky">
                     {formattedRef}
                   </p>
                 </div>
 
                 <div className="mt-3 flex flex-col gap-2">
                   <div className="flex items-center justify-between text-xs font-bold text-ink">
-                    <span className="font-tabular">
+                    <span className="tabular-nums">
                       ATK {isAwakened ? card.awakenedAtk : card.baseAtk} / HP{" "}
                       {isAwakened ? card.awakenedHp : card.baseHp}
                     </span>
@@ -249,12 +274,12 @@ export function DeckClient({
                   </div>
 
                   {isOwned && (
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="flex flex-col gap-2">
                       <button
                         type="button"
                         aria-pressed={inDeck}
                         onClick={() => toggleDeckCard(id)}
-                        className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-bold ${
+                        className={`min-h-[48px] rounded-xl px-3 py-1.5 text-sm font-bold ${
                           inDeck
                             ? "bg-emerald text-white"
                             : "border border-wood bg-warm text-ink"
@@ -270,18 +295,27 @@ export function DeckClient({
                       </button>
 
                       {!isAwakened ? (
+                        <>
                         <button
                           type="button"
                           disabled={shards < AWAKEN_SHARD_COST || awakeningId === id}
                           onClick={() => void handleAwaken(id)}
-                          className="min-h-[44px] rounded-xl border border-gold bg-amber px-3 py-1.5 text-xs font-bold text-ink disabled:opacity-50"
+                          className="min-h-[48px] rounded-xl border border-gold bg-amber px-3 py-1.5 text-sm font-bold text-ink disabled:border-wood disabled:bg-warm disabled:text-ink-muted"
                         >
                           {locale === "en"
                             ? `Awaken (${AWAKEN_SHARD_COST})`
                             : `ปลุก 2A (${AWAKEN_SHARD_COST})`}
                         </button>
+                        {shards < AWAKEN_SHARD_COST && (
+                          <p className="-mt-1 text-xs text-ink-muted">
+                            {locale === "en"
+                              ? `Needs ${AWAKEN_SHARD_COST} Shards`
+                              : `ต้องมี Shards ${AWAKEN_SHARD_COST}`}
+                          </p>
+                        )}
+                        </>
                       ) : (
-                        <span className="flex min-h-[44px] items-center justify-center rounded-xl bg-amber/50 text-xs font-bold text-ink">
+                        <span className="flex min-h-[48px] items-center justify-center rounded-xl bg-amber/50 text-sm font-bold text-ink">
                           2A Max
                         </span>
                       )}

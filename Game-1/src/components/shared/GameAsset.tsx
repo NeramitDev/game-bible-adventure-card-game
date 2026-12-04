@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import assetManifest from "@/content/asset-manifest.json";
 import { HeroPlaceholderSvg } from "@/components/svg/heroes";
 import { CardPlaceholderSvg } from "@/components/svg/cards";
@@ -43,18 +43,21 @@ export function GameAsset({
   className = "w-full h-full",
   manifestOverride,
 }: GameAssetProps): ReactElement {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const resolvedVariant = variant ?? DEFAULT_VARIANT[slot];
   const manifest = manifestOverride ?? (assetManifest as Record<string, string>);
   const lookupKey = `${slot}/${id}-${resolvedVariant}`;
   const customUrl = manifest[lookupKey];
 
-  if (customUrl) {
+  // A custom file that 404s or is corrupt falls back to the built-in SVG placeholder.
+  if (customUrl && customUrl !== failedUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={customUrl}
         alt={alt}
         loading="lazy"
+        onError={() => setFailedUrl(customUrl)}
         className={`w-full h-full object-contain ${className}`.trim()}
       />
     );

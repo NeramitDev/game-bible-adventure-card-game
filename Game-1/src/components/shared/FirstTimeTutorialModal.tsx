@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState, type ReactElement } from "react";
 import thMessages from "@/i18n/th.json";
 import enMessages from "@/i18n/en.json";
 import type { Locale } from "@/domain/shared/types";
 import { GameAsset } from "./GameAsset";
+import { useDialogFocus } from "./useDialogFocus";
 
 const STORAGE_KEY = "ba_tutorial_dismissed_v1";
 
@@ -69,10 +70,6 @@ export function FirstTimeTutorialModal({
 
   if (!open) return null;
 
-  const steps = STEPS[locale];
-  const current = steps[stepIndex] ?? steps[0]!;
-  const isLast = stepIndex >= steps.length - 1;
-
   function dismiss(): void {
     try {
       window.localStorage.setItem(STORAGE_KEY, "1");
@@ -84,13 +81,44 @@ export function FirstTimeTutorialModal({
   }
 
   return (
+    <TutorialDialog
+      locale={locale}
+      msg={msg}
+      stepIndex={stepIndex}
+      onNext={() => setStepIndex((i) => i + 1)}
+      onDismiss={dismiss}
+    />
+  );
+}
+
+function TutorialDialog({
+  locale,
+  msg,
+  stepIndex,
+  onNext,
+  onDismiss: dismiss,
+}: {
+  locale: Locale;
+  msg: typeof thMessages;
+  stepIndex: number;
+  onNext: () => void;
+  onDismiss: () => void;
+}): ReactElement {
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, dismiss);
+  const steps = STEPS[locale];
+  const current = steps[stepIndex] ?? steps[0]!;
+  const isLast = stepIndex >= steps.length - 1;
+
+  return (
     <div
+      ref={ref}
       role="dialog"
       aria-modal="true"
       aria-labelledby="tutorial-step-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border-2 border-wood bg-card p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl border-2 border-wood bg-card p-6">
         <div className="mx-auto mb-4 h-24 w-24">
           <GameAsset
             slot="mascots"
@@ -119,7 +147,7 @@ export function FirstTimeTutorialModal({
           <button
             type="button"
             onClick={dismiss}
-            className="min-h-[48px] rounded-xl px-4 py-2 text-sm font-semibold text-ink-muted hover:text-ink"
+            className="min-h-[48px] rounded-xl px-4 py-2 text-sm font-semibold text-ink hover:bg-warm"
           >
             {msg.tutorialSkip}
           </button>
@@ -129,7 +157,7 @@ export function FirstTimeTutorialModal({
               if (isLast) {
                 dismiss();
               } else {
-                setStepIndex((i) => i + 1);
+                onNext();
               }
             }}
             className="min-h-[48px] rounded-xl bg-emerald px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95"

@@ -29,7 +29,7 @@ export function MergeSilhouetteTooltip({
       aria-label={locale === "en" ? "Merge preview" : "ตัวอย่างการรวมไทล์"}
       className="rounded-2xl border-2 border-gold bg-amber/40 p-3.5 text-ink"
     >
-      <p className="text-xs font-bold uppercase tracking-wide text-ink-muted">
+      <p className="text-sm font-bold text-ink">
         {locale === "en"
           ? `Merge Preview at (${selectedCoord.q}, ${selectedCoord.r})`
           : `คำใบ้ Merge ที่ช่อง (${selectedCoord.q}, ${selectedCoord.r})`}
@@ -55,7 +55,7 @@ export function MergeSilhouetteTooltip({
                   {locale === "en" ? "Merge → " : "รวมเป็น → "}
                   {recipe.name[locale]}
                 </p>
-                <p className="text-xs text-ink-muted">{recipe.effectDesc[locale]}</p>
+                <p className="text-sm text-ink-muted">{recipe.effectDesc[locale]}</p>
               </div>
             </div>
           );

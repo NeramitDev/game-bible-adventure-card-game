@@ -24,8 +24,7 @@ export function WorshipLockScreen({
   return (
     <section
       role="status"
-      aria-live="polite"
-      className="mx-auto my-8 max-w-lg rounded-2xl border-2 border-gold bg-amber p-6 text-center text-ink shadow-md"
+      className="mx-auto my-8 max-w-lg rounded-2xl border-2 border-gold bg-amber p-6 text-center text-ink"
     >
       <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-card border border-gold">
         <Flame className="h-7 w-7 text-gold" aria-hidden="true" />
@@ -40,10 +39,7 @@ export function WorshipLockScreen({
           onClick={onAbandonMatch}
           className="mt-5 min-h-[48px] rounded-xl border border-ink/30 bg-card px-5 py-2.5 text-sm font-semibold text-ink hover:bg-warm"
         >
-          {abandonLabel ??
-            (locale === "en"
-              ? "Return & Refund Lamp Oil"
-              : "ออกจากแมตช์และรับน้ำมันตะเกียงคืน")}
+          {abandonLabel ?? msg.worshipRefundCta}
         </button>
       )}
     </section>

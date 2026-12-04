@@ -1,10 +1,11 @@
 "use client";
 
-import type { ReactElement } from "react";
+import { useRef, type ReactElement } from "react";
 import thMessages from "@/i18n/th.json";
 import enMessages from "@/i18n/en.json";
 import type { Locale } from "@/domain/shared/types";
 import { GameAsset } from "./GameAsset";
+import { useDialogFocus } from "./useDialogFocus";
 
 export interface SabbathRestModalProps {
   open: boolean;
@@ -13,23 +14,28 @@ export interface SabbathRestModalProps {
   onOpenSparring?: () => void;
 }
 
-export function SabbathRestModal({
-  open,
+export function SabbathRestModal(props: SabbathRestModalProps): ReactElement | null {
+  return props.open ? <SabbathRestDialog {...props} /> : null;
+}
+
+function SabbathRestDialog({
   locale,
   onClose,
   onOpenSparring,
-}: SabbathRestModalProps): ReactElement | null {
-  if (!open) return null;
+}: SabbathRestModalProps): ReactElement {
   const msg = locale === "en" ? enMessages : thMessages;
+  const ref = useRef<HTMLDivElement>(null);
+  useDialogFocus(ref, onClose);
 
   return (
     <div
+      ref={ref}
       role="dialog"
       aria-modal="true"
       aria-labelledby="sabbath-rest-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border-2 border-gold bg-card p-6 text-center shadow-xl">
+      <div className="w-full max-w-md rounded-2xl border-2 border-gold bg-card p-6 text-center">
         <div className="mx-auto mb-3 h-24 w-24">
           <GameAsset
             slot="mascots"
@@ -49,9 +55,7 @@ export function SabbathRestModal({
               onClick={onOpenSparring}
               className="min-h-[48px] w-full rounded-xl bg-emerald px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95"
             >
-              {locale === "en"
-                ? "Play 0-Oil Friendly Sparring at Church"
-                : "ซ้อมกับเพื่อนที่โบสถ์ (ไม่ใช้น้ำมัน)"}
+              {msg.sabbathSparringCta}
             </button>
           )}
           <button
@@ -59,7 +63,7 @@ export function SabbathRestModal({
             onClick={onClose}
             className="min-h-[48px] w-full rounded-xl border border-wood bg-warm px-4 py-2.5 text-sm font-semibold text-ink hover:bg-parchment"
           >
-            {locale === "en" ? "Got it" : "เข้าใจแล้ว"}
+            {msg.sabbathGotIt}
           </button>
         </div>
       </div>

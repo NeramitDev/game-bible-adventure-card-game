@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Noto_Sans_Thai, Plus_Jakarta_Sans, Prompt } from "next/font/google";
 import "./globals.css";
 
@@ -30,6 +30,12 @@ export const metadata: Metadata = {
   title: "Bible Adventure — Sanctuary Core",
   description: "Bilingual Church Youth RPG & Physical Bible Companion",
   manifest: "/manifest.webmanifest",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FAF6EE",
 };
 
 export default function RootLayout({

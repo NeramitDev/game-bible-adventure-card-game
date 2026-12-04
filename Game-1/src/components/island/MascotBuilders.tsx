@@ -41,7 +41,7 @@ export function MascotBuilders({
             </div>
             <div className="min-w-0">
               <p className="truncate text-xs font-bold text-ink">{m.name[locale]}</p>
-              <p className="text-[11px] text-ink-muted">
+              <p className="text-xs text-ink-muted">
                 {isSabbathRest
                   ? locale === "en"
                     ? "Resting (Zzz)"

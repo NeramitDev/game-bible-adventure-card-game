@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, type FormEvent, type ReactElement } from "react";
+import TH1971 from "@/content/bible-packs/TH1971.json";
 import { CANONICAL_BOOK_IDS, type BookId, type LocalizedText } from "@/domain/shared/types";
+
+const BOOK_NAMES = (TH1971 as { books: Record<string, { name: string }> }).books;
+const bookName = (id: string): string => BOOK_NAMES[id]?.name ?? id;
 
 export function ElderPortalClient({
   token,
@@ -30,20 +34,26 @@ export function ElderPortalClient({
   const [verseStart, setVerseStart] = useState(1);
   const [correctTrue, setCorrectTrue] = useState(true);
   const [qStatus, setQStatus] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"note" | "question" | null>(null);
 
   async function handleSaveNote(e: FormEvent): Promise<void> {
     e.preventDefault();
     setNoteStatus(null);
     const th = noteTh.trim() || noteEn.trim();
     const en = noteEn.trim() || noteTh.trim();
-    if (!th) return;
+    if (!th) {
+      setNoteStatus("กรุณาเขียนคำหนุนใจก่อนบันทึก");
+      return;
+    }
 
+    setBusy("note");
     const res = await fetch(`/api/elder/${encodeURIComponent(token)}/note`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ th, en }),
-    });
-    if (!res.ok) {
+    }).catch(() => null);
+    setBusy(null);
+    if (!res || !res.ok) {
       setNoteStatus("บันทึกข้อความไม่สำเร็จ กรุณาลองอีกครั้ง");
       return;
     }
@@ -55,8 +65,12 @@ export function ElderPortalClient({
     setQStatus(null);
     const th = promptTh.trim() || promptEn.trim();
     const en = promptEn.trim() || promptTh.trim();
-    if (!th) return;
+    if (!th) {
+      setQStatus("กรุณาเขียนข้อความคำถามก่อนส่ง");
+      return;
+    }
 
+    setBusy("question");
     const res = await fetch(`/api/elder/${encodeURIComponent(token)}/question`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -72,7 +86,12 @@ export function ElderPortalClient({
         chapter,
         verseStart,
       }),
-    });
+    }).catch(() => null);
+    setBusy(null);
+    if (!res) {
+      setQStatus("ส่งคำถามไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง");
+      return;
+    }
     const body = (await res.json().catch(() => ({}))) as { error?: string };
     if (!res.ok) {
       setQStatus(body.error ?? "ส่งคำถามไม่สำเร็จ");
@@ -92,7 +111,7 @@ export function ElderPortalClient({
         </h1>
         {activeWeeklyFocus && (
           <p className="mt-2 rounded-xl border border-gold bg-amber/40 px-4 py-2 text-[20px] font-semibold text-ink">
-            หัวข้อสัปดาห์นี้: {activeWeeklyFocus.titleI18n.th} ({activeWeeklyFocus.scriptureRef.bookId}{" "}
+            หัวข้อสัปดาห์นี้: {activeWeeklyFocus.titleI18n.th} ({bookName(activeWeeklyFocus.scriptureRef.bookId)}{" "}
             {activeWeeklyFocus.scriptureRef.chapter}:{activeWeeklyFocus.scriptureRef.verseStart})
           </p>
         )}
@@ -129,9 +148,10 @@ export function ElderPortalClient({
           </div>
           <button
             type="submit"
-            className="min-h-[56px] rounded-xl bg-emerald px-6 py-3 text-[20px] font-bold text-white"
+            disabled={busy !== null}
+            className="min-h-[56px] rounded-xl bg-emerald px-6 py-3 text-[20px] font-bold text-white disabled:bg-warm disabled:text-ink-muted"
           >
-            บันทึกคำหนุนใจ / Save Note
+            {busy === "note" ? "กำลังบันทึก…" : "บันทึกคำหนุนใจ / Save Note"}
           </button>
           {noteStatus && (
             <p role="status" className="rounded-xl bg-amber/50 p-3 text-[20px] font-bold text-ink">
@@ -170,8 +190,8 @@ export function ElderPortalClient({
               className="min-h-[56px] rounded-xl border-2 border-wood bg-parchment px-4 py-2 text-[20px] text-ink"
             />
           </div>
-          <div className="grid grid-cols-3 gap-3">
-            <div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="col-span-2 sm:col-span-1">
               <label htmlFor="elder-book" className="block text-[20px] font-bold text-ink">
                 พระธรรม
               </label>
@@ -183,7 +203,7 @@ export function ElderPortalClient({
               >
                 {CANONICAL_BOOK_IDS.map((b) => (
                   <option key={b} value={b}>
-                    {b}
+                    {bookName(b)}
                   </option>
                 ))}
               </select>
@@ -195,6 +215,7 @@ export function ElderPortalClient({
               <input
                 id="elder-ch"
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={150}
                 value={chapter}
@@ -209,6 +230,7 @@ export function ElderPortalClient({
               <input
                 id="elder-vs"
                 type="number"
+                inputMode="numeric"
                 min={1}
                 max={176}
                 value={verseStart}
@@ -218,21 +240,36 @@ export function ElderPortalClient({
             </div>
           </div>
 
-          <label className="flex min-h-[56px] items-center gap-3 rounded-xl border-2 border-wood bg-warm px-4 py-2 text-[20px] font-bold text-ink">
-            <input
-              type="checkbox"
-              checked={correctTrue}
-              onChange={(e) => setCorrectTrue(e.target.checked)}
-              className="h-6 w-6 accent-emerald"
-            />
-            <span>คำตอบที่ถูกต้องคือ &ldquo;จริง / True&rdquo;</span>
-          </label>
+<fieldset className="flex flex-col gap-2">
+            <legend className="mb-1 text-[20px] font-bold text-ink">คำตอบที่ถูกต้อง</legend>
+            {[
+              { v: true, label: "จริง / True" },
+              { v: false, label: "เท็จ / False" },
+            ].map((o) => (
+              <label
+                key={String(o.v)}
+                className={`flex min-h-[56px] items-center gap-3 rounded-xl border-2 px-4 py-2 text-[20px] font-bold text-ink ${
+                  correctTrue === o.v ? "border-emerald bg-emerald/10" : "border-wood bg-warm"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="elder-correct"
+                  checked={correctTrue === o.v}
+                  onChange={() => setCorrectTrue(o.v)}
+                  className="h-6 w-6 accent-emerald"
+                />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </fieldset>
 
           <button
             type="submit"
-            className="min-h-[56px] rounded-xl bg-sky px-6 py-3 text-[20px] font-bold text-white"
+            disabled={busy !== null}
+            className="min-h-[56px] rounded-xl bg-sky px-6 py-3 text-[20px] font-bold text-white disabled:bg-warm disabled:text-ink-muted"
           >
-            ส่งคำถาม / Suggest Question
+            {busy === "question" ? "กำลังส่ง…" : "ส่งคำถาม / Suggest Question"}
           </button>
           {qStatus && (
             <p role="status" className="rounded-xl bg-amber/50 p-3 text-[20px] font-bold text-ink">

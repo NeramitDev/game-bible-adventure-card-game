@@ -18,34 +18,24 @@ export function LocaleToggle({
     <div
       className="inline-flex items-center rounded-xl border border-wood bg-warm p-1"
       role="group"
-      aria-label="Language switcher"
+      aria-label={locale === "en" ? "Language switcher" : "สลับภาษา"}
     >
-      <button
-        type="button"
-        disabled={disabled}
-        aria-pressed={locale === "th"}
-        onClick={() => onChange("th")}
-        className={`min-h-[44px] rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
-          locale === "th"
-            ? "bg-card text-ink shadow-sm border border-gold"
-            : "text-ink-muted hover:text-ink"
-        }`}
-      >
-        TH
-      </button>
-      <button
-        type="button"
-        disabled={disabled}
-        aria-pressed={locale === "en"}
-        onClick={() => onChange("en")}
-        className={`min-h-[44px] rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
-          locale === "en"
-            ? "bg-card text-ink shadow-sm border border-gold"
-            : "text-ink-muted hover:text-ink"
-        }`}
-      >
-        EN
-      </button>
+      {(["th", "en"] as const).map((code) => (
+        <button
+          key={code}
+          type="button"
+          disabled={disabled}
+          aria-pressed={locale === code}
+          onClick={() => onChange(code)}
+          className={`min-h-[44px] rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors disabled:opacity-50 ${
+            locale === code
+              ? "bg-card text-ink border border-gold"
+              : "text-ink-muted hover:text-ink"
+          }`}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
     </div>
   );
 }

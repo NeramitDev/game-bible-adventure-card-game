@@ -24,10 +24,11 @@ export default async function ProjectorPage({
         data-testid="projector-unauthorized"
         className="flex min-h-screen flex-col items-center justify-center bg-proj-bg p-8 text-center text-proj-text"
       >
-        <h1 className="text-4xl font-bold text-proj-gold">
+        <h1 className="text-5xl font-bold leading-tight text-proj-gold">
           Projector Access Denied
         </h1>
-        <p className="mt-3 text-2xl text-proj-text/80">
+        <p className="mt-2 text-3xl text-proj-text">ไม่มีสิทธิ์เปิดหน้าจอโปรเจกเตอร์</p>
+        <p className="mt-4 max-w-4xl text-3xl leading-relaxed text-proj-text/80">
           Missing or invalid projectorToken. Ask a Youth Leader to launch the authorized Projector link from /leader.
         </p>
       </main>
@@ -41,7 +42,8 @@ export default async function ProjectorPage({
         data-testid="projector-unauthorized"
         className="flex min-h-screen flex-col items-center justify-center bg-proj-bg p-8 text-center text-proj-text"
       >
-        <h1 className="text-4xl font-bold text-proj-gold">Raid Not Found</h1>
+        <h1 className="text-5xl font-bold leading-tight text-proj-gold">Raid Not Found</h1>
+        <p className="mt-2 text-3xl text-proj-text">ไม่พบ Raid นี้</p>
       </main>
     );
   }

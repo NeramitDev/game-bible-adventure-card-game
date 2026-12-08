@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useCallback, useEffect, useState, type ReactElement } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import bossesCatalog from "@/content/bosses.json";
 import cardsCatalog from "@/content/cards.json";
@@ -73,17 +74,24 @@ export function BattleArena({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [connectionLost, setConnectionLost] = useState(false);
+  const [copiedRoomCode, setCopiedRoomCode] = useState(false);
+
+  const refreshSnapshot = useCallback(async () => {
+    try {
+      const r = await fetch(`/api/battles/${snapshot.matchId}`);
+      if (!r.ok) return;
+      const next = (await r.json()) as SerializableBattleSnapshot | null;
+      if (next?.matchId) setSnapshot(next);
+    } catch {
+      // ignore transient network errors
+    }
+  }, [snapshot.matchId]);
 
   useEffect(() => {
     if (typeof EventSource === "undefined") return;
     const src = new EventSource(`/api/battles/${snapshot.matchId}/events`);
-    const refreshSnapshot = () => {
-      void fetch(`/api/battles/${snapshot.matchId}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((next: SerializableBattleSnapshot | null) => {
-          if (next?.matchId) setSnapshot(next);
-        })
-        .catch(() => {});
+    const onServerUpdate = () => {
+      void refreshSnapshot();
     };
 
     src.onopen = () => setConnectionLost(false);
@@ -96,13 +104,13 @@ export function BattleArena({
         // ignore
       }
     });
-    src.addEventListener("battle_update", refreshSnapshot);
-    src.addEventListener("battle_abandoned", refreshSnapshot);
+    src.addEventListener("battle_update", onServerUpdate);
+    src.addEventListener("battle_abandoned", onServerUpdate);
 
     return () => {
       src.close();
     };
-  }, [snapshot.matchId]);
+  }, [snapshot.matchId, refreshSnapshot]);
 
   async function handleLocaleChange(next: Locale): Promise<void> {
     setLocale(next);
@@ -199,6 +207,33 @@ export function BattleArena({
       : snapshot.state.players.P1;
   const oppLane =
     actorSide === "P1" ? snapshot.state.players.P2 : snapshot.state.players.P1;
+  const waitingForFriend =
+    snapshot.mode !== "PVE" &&
+    snapshot.state.players.P2 === null &&
+    snapshot.status === "ACTIVE" &&
+    snapshot.sanctuaryWindow.status !== "WORSHIP_LOCK";
+
+  useEffect(() => {
+    if (
+      snapshot.status !== "ACTIVE" ||
+      snapshot.state.phase !== "QUIZ_CLASH" ||
+      lane.lastQuizResult === null ||
+      snapshot.state.phaseDeadlineAtMs === null
+    ) {
+      return;
+    }
+    const delayMs = Math.max(150, snapshot.state.phaseDeadlineAtMs - Date.now() + 200);
+    const timer = setTimeout(() => {
+      void refreshSnapshot();
+    }, delayMs);
+    return () => clearTimeout(timer);
+  }, [
+    snapshot.status,
+    snapshot.state.phase,
+    snapshot.state.phaseDeadlineAtMs,
+    lane.lastQuizResult,
+    refreshSnapshot,
+  ]);
   const boss =
     bossesCatalog.find((b) => b.id === snapshot.state.bossId) ?? bossesCatalog[0]!;
   const bossPct =
@@ -315,6 +350,50 @@ export function BattleArena({
             activeLabel={snapshot.sanctuaryWindow.activeLabel?.[locale] ?? null}
             onAbandonMatch={() => void handleAbandonWorship()}
           />
+        ) : waitingForFriend ? (
+          <section className="rounded-2xl border-2 border-gold bg-card p-6 text-center">
+            <h2 className="thai-title-safe text-xl font-bold text-ink">
+              {th ? "รอเพื่อนเข้าร่วมห้อง…" : "Waiting for a Friend to Join…"}
+            </h2>
+            <p className="mt-2 text-base text-ink-muted">
+              {th
+                ? "แชร์รหัสห้องนี้ให้เพื่อนกรอกที่หน้า Arena เพื่อเริ่มสู้บอสพร้อมกัน"
+                : "Share this room code with a friend on the Arena screen to begin together."}
+            </p>
+            {snapshot.roomCode && (
+              <div className="mt-4 flex flex-col items-center gap-3">
+                <p className="font-tabular rounded-xl border-2 border-gold bg-amber/30 px-6 py-3 text-3xl font-bold tracking-widest text-ink">
+                  {snapshot.roomCode}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (snapshot.roomCode && navigator.clipboard?.writeText) {
+                      void navigator.clipboard.writeText(snapshot.roomCode).then(() => {
+                        setCopiedRoomCode(true);
+                        setTimeout(() => setCopiedRoomCode(false), 2000);
+                      }).catch(() => {});
+                    }
+                  }}
+                  className="min-h-[48px] rounded-xl bg-sky px-5 py-2.5 text-base font-bold text-white hover:opacity-95"
+                >
+                  {copiedRoomCode
+                    ? th
+                      ? "คัดลอกรหัสแล้ว!"
+                      : "Room Code Copied!"
+                    : th
+                      ? "คัดลอกรหัสห้อง"
+                      : "Copy Room Code"}
+                </button>
+              </div>
+            )}
+            <Link
+              href="/arena"
+              className="mt-4 inline-flex min-h-[48px] items-center rounded-xl border border-wood bg-parchment px-5 py-2.5 text-base font-bold text-ink"
+            >
+              {th ? "กลับไปหน้า Arena" : "Back to Arena"}
+            </Link>
+          </section>
         ) : snapshot.state.phase === "FINISHED" ? (
           <PostMatchStudyList
             winnerSide={snapshot.state.winnerSide}
@@ -343,6 +422,7 @@ export function BattleArena({
               locale={locale}
               disabled={busy}
               onAnswer={(idx) => void postAnswer(idx)}
+              onTimeout={() => void refreshSnapshot()}
             />
           ) : null
         ) : (

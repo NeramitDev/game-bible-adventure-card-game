@@ -720,14 +720,27 @@ async function runOptimisticBattleStep(
           changed = true;
         }
 
-        const ticked = step(nextState, { type: "TICK" }, nowMs);
-        if (ticked.nextState !== nextState || ticked.events.length > 0) {
-          nextState = ticked.nextState;
-          allEvents.push(...ticked.events);
-          changed = true;
+        const waitingForOpponent =
+          nextState.mode !== "PVE" && nextState.players.P2 === null;
+
+        if (!waitingForOpponent) {
+          const ticked = step(nextState, { type: "TICK" }, nowMs);
+          if (ticked.nextState !== nextState || ticked.events.length > 0) {
+            nextState = ticked.nextState;
+            allEvents.push(...ticked.events);
+            changed = true;
+          }
         }
 
         if (buildAction !== null) {
+          if (waitingForOpponent) {
+            return {
+              ok: false,
+              status: 409,
+              code: "WAITING_FOR_OPPONENT",
+              error: "Waiting for a friend to join this room before playing.",
+            };
+          }
           if (nextState.phase === "FINISHED") {
             return {
               ok: false,

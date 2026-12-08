@@ -8,6 +8,7 @@ import {
   getStaticBiblePack,
 } from "@/server/services/cipher";
 import { BALANCE } from "@/content/balance";
+import cardsCatalog from "@/content/cards.json";
 import { computeRaidRoundOutcome } from "@/domain/battle/engine";
 import { prepareClientQuestion, selectMatchQuestions } from "@/domain/quiz/engine";
 import { weekKeyBkk } from "@/domain/shared/time";
@@ -15,6 +16,7 @@ import type {
   BibleVersionCode,
   BookId,
   BossId,
+  CardId,
   ClientQuestionPayload,
   Locale,
   QuestionRecord,
@@ -35,6 +37,7 @@ interface RaidRuntimeState {
 
 interface GlobalRaidStore {
   runtimes: Map<string, RaidRuntimeState>;
+  resolvingRounds: Set<string>;
   rehydrated: boolean;
   ticker: ReturnType<typeof setInterval> | null;
   ticking: boolean;
@@ -48,6 +51,7 @@ function getRaidStore(): GlobalRaidStore {
   if (!globalForRaid.__raidRuntimeStore) {
     globalForRaid.__raidRuntimeStore = {
       runtimes: new Map(),
+      resolvingRounds: new Set(),
       rehydrated: false,
       ticker: null,
       ticking: false,
@@ -71,6 +75,7 @@ export function resetRaidRuntimeForTests(): void {
     store.ticker = null;
   }
   store.runtimes.clear();
+  store.resolvingRounds.clear();
   store.rehydrated = false;
   store.ticking = false;
 }
@@ -202,7 +207,7 @@ async function tickExpiredRaids(): Promise<void> {
       continue;
     }
     if (raid.roundDeadlineAt && raid.roundDeadlineAt.getTime() <= now.getTime()) {
-      await resolveRaidRound(raid.id, now);
+      await resolveRaidRound(raid.id, raid.currentRound, now);
     }
   }
 }
@@ -268,9 +273,10 @@ export async function pauseChurchActiveRaidsForWorshipLock(
 
     if (updated) {
       pausedCount++;
+      const snapshot = await getRaidSnapshot(row.id);
       getBroadcaster().publish(`raid:${row.id}`, {
         event: "raid_paused_worship",
-        data: {
+        data: snapshot ?? {
           raidId: row.id,
           status: "PAUSED_WORSHIP",
           currentRound: updated.currentRound,
@@ -322,9 +328,10 @@ export async function resumeChurchPausedRaids(
 
     if (updated) {
       resumedCount++;
+      const snapshot = await getRaidSnapshot(row.id);
       getBroadcaster().publish(`raid:${row.id}`, {
         event: "raid_update",
-        data: {
+        data: snapshot ?? {
           raidId: row.id,
           status: "ACTIVE",
           currentRound: updated.currentRound,
@@ -399,7 +406,6 @@ export async function getRaidSnapshot(
     .where(eq(schema.raids.id, raidId));
   if (!raid) return null;
 
-  const runtime = await ensureRaidRuntime(raid);
   const participantRows = await db
     .select()
     .from(schema.raidParticipants)
@@ -407,6 +413,7 @@ export async function getRaidSnapshot(
 
   let currentQuestion: ClientQuestionPayload | null = null;
   if (raid.status === "ACTIVE" || raid.status === "PAUSED_WORSHIP") {
+    const runtime = await ensureRaidRuntime(raid);
     const q = runtime.questions[(raid.currentRound - 1) % runtime.questions.length];
     if (q) {
       const issuedAtMs = runtime.roundStartedAtMs;
@@ -419,6 +426,8 @@ export async function getRaidSnapshot(
         raid.currentRound * 997,
       ).payload;
     }
+  } else if (raid.status === "LOBBY") {
+    await ensureRaidRuntime(raid);
   }
 
   const sanctuaryWindow = await getChurchSanctuaryWindow(raid.churchId);
@@ -717,166 +726,195 @@ export async function joinRaid(
 
 export async function resolveRaidRound(
   raidId: string,
+  expectedRound?: number,
   now: Date = new Date(),
 ): Promise<RaidStepResult | null> {
-  const txOutcome = await db.transaction(async (tx) => {
-    const [raid] = await tx
-      .select()
-      .from(schema.raids)
-      .where(eq(schema.raids.id, raidId))
-      .for("update");
-
-    if (!raid || raid.status !== "ACTIVE") {
+  const store = getRaidStore();
+  const lockKey = expectedRound !== undefined ? `${raidId}:${expectedRound}` : null;
+  if (lockKey) {
+    if (store.resolvingRounds.has(lockKey)) {
       return null;
     }
+    store.resolvingRounds.add(lockKey);
+  }
 
-    const runtime = await ensureRaidRuntime(raid);
-    const participants = await tx
-      .select()
-      .from(schema.raidParticipants)
-      .where(eq(schema.raidParticipants.raidId, raid.id));
+  try {
+    const txOutcome = await db.transaction(async (tx) => {
+      const [raid] = await tx
+        .select()
+        .from(schema.raids)
+        .where(eq(schema.raids.id, raidId))
+        .for("update");
 
-    if (participants.length === 0) {
-      return null;
-    }
-
-    const userIds = participants.map((p) => p.userId);
-    const participantUsers = await tx
-      .select()
-      .from(schema.users)
-      .where(inArray(schema.users.id, userIds));
-    const userMap = new Map(participantUsers.map((u) => [u.id, u]));
-
-    const weekKey = weekKeyBkk(now);
-    const blessingRows = await tx
-      .select({ userId: schema.elderBlessings.userId })
-      .from(schema.elderBlessings)
-      .where(
-        and(
-          inArray(schema.elderBlessings.userId, userIds),
-          eq(schema.elderBlessings.weekKey, weekKey),
-        ),
-      );
-    const blessedSet = new Set(blessingRows.map((b) => b.userId));
-
-    const [island] = await tx
-      .select()
-      .from(schema.islands)
-      .where(eq(schema.islands.churchId, raid.churchId));
-
-    let upperRoomBonusPct = 0;
-    let amphitheaterBonusPct = 0;
-    if (island) {
-      const landmarks = await tx
-        .select({ mergedInto: schema.islandTiles.mergedInto })
-        .from(schema.islandTiles)
-        .where(eq(schema.islandTiles.islandId, island.id));
-      for (const lm of landmarks) {
-        if (lm.mergedInto === "upper_room") upperRoomBonusPct += 5;
-        if (lm.mergedInto === "sanctuary_amphitheater") amphitheaterBonusPct += 10;
+      if (
+        !raid ||
+        raid.status !== "ACTIVE" ||
+        (expectedRound !== undefined && raid.currentRound !== expectedRound)
+      ) {
+        return null;
       }
-    }
 
-    const participantStates: RaidParticipantState[] = participants.map((p) => {
-      const u = userMap.get(p.userId);
+      const runtime = await ensureRaidRuntime(raid);
+      const participants = await tx
+        .select()
+        .from(schema.raidParticipants)
+        .where(eq(schema.raidParticipants.raidId, raid.id));
+
+      if (participants.length === 0) {
+        return null;
+      }
+
+      const userIds = participants.map((p) => p.userId);
+      const participantUsers = await tx
+        .select()
+        .from(schema.users)
+        .where(inArray(schema.users.id, userIds));
+      const userMap = new Map(participantUsers.map((u) => [u.id, u]));
+
+      const weekKey = weekKeyBkk(now);
+      const blessingRows = await tx
+        .select({ userId: schema.elderBlessings.userId })
+        .from(schema.elderBlessings)
+        .where(
+          and(
+            inArray(schema.elderBlessings.userId, userIds),
+            eq(schema.elderBlessings.weekKey, weekKey),
+          ),
+        );
+      const blessedSet = new Set(blessingRows.map((b) => b.userId));
+
+      const [island] = await tx
+        .select()
+        .from(schema.islands)
+        .where(eq(schema.islands.churchId, raid.churchId));
+
+      let upperRoomBonusPct = 0;
+      let amphitheaterBonusPct = 0;
+      if (island) {
+        const landmarks = await tx
+          .select({ mergedInto: schema.islandTiles.mergedInto })
+          .from(schema.islandTiles)
+          .where(eq(schema.islandTiles.islandId, island.id));
+        for (const lm of landmarks) {
+          if (lm.mergedInto === "upper_room") upperRoomBonusPct += 5;
+          if (lm.mergedInto === "sanctuary_amphitheater") amphitheaterBonusPct += 10;
+        }
+      }
+
+      const participantStates: RaidParticipantState[] = participants.map((p) => {
+        const u = userMap.get(p.userId);
+        return {
+          userId: p.userId,
+          heroId: u?.activeHeroId ?? "worshipper",
+          currentHp: p.currentHp,
+          maxHp: p.maxHp,
+          isInterceding: p.isInterceding,
+          combo: p.combo,
+          hasSwordCarrier: Boolean(
+            u?.swordCarrierUntil && u.swordCarrierUntil.getTime() > now.getTime(),
+          ),
+          hasElderBlessing: blessedSet.has(p.userId),
+        };
+      });
+
+      const roundMap = runtime.submissionsByRound.get(raid.currentRound);
+      const submissions = roundMap ? Array.from(roundMap.values()) : [];
+
+      const roundQ =
+        runtime.questions[(raid.currentRound - 1) % runtime.questions.length];
+
+      const stepResult = computeRaidRoundOutcome({
+        bossId: raid.bossId as BossId,
+        round: raid.currentRound,
+        bossCurrentHp: raid.currentHp,
+        bossMaxHp: raid.maxHp,
+        participants: participantStates,
+        submissions,
+        correctIndex: roundQ?.correctIndex ?? 0,
+        upperRoomBonusPct,
+        amphitheaterBonusPct,
+      });
+
+      for (const nextP of stepResult.nextParticipants) {
+        await tx
+          .update(schema.raidParticipants)
+          .set({
+            currentHp: nextP.currentHp,
+            isInterceding: nextP.isInterceding,
+            combo: nextP.combo,
+          })
+          .where(
+            and(
+              eq(schema.raidParticipants.raidId, raid.id),
+              eq(schema.raidParticipants.userId, nextP.userId),
+            ),
+          );
+      }
+
+      const nextStatus =
+        stepResult.outcome === "ONGOING" ? "ACTIVE" : stepResult.outcome;
+      const nextDeadline =
+        stepResult.outcome === "ONGOING"
+          ? new Date(now.getTime() + BALANCE.RAID_ROUND_TIMER_MS)
+          : null;
+
+      await tx
+        .update(schema.raids)
+        .set({
+          currentHp: stepResult.nextBossHp,
+          currentRound: stepResult.nextRound,
+          status: nextStatus,
+          roundDeadlineAt: nextDeadline,
+        })
+        .where(eq(schema.raids.id, raid.id));
+
+      if (stepResult.outcome !== "ONGOING") {
+        await tx.insert(schema.telemetryEvents).values({
+          churchId: raid.churchId,
+          userId: null,
+          eventName: "raid_completed",
+          propsJson: {
+            raidId: raid.id,
+            outcome: stepResult.outcome,
+            roundsPlayed: raid.currentRound,
+            participantCount: participants.length,
+          },
+        });
+      }
+
       return {
-        userId: p.userId,
-        heroId: u?.activeHeroId ?? "worshipper",
-        currentHp: p.currentHp,
-        maxHp: p.maxHp,
-        isInterceding: p.isInterceding,
-        combo: p.combo,
-        hasSwordCarrier: Boolean(
-          u?.swordCarrierUntil && u.swordCarrierUntil.getTime() > now.getTime(),
-        ),
-        hasElderBlessing: blessedSet.has(p.userId),
+        stepResult,
+        churchId: raid.churchId,
+        resolvedRound: raid.currentRound,
+        runtime,
       };
     });
 
-    const roundMap = runtime.submissionsByRound.get(raid.currentRound);
-    const submissions = roundMap ? Array.from(roundMap.values()) : [];
-    runtime.submissionsByRound.delete(raid.currentRound);
+    if (!txOutcome) return null;
 
-    const roundQ =
-      runtime.questions[(raid.currentRound - 1) % runtime.questions.length];
-
-    const stepResult = computeRaidRoundOutcome({
-      bossId: raid.bossId as BossId,
-      round: raid.currentRound,
-      bossCurrentHp: raid.currentHp,
-      bossMaxHp: raid.maxHp,
-      participants: participantStates,
-      submissions,
-      correctIndex: roundQ?.correctIndex ?? 0,
-      upperRoomBonusPct,
-      amphitheaterBonusPct,
-    });
-
-    for (const nextP of stepResult.nextParticipants) {
-      await tx
-        .update(schema.raidParticipants)
-        .set({
-          currentHp: nextP.currentHp,
-          isInterceding: nextP.isInterceding,
-          combo: nextP.combo,
-        })
-        .where(
-          and(
-            eq(schema.raidParticipants.raidId, raid.id),
-            eq(schema.raidParticipants.userId, nextP.userId),
-          ),
-        );
+    txOutcome.runtime.submissionsByRound.delete(txOutcome.resolvedRound);
+    txOutcome.runtime.roundStartedAtMs = now.getTime();
+    if (txOutcome.stepResult.outcome !== "ONGOING") {
+      store.runtimes.delete(raidId);
     }
 
-    const nextStatus =
-      stepResult.outcome === "ONGOING" ? "ACTIVE" : stepResult.outcome;
-    const nextDeadline =
-      stepResult.outcome === "ONGOING"
-        ? new Date(now.getTime() + BALANCE.RAID_ROUND_TIMER_MS)
-        : null;
-
-    await tx
-      .update(schema.raids)
-      .set({
-        currentHp: stepResult.nextBossHp,
-        currentRound: stepResult.nextRound,
-        status: nextStatus,
-        roundDeadlineAt: nextDeadline,
-      })
-      .where(eq(schema.raids.id, raid.id));
-
-    if (stepResult.outcome !== "ONGOING") {
-      await tx.insert(schema.telemetryEvents).values({
-        churchId: raid.churchId,
-        userId: null,
-        eventName: "raid_completed",
-        propsJson: {
-          raidId: raid.id,
-          outcome: stepResult.outcome,
-          roundsPlayed: raid.currentRound,
-          participantCount: participants.length,
+    const snapshot = await getRaidSnapshot(raidId);
+    if (snapshot) {
+      getBroadcaster().publish(`raid:${raidId}`, {
+        event: "raid_round_resolved",
+        data: {
+          resolution: txOutcome.stepResult,
+          snapshot,
         },
       });
     }
 
-    runtime.roundStartedAtMs = now.getTime();
-    return { stepResult, churchId: raid.churchId };
-  });
-
-  if (!txOutcome) return null;
-
-  const snapshot = await getRaidSnapshot(raidId);
-  if (snapshot) {
-    getBroadcaster().publish(`raid:${raidId}`, {
-      event: "raid_round_resolved",
-      data: {
-        resolution: txOutcome.stepResult,
-        snapshot,
-      },
-    });
+    return txOutcome.stepResult;
+  } finally {
+    if (lockKey) {
+      store.resolvingRounds.delete(lockKey);
+    }
   }
-
-  return txOutcome.stepResult;
 }
 
 export async function submitRaidRoundAction(
@@ -884,8 +922,7 @@ export async function submitRaidRoundAction(
   user: DbUserRecord,
   input: {
     choiceIndex: number | null;
-    cardDamage: number;
-    teamHeal: number;
+    cardId?: CardId;
   },
   now: Date = new Date(),
 ): Promise<
@@ -967,18 +1004,62 @@ export async function submitRaidRoundAction(
   }
 
   const runtime = await ensureRaidRuntime(raid);
-  let roundMap = runtime.submissionsByRound.get(raid.currentRound);
+  const targetRound = raid.currentRound;
+  let roundMap = runtime.submissionsByRound.get(targetRound);
   if (!roundMap) {
     roundMap = new Map();
-    runtime.submissionsByRound.set(raid.currentRound, roundMap);
+    runtime.submissionsByRound.set(targetRound, roundMap);
+  }
+
+  if (roundMap.has(user.id)) {
+    return {
+      ok: false,
+      status: 409,
+      code: "ALREADY_SUBMITTED_ROUND",
+      error: "You already submitted an action for this round.",
+    };
+  }
+
+  let cardDamage = participant.isInterceding ? 2 : 8;
+  let teamHeal = user.activeHeroId === "intercessor" ? 3 : 2;
+  if (input.cardId) {
+    const [ownedCard] = await db
+      .select()
+      .from(schema.userCards)
+      .where(
+        and(
+          eq(schema.userCards.userId, user.id),
+          eq(schema.userCards.cardId, input.cardId),
+        ),
+      );
+    if (!ownedCard) {
+      return {
+        ok: false,
+        status: 403,
+        code: "CARD_NOT_OWNED",
+        error: "You do not own the selected card.",
+      };
+    }
+    const cardDef = cardsCatalog.find((c) => c.id === input.cardId);
+    if (cardDef) {
+      cardDamage = ownedCard.isAwakened ? cardDef.awakenedAtk : cardDef.baseAtk;
+      teamHeal =
+        cardDef.keyword === "Heal"
+          ? ownedCard.isAwakened
+            ? 4
+            : 3
+          : user.activeHeroId === "intercessor"
+            ? 3
+            : 2;
+    }
   }
 
   roundMap.set(user.id, {
     userId: user.id,
     choiceIndex: input.choiceIndex,
     elapsedMs: Math.max(0, now.getTime() - runtime.roundStartedAtMs),
-    cardDamage: input.cardDamage,
-    teamHeal: input.teamHeal,
+    cardDamage,
+    teamHeal,
   });
 
   const allParticipants = await db
@@ -988,7 +1069,7 @@ export async function submitRaidRoundAction(
 
   let roundResolution: RaidStepResult | null = null;
   if (roundMap.size >= allParticipants.length) {
-    roundResolution = await resolveRaidRound(raid.id, now);
+    roundResolution = await resolveRaidRound(raid.id, targetRound, now);
   }
 
   const snapshot = await getRaidSnapshot(

@@ -14,10 +14,30 @@ export async function createSseResponse(options: {
   getSnapshot: () => Promise<unknown>;
   heartbeatMs?: number;
   broadcaster?: RealtimeBroadcaster;
+  subscriberKey?: string;
 }): Promise<Response> {
   const broadcaster = options.broadcaster ?? getBroadcaster();
   const heartbeatMs = options.heartbeatMs ?? SSE_HEARTBEAT_MS;
   const encoder = new TextEncoder();
+
+  const releaseSlot = options.subscriberKey
+    ? broadcaster.tryAcquireSlot(options.subscriberKey)
+    : null;
+  if (options.subscriberKey && !releaseSlot) {
+    return new Response(
+      JSON.stringify({
+        error: "Too many active realtime connections",
+        code: "SSE_CONNECTION_LIMIT",
+      }),
+      {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": "10",
+        },
+      },
+    );
+  }
 
   let cleanup: (() => void) | null = null;
 
@@ -38,6 +58,7 @@ export async function createSseResponse(options: {
           unsubscribe();
           unsubscribe = null;
         }
+        releaseSlot?.();
         try {
           controller.close();
         } catch {
@@ -69,8 +90,17 @@ export async function createSseResponse(options: {
 
       try {
         const snapshot = await options.getSnapshot();
+        if (closed || options.request.signal.aborted) {
+          closeStream();
+          return;
+        }
         enqueueText(formatSseEvent({ event: "snapshot", data: snapshot }));
       } catch {
+        closeStream();
+        return;
+      }
+
+      if (closed || options.request.signal.aborted) {
         closeStream();
         return;
       }
@@ -78,6 +108,7 @@ export async function createSseResponse(options: {
       timer = setInterval(() => {
         enqueueText(SSE_KEEPALIVE_CHUNK);
       }, heartbeatMs);
+      timer.unref?.();
     },
     cancel() {
       cleanup?.();

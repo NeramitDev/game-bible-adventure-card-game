@@ -5,11 +5,15 @@ const YOUTH_PIN_REGEX = /^\d{6}$/;
 
 interface IpAttemptState {
   count: number;
+  windowStartedAtMs: number;
   lockedUntilMs: number | null;
 }
 
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
+
 const globalForRateLimit = globalThis as unknown as {
   __ipLoginAttempts?: Map<string, IpAttemptState>;
+  __scopedRateLimits?: Map<string, IpAttemptState>;
 };
 
 function getIpAttemptStore(): Map<string, IpAttemptState> {
@@ -19,8 +23,40 @@ function getIpAttemptStore(): Map<string, IpAttemptState> {
   return globalForRateLimit.__ipLoginAttempts;
 }
 
+function getScopedRateLimitStore(): Map<string, IpAttemptState> {
+  if (!globalForRateLimit.__scopedRateLimits) {
+    globalForRateLimit.__scopedRateLimits = new Map<string, IpAttemptState>();
+  }
+  return globalForRateLimit.__scopedRateLimits;
+}
+
+function pruneAttemptStore(
+  store: Map<string, IpAttemptState>,
+  nowMs: number,
+  windowMs: number,
+): void {
+  for (const [k, entry] of store) {
+    const lockExpired = entry.lockedUntilMs !== null && entry.lockedUntilMs <= nowMs;
+    const windowExpired =
+      entry.lockedUntilMs === null && nowMs - entry.windowStartedAtMs >= windowMs;
+    if (lockExpired || windowExpired) {
+      store.delete(k);
+    }
+  }
+  while (store.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = store.keys().next().value;
+    if (oldestKey === undefined) break;
+    store.delete(oldestKey);
+  }
+}
+
+export function resetAllScopedRateLimits(): void {
+  getScopedRateLimitStore().clear();
+}
+
 export function resetAllIpLockouts(): void {
   getIpAttemptStore().clear();
+  resetAllScopedRateLimits();
 }
 
 export function isValidYouthPin(pin: string): boolean {
@@ -88,7 +124,14 @@ export function isIpLocked(
 ): { locked: false } | { locked: true; retryAfterSec: number } {
   const store = getIpAttemptStore();
   const entry = store.get(ip);
-  if (!entry || entry.lockedUntilMs === null) {
+  if (!entry) {
+    return { locked: false };
+  }
+  const windowMs = BALANCE.PIN_LOCKOUT_MINUTES * 60_000;
+  if (entry.lockedUntilMs === null) {
+    if (nowMs - entry.windowStartedAtMs >= windowMs) {
+      store.delete(ip);
+    }
     return { locked: false };
   }
   if (entry.lockedUntilMs <= nowMs) {
@@ -106,23 +149,114 @@ export function recordIpFailure(
   nowMs: number = Date.now(),
 ): { locked: boolean; retryAfterSec: number; count: number } {
   const store = getIpAttemptStore();
+  const windowMs = BALANCE.PIN_LOCKOUT_MINUTES * 60_000;
   const existing = store.get(ip);
-  if (existing && existing.lockedUntilMs !== null && existing.lockedUntilMs <= nowMs) {
+  if (
+    existing &&
+    ((existing.lockedUntilMs !== null && existing.lockedUntilMs <= nowMs) ||
+      (existing.lockedUntilMs === null && nowMs - existing.windowStartedAtMs >= windowMs))
+  ) {
     store.delete(ip);
   }
-  const current = store.get(ip) ?? { count: 0, lockedUntilMs: null };
+  if (!store.has(ip) && store.size >= MAX_RATE_LIMIT_ENTRIES) {
+    pruneAttemptStore(store, nowMs, windowMs);
+  }
+  const current = store.get(ip) ?? {
+    count: 0,
+    windowStartedAtMs: nowMs,
+    lockedUntilMs: null,
+  };
   const nextCount = current.count + 1;
   if (nextCount >= BALANCE.PIN_LOCKOUT_IP_ATTEMPTS) {
-    const lockoutMs = BALANCE.PIN_LOCKOUT_MINUTES * 60_000;
-    store.set(ip, { count: nextCount, lockedUntilMs: nowMs + lockoutMs });
+    store.set(ip, {
+      count: nextCount,
+      windowStartedAtMs: current.windowStartedAtMs,
+      lockedUntilMs: nowMs + windowMs,
+    });
     return {
       locked: true,
       retryAfterSec: BALANCE.PIN_LOCKOUT_MINUTES * 60,
       count: nextCount,
     };
   }
-  store.set(ip, { count: nextCount, lockedUntilMs: null });
+  store.set(ip, {
+    count: nextCount,
+    windowStartedAtMs: current.windowStartedAtMs,
+    lockedUntilMs: null,
+  });
   return { locked: false, retryAfterSec: 0, count: nextCount };
+}
+
+export function checkScopedRateLimit(
+  scope: string,
+  key: string,
+  nowMs: number = Date.now(),
+  windowMs: number = BALANCE.PIN_LOCKOUT_MINUTES * 60_000,
+): { limited: false } | { limited: true; retryAfterSec: number } {
+  const store = getScopedRateLimitStore();
+  const composite = `${scope}:${key}`;
+  const entry = store.get(composite);
+  if (!entry) return { limited: false };
+  if (entry.lockedUntilMs === null) {
+    if (nowMs - entry.windowStartedAtMs >= windowMs) {
+      store.delete(composite);
+    }
+    return { limited: false };
+  }
+  if (entry.lockedUntilMs <= nowMs) {
+    store.delete(composite);
+    return { limited: false };
+  }
+  return {
+    limited: true,
+    retryAfterSec: Math.max(1, Math.ceil((entry.lockedUntilMs - nowMs) / 1000)),
+  };
+}
+
+export function recordScopedFailure(
+  scope: string,
+  key: string,
+  opts: { maxAttempts: number; windowMs: number; lockoutMs: number },
+  nowMs: number = Date.now(),
+): { limited: boolean; retryAfterSec: number; count: number } {
+  const store = getScopedRateLimitStore();
+  const composite = `${scope}:${key}`;
+  const existing = store.get(composite);
+  if (
+    existing &&
+    ((existing.lockedUntilMs !== null && existing.lockedUntilMs <= nowMs) ||
+      (existing.lockedUntilMs === null &&
+        nowMs - existing.windowStartedAtMs >= opts.windowMs))
+  ) {
+    store.delete(composite);
+  }
+  if (!store.has(composite) && store.size >= MAX_RATE_LIMIT_ENTRIES) {
+    pruneAttemptStore(store, nowMs, opts.windowMs);
+  }
+  const current = store.get(composite) ?? {
+    count: 0,
+    windowStartedAtMs: nowMs,
+    lockedUntilMs: null,
+  };
+  const nextCount = current.count + 1;
+  if (nextCount >= opts.maxAttempts) {
+    store.set(composite, {
+      count: nextCount,
+      windowStartedAtMs: current.windowStartedAtMs,
+      lockedUntilMs: nowMs + opts.lockoutMs,
+    });
+    return {
+      limited: true,
+      retryAfterSec: Math.max(1, Math.ceil(opts.lockoutMs / 1000)),
+      count: nextCount,
+    };
+  }
+  store.set(composite, {
+    count: nextCount,
+    windowStartedAtMs: current.windowStartedAtMs,
+    lockedUntilMs: null,
+  });
+  return { limited: false, retryAfterSec: 0, count: nextCount };
 }
 
 export function clearIpFailures(ip: string): void {

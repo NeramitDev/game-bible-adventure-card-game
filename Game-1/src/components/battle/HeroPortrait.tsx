@@ -32,7 +32,7 @@ function Meter({
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={value}
+        aria-valuenow={Math.min(value, max)}
         className="mt-0.5 h-2.5 w-full overflow-hidden rounded-full bg-warm"
       >
         <div className={`h-full transition-[width] duration-200 ${barClass}`} style={{ width: `${pct}%` }} />

@@ -291,4 +291,36 @@ describe("Task 5: Unified Pure Battle Reducer step() & Raid Math", () => {
     expect(lowOutcome).toBe("ENDED");
     expect(lowHp).toBeGreaterThan(0);
   });
+
+  it("terminates SPARRING/PVP matches with P2=null instead of advancing past MAX_TURNS", () => {
+    let state = createMatchState({
+      mode: "SPARRING",
+      bossId: "storm_of_anxiety",
+      p1: {
+        userId: "u1",
+        heroId: "worshipper",
+        deckCardIds: STARTER_DECK,
+        awakenedCardIds: [],
+        hasSwordCarrier: false,
+      },
+      quizQuestions: QUIZ_POOL,
+      nowMs: 1_000,
+      initialSeed: 202,
+    });
+
+    for (let t = 1; t <= 6; t++) {
+      if (state.phase === "QUIZ_CLASH") {
+        state = step(state, { type: "SUBMIT_ANSWER", side: "P1", choiceIndex: 1 }, 2_000 + t * 1000)
+          .nextState;
+      }
+      if (state.phase === "CARD_PHASE") {
+        state = step(state, { type: "READY_PHASE", side: "P1" }, 2_500 + t * 1000).nextState;
+      }
+      if (state.phase === "FINISHED") break;
+    }
+
+    expect(state.phase).toBe("FINISHED");
+    expect(state.turn).toBeLessThanOrEqual(6);
+    expect(state.winnerSide).not.toBeNull();
+  });
 });

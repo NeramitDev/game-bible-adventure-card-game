@@ -26,6 +26,7 @@ export async function GET(
 
   let locale: "th" | "en" = "th";
   let bibleVersion: "TH1971" | "THSV11" | "ESV" | "NIV" = "TH1971";
+  let subscriberKey = `projector:${id}`;
 
   if (projectorToken !== null) {
     const verified = await verifyRaidProjectorToken(id, projectorToken);
@@ -56,6 +57,7 @@ export async function GET(
     }
     locale = user.preferredLocale;
     bibleVersion = user.preferredBibleVersion;
+    subscriberKey = `user:${user.id}`;
   }
 
   const initial = await getRaidSnapshot(id, locale, bibleVersion);
@@ -66,6 +68,7 @@ export async function GET(
   return createSseResponse({
     request: req,
     channel: `raid:${id}`,
+    subscriberKey,
     getSnapshot: async () => (await getRaidSnapshot(id, locale, bibleVersion)) ?? initial,
   });
 }

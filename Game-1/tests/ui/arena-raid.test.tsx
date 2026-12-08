@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { TurnRelicBanner } from "@/components/battle/TurnRelicBanner";
 import { PostMatchStudyList } from "@/components/battle/PostMatchStudyList";
 import { ProjectorClient } from "@/components/battle/ProjectorClient";
@@ -98,6 +98,75 @@ describe("ProjectorClient", () => {
     expect(screen.getByText("120 / 150 HP")).toBeTruthy();
     expect(screen.getByRole("timer").textContent).toMatch(/^\d+s$/);
   });
+
+  it("transitions immediately on live WORSHIP_LOCK pause and full-snapshot resume SSE events", () => {
+    type Listener = (evt: MessageEvent) => void;
+    const listeners = new Map<string, Listener[]>();
+    const mockSource = {
+      onopen: null as (() => void) | null,
+      onerror: null as (() => void) | null,
+      addEventListener: (name: string, fn: Listener) => {
+        const list = listeners.get(name) ?? [];
+        list.push(fn);
+        listeners.set(name, list);
+      },
+      close: vi.fn(),
+    };
+    const origEs = globalThis.EventSource;
+    globalThis.EventSource = vi.fn(function () {
+      return mockSource;
+    }) as unknown as typeof EventSource;
+
+    try {
+      render(
+        <ProjectorClient
+          raidId="raid-1"
+          projectorToken="t"
+          initialSnapshot={raidSnapshot({
+            status: "ACTIVE",
+            maxHp: 150,
+            currentHp: 120,
+            roundDeadlineAt: new Date(Date.now() + 12_000).toISOString(),
+          })}
+        />,
+      );
+
+      act(() => {
+        for (const fn of listeners.get("raid_paused_worship") ?? []) {
+          fn({
+            data: JSON.stringify(
+              raidSnapshot({
+                status: "PAUSED_WORSHIP",
+                maxHp: 150,
+                currentHp: 120,
+                roundDeadlineAt: null,
+              }),
+            ),
+          } as MessageEvent);
+        }
+      });
+      expect(screen.getByText(/กำลังนมัสการ — พักเกมชั่วคราว/)).toBeTruthy();
+
+      act(() => {
+        for (const fn of listeners.get("raid_update") ?? []) {
+          fn({
+            data: JSON.stringify(
+              raidSnapshot({
+                status: "ACTIVE",
+                maxHp: 150,
+                currentHp: 120,
+                roundDeadlineAt: new Date(Date.now() + 15_000).toISOString(),
+              }),
+            ),
+          } as MessageEvent);
+        }
+      });
+      expect(screen.queryByText(/กำลังนมัสการ — พักเกมชั่วคราว/)).toBeNull();
+      expect(screen.getByRole("timer").textContent).toMatch(/^\d+s$/);
+    } finally {
+      globalThis.EventSource = origEs;
+    }
+  });
 });
 
 describe("RaidClient lobby", () => {
@@ -155,5 +224,30 @@ describe("ArenaLobbyClient", () => {
   it("does not show the out-of-oil notice while oil remains", () => {
     render(<ArenaLobbyClient {...props} initialLampOil={2} />);
     expect(screen.queryByText(/Friendly Sparring is still free/)).toBeNull();
+  });
+
+  it("allows 0-Oil players to submit a friend's room code and opens Sabbath modal only on NO_LAMP_OIL", async () => {
+    const origFetch = globalThis.fetch;
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ code: "NO_LAMP_OIL", error: "No Lamp Oil left" }), {
+        status: 409,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    try {
+      render(<ArenaLobbyClient {...props} initialLampOil={0} />);
+      fireEvent.change(screen.getByLabelText("Join a friend's 1v1 room"), {
+        target: { value: "SP4RR1" },
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByRole("button", { name: "Join Room" }));
+      });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("dialog")).toBeTruthy();
+    } finally {
+      globalThis.fetch = origFetch;
+    }
   });
 });

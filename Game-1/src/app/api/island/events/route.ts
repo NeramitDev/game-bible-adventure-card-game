@@ -12,6 +12,7 @@ export async function GET(req: Request) {
   return createSseResponse({
     request: req,
     channel: `island:${auth.user.churchId}`,
+    subscriberKey: `user:${auth.user.id}`,
     getSnapshot: () => getChurchIslandSnapshot(auth.user, null),
   });
 }

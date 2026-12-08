@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState, type ReactElement } from "react";
 import type { ClientQuestionPayload, Locale } from "@/domain/shared/types";
 import { QuizLifelineBar } from "./QuizLifelineBar";
 
@@ -13,25 +13,36 @@ export function QuizClashPanel({
   locale,
   disabled = false,
   onAnswer,
+  onTimeout,
 }: {
   question: ClientQuestionPayload;
   combo: number;
   locale: Locale;
   disabled?: boolean;
   onAnswer: (choiceIndex: number) => void;
+  onTimeout?: () => void;
 }): ReactElement {
   const th = locale === "th";
   const [secondsLeft, setSecondsLeft] = useState<number>(() =>
     Math.max(0, Math.ceil((question.deadlineAtMs - Date.now()) / 1000)),
   );
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+  const timedOutRef = useRef(false);
+  const onTimeoutRef = useRef(onTimeout);
+  onTimeoutRef.current = onTimeout;
 
   useEffect(() => {
     setSelectedIdx(null);
+    timedOutRef.current = false;
     const update = () => {
+      const nowMs = Date.now();
       setSecondsLeft(
-        Math.max(0, Math.ceil((question.deadlineAtMs - Date.now()) / 1000)),
+        Math.max(0, Math.ceil((question.deadlineAtMs - nowMs) / 1000)),
       );
+      if (nowMs >= question.deadlineAtMs + 150 && !timedOutRef.current) {
+        timedOutRef.current = true;
+        onTimeoutRef.current?.();
+      }
     };
     update();
     const timer = setInterval(update, 250);
@@ -105,10 +116,10 @@ export function QuizClashPanel({
             <button
               key={idx}
               type="button"
-              disabled={disabled || isMasked}
+              disabled={disabled || isMasked || isTimeUp}
               data-selected={isSelected ? "true" : undefined}
               onClick={() => {
-                if (!disabled && !isMasked) {
+                if (!disabled && !isMasked && !isTimeUp) {
                   setSelectedIdx(idx);
                   onAnswer(idx);
                 }

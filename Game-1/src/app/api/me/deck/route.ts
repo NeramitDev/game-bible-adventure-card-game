@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const DeckUpdateSchema = z.object({
-  deckCardIds: z.array(z.string().min(1).max(32)),
+  deckCardIds: z.array(z.string().min(1).max(32)).max(12),
 });
 
 export async function GET(req: Request) {

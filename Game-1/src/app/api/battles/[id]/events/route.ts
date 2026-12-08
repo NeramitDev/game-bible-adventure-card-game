@@ -32,6 +32,7 @@ export async function GET(
   return createSseResponse({
     request: req,
     channel: `battle:${id}`,
+    subscriberKey: `user:${auth.user.id}`,
     getSnapshot: async () => {
       const latest = await getBattleSnapshotForUser(id, auth.user);
       return latest.ok ? latest.data : initial.data;

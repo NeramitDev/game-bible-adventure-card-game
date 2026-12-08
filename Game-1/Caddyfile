@@ -3,17 +3,31 @@
 	log {
 		output stdout
 		format filter {
+			wrap json
 			fields {
-				request>uri query {
-					replace [REDACTED]
-				}
-				request>uri path_regexp ^(/elder/|/projector/)(.+)$ ${1}[REDACTED]
+				request>uri regexp "(^/(?:api/)?elder/|^/projector/)([^/?]+)|([?&](?:token|projectorToken|lat|lng)=)([^&]+)" "${1}${3}[REDACTED]"
 				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>headers>Referer delete
 			}
 		}
 	}
 
-	@sensitiveTokens path /elder/* /projector/*
+	request_body {
+		max_size 512KB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=(self)"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	@sensitiveTokens path /elder/* /api/elder/* /projector/* /api/raids/*/events
 	header @sensitiveTokens {
 		Referrer-Policy "no-referrer"
 		X-Robots-Tag "noindex, nofollow"

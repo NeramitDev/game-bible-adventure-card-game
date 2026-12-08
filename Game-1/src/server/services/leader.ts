@@ -269,6 +269,16 @@ export async function importQuestionsPayload(
     rawRows = obj.questions;
   }
 
+  const MAX_IMPORT_ROWS = 200;
+  if (rawRows.length > MAX_IMPORT_ROWS) {
+    return {
+      ok: false,
+      status: 400,
+      code: "TOO_MANY_QUESTIONS",
+      error: `Cannot import more than ${MAX_IMPORT_ROWS} questions per request`,
+    };
+  }
+
   const parsedRows: Array<z.infer<typeof ImportedQuestionRowSchema>> = [];
   for (const row of rawRows) {
     const check = ImportedQuestionRowSchema.safeParse(row);
@@ -306,31 +316,41 @@ export async function importQuestionsPayload(
       ),
     );
 
-  const inserted = await db
-    .insert(schema.questions)
-    .values(
-      parsedRows.map((q) => ({
-        churchId,
-        type: q.type,
-        format: q.format,
-        promptI18n: q.promptI18n,
-        optionsI18n: q.optionsI18n,
-        correctIndex: q.correctIndex,
-        bookId: q.bookId,
-        chapter: q.chapter,
-        verseStart: q.verseStart,
-        verseEnd: q.verseEnd ?? null,
-        weekNumber: q.weekNumber ?? activeFocus?.weekNumber ?? null,
-        weeklyFocusId: activeFocus?.id ?? null,
-        approvalStatus: "PENDING" as const,
-      })),
-    )
-    .returning({ id: schema.questions.id });
+  const INSERT_BATCH_SIZE = 50;
+  const insertedIds: string[] = [];
+  await db.transaction(async (tx) => {
+    for (let i = 0; i < parsedRows.length; i += INSERT_BATCH_SIZE) {
+      const batch = parsedRows.slice(i, i + INSERT_BATCH_SIZE);
+      const inserted = await tx
+        .insert(schema.questions)
+        .values(
+          batch.map((q) => ({
+            churchId,
+            type: q.type,
+            format: q.format,
+            promptI18n: q.promptI18n,
+            optionsI18n: q.optionsI18n,
+            correctIndex: q.correctIndex,
+            bookId: q.bookId,
+            chapter: q.chapter,
+            verseStart: q.verseStart,
+            verseEnd: q.verseEnd ?? null,
+            weekNumber: q.weekNumber ?? activeFocus?.weekNumber ?? null,
+            weeklyFocusId: activeFocus?.id ?? null,
+            approvalStatus: "PENDING" as const,
+          })),
+        )
+        .returning({ id: schema.questions.id });
+      for (const r of inserted) {
+        insertedIds.push(r.id);
+      }
+    }
+  });
 
   return {
     ok: true,
-    importedCount: inserted.length,
-    questionIds: inserted.map((r) => r.id),
+    importedCount: insertedIds.length,
+    questionIds: insertedIds,
   };
 }
 

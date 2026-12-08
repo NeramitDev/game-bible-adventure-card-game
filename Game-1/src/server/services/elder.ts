@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import QRCode from "qrcode";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/server/db";
@@ -407,9 +407,11 @@ export async function scanElderBlessing(
     ? verifyElderWeeklyToken(church.qrSecret, input.weeklyToken, elder.id, weekKey)
     : false;
   const expectedBackup = generateElderBackupCode(church.qrSecret, elder.id, weekKey);
-  const backupOk = input.backupCode
-    ? input.backupCode.trim().toUpperCase() === expectedBackup
-    : false;
+  const providedBackup = input.backupCode ? input.backupCode.trim().toUpperCase() : "";
+  const backupBufA = Buffer.from(providedBackup, "utf8");
+  const backupBufB = Buffer.from(expectedBackup, "utf8");
+  const backupOk =
+    backupBufA.length === backupBufB.length && timingSafeEqual(backupBufA, backupBufB);
 
   if (!tokenOk && !backupOk) {
     return {

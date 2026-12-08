@@ -38,6 +38,8 @@ services:
     restart: unless-stopped
     depends_on:
       - app
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?SITE_DOMAIN is required}
     ports:
       - "80:80"
       - "443:443"

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { CardIdSchema } from "@/content/schemas";
 import { assertCsrf } from "@/server/auth/csrf";
 import { requireAuth } from "@/server/auth/guards";
 import { submitRaidRoundAction } from "@/server/services/raid";
@@ -11,8 +12,7 @@ const UuidSchema = z.string().uuid();
 
 const RoundActionSchema = z.object({
   choiceIndex: z.number().int().min(0).max(3).nullable(),
-  cardDamage: z.number().int().min(0).max(30).optional().default(0),
-  teamHeal: z.number().int().min(0).max(20).optional().default(0),
+  cardId: CardIdSchema.optional(),
 });
 
 export async function POST(

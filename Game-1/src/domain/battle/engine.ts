@@ -344,12 +344,12 @@ function advanceTurnOrFinish(
   const p2Lost = p2 !== null && p2.heroHp <= 0;
 
   let winnerSide: BattleState["winnerSide"] = null;
-  if (state.mode === "PVE") {
+  if (state.mode === "PVE" || !p2) {
     if (p1Won) winnerSide = "P1";
     else if (p1Lost || state.turn >= BALANCE.MAX_TURNS) {
       winnerSide = p1.bossHp <= 0 ? "P1" : "BOSS";
     }
-  } else if (p2) {
+  } else {
     if (p1Won && p2Won) {
       winnerSide =
         p1.totalBossDamageDealt === p2.totalBossDamageDealt

@@ -67,7 +67,7 @@ export function HexIslandMap({
       <svg
         viewBox="-232 -212 464 424"
         className="mx-auto w-full max-w-[440px] select-none"
-        role="img"
+        role="group"
         aria-label={
           locale === "en" ? "37-Hex Church Island Map" : "แผนที่เกาะคริสตจักร 37 ช่อง"
         }

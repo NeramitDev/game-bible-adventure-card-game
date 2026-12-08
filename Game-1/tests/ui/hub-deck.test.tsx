@@ -86,6 +86,12 @@ describe("HexIslandMap", () => {
     expect(screen.getByTestId("hex-2-0").getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByTestId("hex-0-1").getAttribute("aria-pressed")).toBe("false");
   });
+
+  it("exposes the 36 interactive hex buttons via role=group on the SVG map", () => {
+    const { container } = render(map("en"));
+    expect(container.querySelector("svg")?.getAttribute("role")).toBe("group");
+    expect(screen.getAllByRole("button")).toHaveLength(36);
+  });
 });
 
 describe("HomeHubClient placement panel", () => {

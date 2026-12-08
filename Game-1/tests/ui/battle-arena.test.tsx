@@ -78,6 +78,45 @@ describe("Task 11 UI Combat: CardView, QuizClashPanel, PostMatchStudyList & Proj
     expect(onAnswer).toHaveBeenCalledWith(0);
   });
 
+  it("disables options and invokes onTimeout once when the quiz timer expires", async () => {
+    vi.useFakeTimers();
+    const onAnswer = vi.fn();
+    const onTimeout = vi.fn();
+    const now = Date.now();
+    try {
+      render(
+        <QuizClashPanel
+          combo={0}
+          locale="en"
+          onAnswer={onAnswer}
+          onTimeout={onTimeout}
+          question={{
+            id: "q-timeout",
+            format: "TRUE_FALSE",
+            prompt: "Timeout test question",
+            options: ["True", "False"],
+            maskedIndices: [],
+            bookChapterHint: null,
+            activeBuffs: [],
+            issuedAtMs: now - 10_000,
+            deadlineAtMs: now - 500,
+          }}
+        />,
+      );
+
+      const trueBtn = screen.getByRole("button", { name: "True" }) as HTMLButtonElement;
+      expect(trueBtn.disabled).toBe(true);
+      expect(onTimeout).toHaveBeenCalledTimes(1);
+
+      vi.advanceTimersByTime(1000);
+      expect(onTimeout).toHaveBeenCalledTimes(1);
+      fireEvent.click(trueBtn);
+      expect(onAnswer).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("formats missed Scripture references in PostMatchStudyList using active BiblePack", () => {
     const { rerender } = render(
       <PostMatchStudyList

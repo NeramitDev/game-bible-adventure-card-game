@@ -1,11 +1,10 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db, schema } from "@/server/db";
+import { BALANCE } from "@/content/balance";
 import { assertCsrf } from "@/server/auth/csrf";
 import {
-  clearIpFailures,
-  computeNextAccountLockout,
   extractClientIp,
   isAccountLocked,
   isIpLocked,
@@ -24,8 +23,8 @@ const LoginSchema = z
   .object({
     inviteCode: z.string().trim().min(2).max(24),
     displayName: z.string().trim().min(1).max(48),
-    secret: z.string().min(1).optional(),
-    pin: z.string().min(1).optional(),
+    secret: z.string().min(1).max(128).optional(),
+    pin: z.string().min(1).max(128).optional(),
   })
   .refine((val) => Boolean(val.secret ?? val.pin), {
     message: "PIN or passphrase is required",
@@ -125,24 +124,38 @@ export async function POST(req: Request) {
 
   const valid = await verifySecret(secret, user.pinHash);
   if (!valid) {
-    const nextIpLock = recordIpFailure(clientIp);
-    const effectiveFailures = user.pinLockedUntil ? 0 : user.pinFailedAttempts;
-    const acctLock = computeNextAccountLockout(effectiveFailures, now);
+    const nextIpLock = recordIpFailure(clientIp, now.getTime());
+    const lockoutMs = BALANCE.PIN_LOCKOUT_MINUTES * 60_000;
+    const lockUntil = new Date(now.getTime() + lockoutMs);
 
-    await db
+    const nowIso = now.toISOString();
+    const lockUntilIso = lockUntil.toISOString();
+
+    const [updatedFail] = await db
       .update(schema.users)
       .set({
-        pinFailedAttempts: acctLock.pinFailedAttempts,
-        pinLockedUntil: acctLock.pinLockedUntil,
+        pinFailedAttempts: sql`CASE WHEN ${schema.users.pinLockedUntil} IS NOT NULL AND ${schema.users.pinLockedUntil} <= ${nowIso}::timestamptz THEN 1 ELSE ${schema.users.pinFailedAttempts} + 1 END`,
+        pinLockedUntil: sql`CASE WHEN (CASE WHEN ${schema.users.pinLockedUntil} IS NOT NULL AND ${schema.users.pinLockedUntil} <= ${nowIso}::timestamptz THEN 1 ELSE ${schema.users.pinFailedAttempts} + 1 END) >= ${BALANCE.PIN_LOCKOUT_ACCOUNT_ATTEMPTS} THEN ${lockUntilIso}::timestamptz ELSE NULL END`,
       })
-      .where(eq(schema.users.id, user.id));
+      .where(eq(schema.users.id, user.id))
+      .returning({
+        pinFailedAttempts: schema.users.pinFailedAttempts,
+        pinLockedUntil: schema.users.pinLockedUntil,
+      });
 
-    if (nextIpLock.locked || acctLock.locked) {
-      const retryAfterSec = Math.max(nextIpLock.retryAfterSec, acctLock.retryAfterSec);
+    const acctLocked = Boolean(
+      updatedFail?.pinLockedUntil && updatedFail.pinLockedUntil.getTime() > now.getTime(),
+    );
+    const acctRetryAfterSec = acctLocked
+      ? Math.max(1, Math.ceil((updatedFail!.pinLockedUntil!.getTime() - now.getTime()) / 1000))
+      : 0;
+
+    if (nextIpLock.locked || acctLocked) {
+      const retryAfterSec = Math.max(nextIpLock.retryAfterSec, acctRetryAfterSec);
       return NextResponse.json(
         {
           error: "Too many failed attempts. Locked for 15 minutes.",
-          code: acctLock.locked ? "ACCOUNT_LOCKED" : "IP_LOCKED",
+          code: acctLocked ? "ACCOUNT_LOCKED" : "IP_LOCKED",
           retryAfterSec,
         },
         {
@@ -158,7 +171,6 @@ export async function POST(req: Request) {
     );
   }
 
-  clearIpFailures(clientIp);
   const dailyOil = resolveDailyLampOil(
     {
       lampOil: user.lampOil,

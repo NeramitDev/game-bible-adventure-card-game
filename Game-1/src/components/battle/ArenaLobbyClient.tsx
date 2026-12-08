@@ -65,7 +65,7 @@ export function ArenaLobbyClient({
   }
 
   async function startBattle(mode: BattleMode, joinCode?: string): Promise<void> {
-    if (mode !== "SPARRING" && initialLampOil <= 0) {
+    if (!joinCode && mode !== "SPARRING" && initialLampOil <= 0) {
       setSabbathModal(true);
       return;
     }
@@ -83,8 +83,13 @@ export function ArenaLobbyClient({
       });
       const body = (await res.json().catch(() => ({}))) as {
         matchId?: string;
+        code?: string;
         error?: string;
       };
+      if (!res.ok && body.code === "NO_LAMP_OIL") {
+        setSabbathModal(true);
+        return;
+      }
       if (!res.ok || !body.matchId) {
         setError(body.error ?? (locale === "th" ? "เริ่มแมตช์ไม่สำเร็จ ลองอีกครั้ง" : "Could not start the match. Please try again."));
         return;

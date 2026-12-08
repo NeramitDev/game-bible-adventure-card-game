@@ -43,11 +43,50 @@ export function ProjectorClient({
     });
     src.addEventListener("raid_update", (evt) => {
       try {
-        const next = JSON.parse((evt as MessageEvent).data) as SerializableRaidSnapshot;
-        if (next?.raid) setSnapshot(next);
+        const next = JSON.parse((evt as MessageEvent).data) as Partial<SerializableRaidSnapshot> & {
+          status?: SerializableRaidSnapshot["raid"]["status"];
+          currentRound?: number;
+          roundDeadlineAt?: string | null;
+        };
+        if (next?.raid) {
+          setSnapshot(next as SerializableRaidSnapshot);
+        } else if (next?.status) {
+          setSnapshot((prev) => ({
+            ...prev,
+            raid: {
+              ...prev.raid,
+              status: next.status!,
+              currentRound: next.currentRound ?? prev.raid.currentRound,
+              roundDeadlineAt:
+                next.roundDeadlineAt !== undefined
+                  ? next.roundDeadlineAt
+                  : prev.raid.roundDeadlineAt,
+            },
+            sanctuaryWindow:
+              next.status === "ACTIVE" && prev.sanctuaryWindow.status === "WORSHIP_LOCK"
+                ? { ...prev.sanctuaryWindow, status: "SANCTUARY_OPEN" }
+                : prev.sanctuaryWindow,
+          }));
+        }
       } catch {
         // ignore
       }
+    });
+    src.addEventListener("raid_paused_worship", (evt) => {
+      try {
+        const next = JSON.parse((evt as MessageEvent).data) as Partial<SerializableRaidSnapshot>;
+        if (next?.raid) {
+          setSnapshot(next as SerializableRaidSnapshot);
+          return;
+        }
+      } catch {
+        // fallback below
+      }
+      setSnapshot((prev) => ({
+        ...prev,
+        raid: { ...prev.raid, status: "PAUSED_WORSHIP", roundDeadlineAt: null },
+        sanctuaryWindow: { ...prev.sanctuaryWindow, status: "WORSHIP_LOCK" },
+      }));
     });
     src.addEventListener("raid_round_resolved", (evt) => {
       try {

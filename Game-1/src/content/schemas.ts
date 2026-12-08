@@ -13,24 +13,36 @@ const FORBIDDEN_VERSE_KEYS = new Set([
   "scripturetext",
 ]);
 
+const MAX_VERSE_CHECK_DEPTH = 20;
+
 /**
  * Guards against storing full Scripture verse text in content catalogs or packs.
  */
-export function assertNoForbiddenVerseKeys(value: unknown, path = "root"): void {
+export function assertNoForbiddenVerseKeys(
+  value: unknown,
+  path = "root",
+  depth = 0,
+): void {
+  if (depth > MAX_VERSE_CHECK_DEPTH) {
+    throw new Error(
+      `Maximum nesting depth (${MAX_VERSE_CHECK_DEPTH}) exceeded at ${path}`,
+    );
+  }
   if (Array.isArray(value)) {
     value.forEach((item, index) =>
-      assertNoForbiddenVerseKeys(item, `${path}[${index}]`)
+      assertNoForbiddenVerseKeys(item, `${path}[${index}]`, depth + 1),
     );
     return;
   }
   if (value !== null && typeof value === "object") {
     for (const [key, nested] of Object.entries(value)) {
-      if (FORBIDDEN_VERSE_KEYS.has(key.toLowerCase())) {
+      const normalized = key.replace(/[_-]/g, "").toLowerCase();
+      if (FORBIDDEN_VERSE_KEYS.has(normalized)) {
         throw new Error(
-          `Forbidden verse-text field "${key}" detected at ${path}.${key}`
+          `Forbidden verse-text field "${key}" detected at ${path}.${key}`,
         );
       }
-      assertNoForbiddenVerseKeys(nested, `${path}.${key}`);
+      assertNoForbiddenVerseKeys(nested, `${path}.${key}`, depth + 1);
     }
   }
 }

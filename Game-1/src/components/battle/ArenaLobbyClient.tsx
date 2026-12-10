@@ -9,6 +9,7 @@ import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
 import { WorshipLockScreen } from "@/components/shared/WorshipLockScreen";
 import { SabbathRestModal } from "@/components/shared/SabbathRestModal";
 import { BottomNav } from "@/components/shared/BottomNav";
+import { mapApiError } from "@/lib/error-messages";
 import type {
   BattleMode,
   BiblePack,
@@ -91,10 +92,23 @@ export function ArenaLobbyClient({
         return;
       }
       if (!res.ok || !body.matchId) {
-        setError(body.error ?? (locale === "th" ? "เริ่มแมตช์ไม่สำเร็จ ลองอีกครั้ง" : "Could not start the match. Please try again."));
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "เริ่มแมตช์ไม่สำเร็จ ลองอีกครั้ง",
+            "Could not start the match. Please try again.",
+          ),
+        );
         return;
       }
       router.push(`/battle/${body.matchId}`);
+    } catch {
+      setError(
+        locale === "th"
+          ? "เชื่อมต่อไม่สำเร็จ กรุณาลองอีกครั้ง"
+          : "Network error while starting match. Please try again.",
+      );
     } finally {
       setBusy(false);
     }

@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactElement } from "react";
-import { Flame, Church, Home } from "lucide-react";
+import { useState, type ReactElement } from "react";
+import { Flame, Church, Home, LogOut } from "lucide-react";
 import { BALANCE } from "@/content/balance";
 import thMessages from "@/i18n/th.json";
 import enMessages from "@/i18n/en.json";
@@ -22,6 +22,7 @@ export interface SanctuaryBannerProps {
   bibleVersion: BibleVersionCode;
   onBiblePackChange: (code: BibleVersionCode, pack: BiblePack) => void;
   hasSwordCarrier?: boolean;
+  sticky?: boolean;
 }
 
 export function SanctuaryBanner({
@@ -32,8 +33,25 @@ export function SanctuaryBanner({
   bibleVersion,
   onBiblePackChange,
   hasSwordCarrier = false,
+  sticky = true,
 }: SanctuaryBannerProps): ReactElement {
   const msg = locale === "en" ? enMessages : thMessages;
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut(): Promise<void> {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      }).catch(() => {});
+      window.location.assign("/login");
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   const statusPill =
     windowStatus === "SANCTUARY_OPEN"
@@ -55,7 +73,11 @@ export function SanctuaryBanner({
           };
 
   return (
-    <header className="sticky top-0 z-20 border-b border-wood bg-card/95 backdrop-blur px-4 py-3">
+    <header
+      className={`${
+        sticky ? "sticky top-0 z-20" : "relative"
+      } border-b border-wood bg-card/95 backdrop-blur px-4 py-3`}
+    >
       <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <div
@@ -75,7 +97,7 @@ export function SanctuaryBanner({
                 />
               ))}
             </span>
-            <span className="font-tabular text-xs font-bold text-ink">
+            <span className="font-tabular text-xs font-bold tabular-nums text-ink">
               {lampOil}/{BALANCE.MAX_LAMP_OIL}
             </span>
           </div>
@@ -101,6 +123,16 @@ export function SanctuaryBanner({
             onPackChange={onBiblePackChange}
           />
           <LocaleToggle locale={locale} onChange={onLocaleChange} />
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={() => void handleSignOut()}
+            aria-label={locale === "en" ? "Sign out" : "ออกจากระบบ"}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-wood bg-warm px-3 py-1.5 text-xs font-semibold text-ink hover:bg-parchment disabled:opacity-60"
+          >
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <span>{locale === "en" ? "Sign Out" : "ออก"}</span>
+          </button>
         </div>
       </div>
     </header>

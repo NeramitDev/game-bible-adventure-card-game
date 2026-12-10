@@ -18,12 +18,12 @@ const ELDER_SCAN_IP_MAX_FAILS = 15;
 
 const ScanElderSchema = z
   .object({
-    elderId: z.string().uuid(),
+    elderId: z.string().uuid().optional(),
     weeklyToken: z.string().min(1).max(128).optional(),
     backupCode: z.string().min(4).max(8).optional(),
   })
-  .refine((v) => Boolean(v.weeklyToken ?? v.backupCode), {
-    message: "weeklyToken or backupCode is required",
+  .refine((v) => Boolean((v.elderId && v.weeklyToken) || v.backupCode), {
+    message: "weeklyToken (with elderId) or backupCode is required",
   });
 
 export async function POST(req: Request) {

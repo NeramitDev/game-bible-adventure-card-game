@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db, schema } from "@/server/db";
 import type { DbUserRecord } from "@/server/auth/guards";
+import { sanitizeTelemetryProps } from "@/server/services/telemetry";
 import TH1971 from "@/content/bible-packs/TH1971.json";
 import THSV11 from "@/content/bible-packs/THSV11.json";
 import ESV from "@/content/bible-packs/ESV.json";
@@ -309,14 +310,14 @@ export async function submitTodayCipher(
       churchId: user.churchId,
       userId: user.id,
       eventName: "cipher_completed",
-      propsJson: {
+      propsJson: sanitizeTelemetryProps({
         dayKey,
         weekKey,
         questionId: picked.id,
         isCorrect,
         shardsAwarded,
         basicTileGranted,
-      },
+      }),
     });
 
     return {

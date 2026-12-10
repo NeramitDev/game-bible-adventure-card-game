@@ -118,7 +118,7 @@ function TutorialDialog({
       aria-labelledby="tutorial-step-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border-2 border-wood bg-card p-6">
+      <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border-2 border-wood bg-card p-6">
         <div className="mx-auto mb-4 h-24 w-24">
           <GameAsset
             slot="mascots"

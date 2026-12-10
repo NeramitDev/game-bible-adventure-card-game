@@ -76,6 +76,13 @@ export function QuizClashPanel({
         >
           {secondsLeft}s
         </span>
+        <span className="sr-only" aria-live="polite">
+          {secondsLeft === LOW_TIME_SECONDS
+            ? th
+              ? "เหลือ 5 วินาที"
+              : "5 seconds remaining"
+            : ""}
+        </span>
       </div>
 
       <div

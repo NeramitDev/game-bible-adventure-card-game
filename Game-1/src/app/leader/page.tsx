@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { db, schema } from "@/server/db";
 import { getAuthenticatedUser } from "@/server/auth/guards";
@@ -21,8 +22,17 @@ export default async function LeaderPage() {
   if (user.role !== "LEADER") {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center p-6 text-center">
-        <div className="rounded-2xl border border-coral bg-card p-6">
+        <div role="alert" className="rounded-2xl border border-coral bg-card p-6">
           <h1 className="text-xl font-bold text-ink">403 — Leader Access Only</h1>
+          <p className="mt-2 text-sm text-ink-muted">
+            หน้านี้สำหรับพี่เลี้ยงเท่านั้น / This page is restricted to church leaders.
+          </p>
+          <Link
+            href="/"
+            className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-emerald px-5 py-2.5 text-sm font-bold text-white"
+          >
+            กลับหน้าหลัก / Return Home
+          </Link>
         </div>
       </main>
     );
@@ -59,7 +69,10 @@ export default async function LeaderPage() {
   const pendingQRows = await db
     .select({
       id: schema.questions.id,
+      format: schema.questions.format,
       promptI18n: schema.questions.promptI18n,
+      optionsI18n: schema.questions.optionsI18n,
+      correctIndex: schema.questions.correctIndex,
       bookId: schema.questions.bookId,
       chapter: schema.questions.chapter,
       verseStart: schema.questions.verseStart,
@@ -97,7 +110,11 @@ export default async function LeaderPage() {
       }))}
       initialPendingQuestions={pendingQRows.map((q) => ({
         id: q.id,
+        format: q.format,
         promptTh: q.promptI18n.th,
+        promptEn: q.promptI18n.en,
+        optionsI18n: q.optionsI18n,
+        correctIndex: q.correctIndex,
         bookId: q.bookId,
         chapter: q.chapter,
         verseStart: q.verseStart,

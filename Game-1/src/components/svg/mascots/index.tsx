@@ -10,10 +10,12 @@ const MASCOT_COLORS: Record<string, { fur: string; ear: string }> = {
 export function MascotPlaceholderSvg({
   id,
   variant = "active",
+  alt,
   className = "w-full h-full",
 }: {
   id: string;
   variant?: string;
+  alt?: string;
   className?: string;
 }): ReactElement {
   const c = MASCOT_COLORS[id] ?? MASCOT_COLORS.chai_beaver!;
@@ -24,7 +26,7 @@ export function MascotPlaceholderSvg({
       viewBox="0 0 96 96"
       className={className}
       role="img"
-      aria-label={`Mascot ${id}`}
+      aria-label={alt || `Mascot ${id}`}
     >
       <circle cx="48" cy="48" r="42" fill={isSleep ? "#F4E3B8" : "#F2E8D5"} stroke="#DECBB1" strokeWidth="3" />
       <circle cx="28" cy="30" r="10" fill={c.ear} stroke="#2B2118" strokeWidth="2.5" />

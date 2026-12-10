@@ -1,0 +1,1 @@
+CREATE INDEX "telemetry_events_lookup_idx" ON "telemetry_events" USING btree ("church_id","user_id","event_name","created_at");

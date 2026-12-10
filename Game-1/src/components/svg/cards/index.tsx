@@ -18,10 +18,12 @@ const CARD_THEMES: Record<string, { sky: string; tunic: string; badge: string }>
 export function CardPlaceholderSvg({
   id,
   variant = "base",
+  alt,
   className = "w-full h-full",
 }: {
   id: string;
   variant?: string;
+  alt?: string;
   className?: string;
 }): ReactElement {
   const theme = CARD_THEMES[id] ?? CARD_THEMES.david!;
@@ -32,7 +34,7 @@ export function CardPlaceholderSvg({
       viewBox="0 0 240 192"
       className={className}
       role="img"
-      aria-label={`Card ${id}`}
+      aria-label={alt || `Card ${id}`}
     >
       <rect x="4" y="4" width="232" height="184" rx="18" fill={theme.sky} stroke={is2A ? "#D99B26" : "#DECBB1"} strokeWidth={is2A ? 5 : 3} />
       <path d="M12 162 Q70 130 130 156 T228 150 L228 184 L12 184 Z" fill="#E6D7BA" />

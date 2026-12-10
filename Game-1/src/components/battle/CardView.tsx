@@ -9,6 +9,7 @@ import type { BiblePack, BookId, CardId, Locale } from "@/domain/shared/types";
 export interface CardViewProps {
   cardId: CardId;
   isAwakened?: boolean;
+  effectiveCost?: number;
   biblePack: BiblePack;
   locale: Locale;
   canPlay?: boolean;
@@ -20,6 +21,7 @@ export interface CardViewProps {
 export function CardView({
   cardId,
   isAwakened = false,
+  effectiveCost,
   biblePack,
   locale,
   canPlay = false,
@@ -30,6 +32,8 @@ export function CardView({
   if (!card) return null;
 
   const th = locale === "th";
+  const displayCost = effectiveCost ?? card.cost;
+  const isDiscounted = displayCost < card.cost;
   const atk = isAwakened ? card.awakenedAtk : card.baseAtk;
   const hp = isAwakened ? card.awakenedHp : card.baseHp;
   const desc = isAwakened ? card.awakenedDesc[locale] : card.baseDesc[locale];
@@ -45,17 +49,23 @@ export function CardView({
 
   return (
     <article
-      className={`flex aspect-[2/3] w-[148px] shrink-0 snap-start flex-col justify-between gap-1 rounded-2xl border-2 p-2.5 ${
+      className={`flex min-h-[222px] aspect-[2/3] w-[148px] shrink-0 snap-start flex-col justify-between gap-1 rounded-2xl border-2 p-2.5 ${
         isAwakened ? "border-gold bg-amber/25" : "border-wood bg-card"
       }`}
     >
       <div className="flex items-center justify-between gap-1">
         <span
           role="img"
-          aria-label={`${th ? "ค่ามานา" : "Mana cost"} ${card.cost}`}
-          className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-sky px-1.5 text-sm font-bold tabular-nums text-white"
+          aria-label={
+            isDiscounted
+              ? `${th ? "ค่ามานาลดเหลือ" : "Discounted mana cost"} ${displayCost} (${card.cost})`
+              : `${th ? "ค่ามานา" : "Mana cost"} ${displayCost}`
+          }
+          className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1.5 text-sm font-bold tabular-nums text-white ${
+            isDiscounted ? "bg-emerald ring-2 ring-gold" : "bg-sky"
+          }`}
         >
-          {card.cost}
+          {displayCost}
         </span>
         <span className="rounded-md bg-warm px-1.5 py-0.5 text-xs font-bold text-ink">
           {card.keyword}

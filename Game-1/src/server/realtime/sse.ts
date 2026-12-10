@@ -15,6 +15,7 @@ export async function createSseResponse(options: {
   heartbeatMs?: number;
   broadcaster?: RealtimeBroadcaster;
   subscriberKey?: string;
+  extraHeaders?: Record<string, string>;
 }): Promise<Response> {
   const broadcaster = options.broadcaster ?? getBroadcaster();
   const heartbeatMs = options.heartbeatMs ?? SSE_HEARTBEAT_MS;
@@ -122,6 +123,7 @@ export async function createSseResponse(options: {
       "Cache-Control": "no-cache, no-transform",
       Connection: "keep-alive",
       "X-Accel-Buffering": "no",
+      ...(options.extraHeaders ?? {}),
     },
   });
 }

@@ -3,7 +3,13 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db, schema } from "@/server/db";
 import { assertCsrf } from "@/server/auth/csrf";
-import { hashSecret, isValidYouthPin } from "@/server/auth/pin";
+import {
+  checkScopedRateLimit,
+  extractClientIp,
+  hashSecret,
+  isValidYouthPin,
+  recordScopedFailure,
+} from "@/server/auth/pin";
 import { attachSessionCookie, signSessionToken } from "@/server/auth/session";
 import { sanitizeUserProfile } from "@/server/auth/guards";
 import { emitTelemetry } from "@/server/services/telemetry";
@@ -24,9 +30,36 @@ const JoinSchema = z.object({
   preferredLocale: z.enum(["th", "en"]).optional().default("th"),
 });
 
+const JOIN_RATE_WINDOW_MS = 15 * 60_000;
+const JOIN_RATE_MAX_ATTEMPTS = 20;
+
 export async function POST(req: Request) {
   const csrfErr = assertCsrf(req);
   if (csrfErr) return csrfErr;
+
+  const clientIp = extractClientIp(req);
+  const nowMs = Date.now();
+  const ipRate = checkScopedRateLimit("auth_join_ip", clientIp, nowMs, JOIN_RATE_WINDOW_MS);
+  if (ipRate.limited) {
+    return NextResponse.json(
+      {
+        error: "Too many registration attempts. Please try again later.",
+        code: "JOIN_RATE_LIMITED",
+        retryAfterSec: ipRate.retryAfterSec,
+      },
+      { status: 429, headers: { "Retry-After": String(ipRate.retryAfterSec) } },
+    );
+  }
+  recordScopedFailure(
+    "auth_join_ip",
+    clientIp,
+    {
+      maxAttempts: JOIN_RATE_MAX_ATTEMPTS,
+      windowMs: JOIN_RATE_WINDOW_MS,
+      lockoutMs: JOIN_RATE_WINDOW_MS,
+    },
+    nowMs,
+  );
 
   let body: unknown;
   try {

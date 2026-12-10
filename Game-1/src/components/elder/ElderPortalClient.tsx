@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, type FormEvent, type ReactElement } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
 import TH1971 from "@/content/bible-packs/TH1971.json";
+import { mapApiError } from "@/lib/error-messages";
 import { CANONICAL_BOOK_IDS, type BookId, type LocalizedText } from "@/domain/shared/types";
 
 const BOOK_NAMES = (TH1971 as { books: Record<string, { name: string }> }).books;
 const bookName = (id: string): string => BOOK_NAMES[id]?.name ?? id;
+
+type PortalStatus = { kind: "success" | "error"; text: string } | null;
 
 export function ElderPortalClient({
   token,
@@ -25,16 +28,32 @@ export function ElderPortalClient({
 }): ReactElement {
   const [noteTh, setNoteTh] = useState(initialNote?.th ?? "");
   const [noteEn, setNoteEn] = useState(initialNote?.en ?? "");
-  const [noteStatus, setNoteStatus] = useState<string | null>(null);
+  const [noteStatus, setNoteStatus] = useState<PortalStatus>(null);
 
   const [promptTh, setPromptTh] = useState("");
   const [promptEn, setPromptEn] = useState("");
   const [bookId, setBookId] = useState<BookId>("PSA");
-  const [chapter, setChapter] = useState(23);
-  const [verseStart, setVerseStart] = useState(1);
+  const [chapterInput, setChapterInput] = useState("23");
+  const [verseStartInput, setVerseStartInput] = useState("1");
   const [correctTrue, setCorrectTrue] = useState(true);
-  const [qStatus, setQStatus] = useState<string | null>(null);
+  const [qStatus, setQStatus] = useState<PortalStatus>(null);
   const [busy, setBusy] = useState<"note" | "question" | null>(null);
+  const noteStatusRef = useRef<HTMLParagraphElement>(null);
+  const qStatusRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (noteStatus && noteStatusRef.current) {
+      noteStatusRef.current.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+      noteStatusRef.current.focus();
+    }
+  }, [noteStatus]);
+
+  useEffect(() => {
+    if (qStatus && qStatusRef.current) {
+      qStatusRef.current.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+      qStatusRef.current.focus();
+    }
+  }, [qStatus]);
 
   async function handleSaveNote(e: FormEvent): Promise<void> {
     e.preventDefault();
@@ -42,7 +61,7 @@ export function ElderPortalClient({
     const th = noteTh.trim() || noteEn.trim();
     const en = noteEn.trim() || noteTh.trim();
     if (!th) {
-      setNoteStatus("กรุณาเขียนคำหนุนใจก่อนบันทึก");
+      setNoteStatus({ kind: "error", text: "กรุณาเขียนคำหนุนใจก่อนบันทึก / Please write a note first." });
       return;
     }
 
@@ -53,11 +72,33 @@ export function ElderPortalClient({
       body: JSON.stringify({ th, en }),
     }).catch(() => null);
     setBusy(null);
-    if (!res || !res.ok) {
-      setNoteStatus("บันทึกข้อความไม่สำเร็จ กรุณาลองอีกครั้ง");
+    if (!res) {
+      setNoteStatus({
+        kind: "error",
+        text: "เชื่อมต่ออินเทอร์เน็ตไม่สำเร็จ กรุณาลองอีกครั้ง / Network error. Please try again.",
+      });
       return;
     }
-    setNoteStatus("บันทึกคำหนุนใจประจำสัปดาห์เรียบร้อยแล้ว / Encouragement note saved!");
+    if (!res.ok) {
+      const body = (await res.json().catch(() => ({}))) as { code?: string };
+      setNoteStatus({
+        kind: "error",
+        text:
+          res.status === 404
+            ? mapApiError("ELDER_TOKEN_INVALID", "th", "", "")
+            : mapApiError(
+                body.code,
+                "th",
+                "บันทึกข้อความไม่สำเร็จ กรุณาลองอีกครั้ง",
+                "Could not save note. Please try again.",
+              ),
+      });
+      return;
+    }
+    setNoteStatus({
+      kind: "success",
+      text: "บันทึกคำหนุนใจประจำสัปดาห์เรียบร้อยแล้ว / Encouragement note saved!",
+    });
   }
 
   async function handleSubmitQuestion(e: FormEvent): Promise<void> {
@@ -66,7 +107,18 @@ export function ElderPortalClient({
     const th = promptTh.trim() || promptEn.trim();
     const en = promptEn.trim() || promptTh.trim();
     if (!th) {
-      setQStatus("กรุณาเขียนข้อความคำถามก่อนส่ง");
+      setQStatus({ kind: "error", text: "กรุณาเขียนข้อความคำถามก่อนส่ง / Please enter a question first." });
+      return;
+    }
+
+    const chapterNum = Number.parseInt(chapterInput.trim(), 10);
+    const verseNum = Number.parseInt(verseStartInput.trim(), 10);
+    if (!Number.isFinite(chapterNum) || chapterNum < 1 || chapterNum > 150) {
+      setQStatus({ kind: "error", text: "กรุณากรอกเลขบทให้ถูกต้อง (1–150) / Chapter must be 1–150." });
+      return;
+    }
+    if (!Number.isFinite(verseNum) || verseNum < 1 || verseNum > 176) {
+      setQStatus({ kind: "error", text: "กรุณากรอกเลขข้อให้ถูกต้อง (1–176) / Verse must be 1–176." });
       return;
     }
 
@@ -83,23 +135,37 @@ export function ElderPortalClient({
         ],
         correctIndex: correctTrue ? 0 : 1,
         bookId,
-        chapter,
-        verseStart,
+        chapter: chapterNum,
+        verseStart: verseNum,
       }),
     }).catch(() => null);
     setBusy(null);
     if (!res) {
-      setQStatus("ส่งคำถามไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง");
+      setQStatus({
+        kind: "error",
+        text: "ส่งคำถามไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง",
+      });
       return;
     }
-    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    const body = (await res.json().catch(() => ({}))) as { code?: string; error?: string };
     if (!res.ok) {
-      setQStatus(body.error ?? "ส่งคำถามไม่สำเร็จ");
+      setQStatus({
+        kind: "error",
+        text: mapApiError(
+          body.code,
+          "th",
+          "ส่งคำถามไม่สำเร็จ กรุณาลองอีกครั้ง",
+          "Could not submit question. Please try again.",
+        ),
+      });
       return;
     }
     setPromptTh("");
     setPromptEn("");
-    setQStatus("ส่งคำถามให้พี่เลี้ยงตรวจสอบ (PENDING) เรียบร้อยแล้ว / Question sent for review!");
+    setQStatus({
+      kind: "success",
+      text: "ส่งคำถามให้พี่เลี้ยงตรวจสอบ (PENDING) เรียบร้อยแล้ว / Question sent for review!",
+    });
   }
 
   return (
@@ -112,7 +178,8 @@ export function ElderPortalClient({
         {activeWeeklyFocus && (
           <p className="mt-2 rounded-xl border border-gold bg-amber/40 px-4 py-2 text-[20px] font-semibold text-ink">
             หัวข้อสัปดาห์นี้: {activeWeeklyFocus.titleI18n.th} ({bookName(activeWeeklyFocus.scriptureRef.bookId)}{" "}
-            {activeWeeklyFocus.scriptureRef.chapter}:{activeWeeklyFocus.scriptureRef.verseStart})
+            {activeWeeklyFocus.scriptureRef.chapter}:{activeWeeklyFocus.scriptureRef.verseStart}
+            {activeWeeklyFocus.scriptureRef.verseEnd ? `-${activeWeeklyFocus.scriptureRef.verseEnd}` : ""})
           </p>
         )}
       </header>
@@ -129,6 +196,7 @@ export function ElderPortalClient({
             <textarea
               id="elder-note-th"
               rows={3}
+              placeholder="เช่น ขอพระเจ้าทรงเสริมกำลังน้องๆ ทุกคนในสัปดาห์นี้…"
               value={noteTh}
               onChange={(e) => setNoteTh(e.target.value)}
               className="w-full rounded-xl border-2 border-wood bg-parchment p-3.5 text-[20px] text-ink"
@@ -149,13 +217,22 @@ export function ElderPortalClient({
           <button
             type="submit"
             disabled={busy !== null}
-            className="min-h-[56px] rounded-xl bg-emerald px-6 py-3 text-[20px] font-bold text-white disabled:bg-warm disabled:text-ink-muted"
+            className="min-h-[56px] rounded-xl bg-emerald px-6 py-3 text-[20px] font-bold text-white disabled:bg-warm disabled:text-ink disabled:opacity-70"
           >
             {busy === "note" ? "กำลังบันทึก…" : "บันทึกคำหนุนใจ / Save Note"}
           </button>
           {noteStatus && (
-            <p role="status" className="rounded-xl bg-amber/50 p-3 text-[20px] font-bold text-ink">
-              {noteStatus}
+            <p
+              ref={noteStatusRef}
+              tabIndex={-1}
+              role={noteStatus.kind === "error" ? "alert" : "status"}
+              className={`rounded-xl border-2 p-3 text-[20px] font-bold text-ink focus:outline-2 focus:outline-sky ${
+                noteStatus.kind === "error"
+                  ? "border-coral bg-coral/10"
+                  : "border-emerald bg-emerald/10"
+              }`}
+            >
+              {noteStatus.text}
             </p>
           )}
         </form>
@@ -173,6 +250,7 @@ export function ElderPortalClient({
             <input
               id="elder-q-th"
               type="text"
+              placeholder="เช่น ในสดุดี 23 พระเจ้าทรงเลี้ยงดูเราดุจผู้เลี้ยงแกะ (ถูกหรือผิด)"
               value={promptTh}
               onChange={(e) => setPromptTh(e.target.value)}
               className="min-h-[56px] rounded-xl border-2 border-wood bg-parchment px-4 py-2 text-[20px] text-ink"
@@ -214,12 +292,11 @@ export function ElderPortalClient({
               </label>
               <input
                 id="elder-ch"
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={1}
-                max={150}
-                value={chapter}
-                onChange={(e) => setChapter(Number(e.target.value))}
+                pattern="[0-9]*"
+                value={chapterInput}
+                onChange={(e) => setChapterInput(e.target.value.replace(/[^\d]/g, ""))}
                 className="min-h-[56px] w-full rounded-xl border-2 border-wood bg-parchment px-3 text-[20px] text-ink"
               />
             </div>
@@ -229,12 +306,11 @@ export function ElderPortalClient({
               </label>
               <input
                 id="elder-vs"
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={1}
-                max={176}
-                value={verseStart}
-                onChange={(e) => setVerseStart(Number(e.target.value))}
+                pattern="[0-9]*"
+                value={verseStartInput}
+                onChange={(e) => setVerseStartInput(e.target.value.replace(/[^\d]/g, ""))}
                 className="min-h-[56px] w-full rounded-xl border-2 border-wood bg-parchment px-3 text-[20px] text-ink"
               />
             </div>
@@ -267,13 +343,22 @@ export function ElderPortalClient({
           <button
             type="submit"
             disabled={busy !== null}
-            className="min-h-[56px] rounded-xl bg-sky px-6 py-3 text-[20px] font-bold text-white disabled:bg-warm disabled:text-ink-muted"
+            className="min-h-[56px] rounded-xl bg-sky px-6 py-3 text-[20px] font-bold text-white disabled:bg-warm disabled:text-ink disabled:opacity-70"
           >
             {busy === "question" ? "กำลังส่ง…" : "ส่งคำถาม / Suggest Question"}
           </button>
           {qStatus && (
-            <p role="status" className="rounded-xl bg-amber/50 p-3 text-[20px] font-bold text-ink">
-              {qStatus}
+            <p
+              ref={qStatusRef}
+              tabIndex={-1}
+              role={qStatus.kind === "error" ? "alert" : "status"}
+              className={`rounded-xl border-2 p-3 text-[20px] font-bold text-ink focus:outline-2 focus:outline-sky ${
+                qStatus.kind === "error"
+                  ? "border-coral bg-coral/10"
+                  : "border-emerald bg-emerald/10"
+              }`}
+            >
+              {qStatus.text}
             </p>
           )}
         </form>

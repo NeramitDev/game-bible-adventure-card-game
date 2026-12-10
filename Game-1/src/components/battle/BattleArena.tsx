@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type ReactElement } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { mapApiError } from "@/lib/error-messages";
 import bossesCatalog from "@/content/bosses.json";
 import cardsCatalog from "@/content/cards.json";
 import { BALANCE } from "@/content/balance";
@@ -114,11 +115,18 @@ export function BattleArena({
 
   async function handleLocaleChange(next: Locale): Promise<void> {
     setLocale(next);
-    await fetch("/api/me/preferences", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ preferredLocale: next }),
-    }).catch(() => {});
+    try {
+      const res = await fetch("/api/me/preferences", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ preferredLocale: next }),
+      });
+      if (res.ok) {
+        await refreshSnapshot();
+      }
+    } catch {
+      // ignore transient preference errors
+    }
   }
 
   function handlePackChange(code: BibleVersionCode, nextPack: BiblePack): void {
@@ -136,19 +144,30 @@ export function BattleArena({
         body: JSON.stringify({ choiceIndex }),
       });
       const body = (await res.json().catch(() => ({}))) as SerializableBattleSnapshot & {
+        code?: string;
         error?: string;
       };
       if (!res.ok) {
-        setError(body.error ?? "Failed to submit answer");
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "ส่งคำตอบไม่สำเร็จ ลองอีกครั้ง",
+            "Failed to submit answer. Please try again.",
+          ),
+        );
         if (res.status === 423) {
-          const fresh = await fetch(`/api/battles/${snapshot.matchId}`);
-          if (fresh.ok) {
-            setSnapshot((await fresh.json()) as SerializableBattleSnapshot);
-          }
+          await refreshSnapshot();
         }
         return;
       }
       setSnapshot(body);
+    } catch {
+      setError(
+        locale === "th"
+          ? "เชื่อมต่อไม่สำเร็จขณะส่งคำตอบ ลองอีกครั้ง"
+          : "Network error while submitting answer. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -170,13 +189,30 @@ export function BattleArena({
         body: JSON.stringify(payload),
       });
       const body = (await res.json().catch(() => ({}))) as SerializableBattleSnapshot & {
+        code?: string;
         error?: string;
       };
       if (!res.ok) {
-        setError(body.error ?? "Action failed");
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "ดำเนินการไม่สำเร็จ ลองอีกครั้ง",
+            "Action failed. Please try again.",
+          ),
+        );
+        if (res.status === 423) {
+          await refreshSnapshot();
+        }
         return;
       }
       setSnapshot(body);
+    } catch {
+      setError(
+        locale === "th"
+          ? "เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง"
+          : "Network error while performing action. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -184,6 +220,7 @@ export function BattleArena({
 
   async function handleAbandonWorship(): Promise<void> {
     setBusy(true);
+    setError(null);
     try {
       const res = await fetch(`/api/battles/${snapshot.matchId}/abandon`, {
         method: "POST",
@@ -193,7 +230,23 @@ export function BattleArena({
       if (res.ok) {
         router.push("/arena");
         router.refresh();
+        return;
       }
+      const body = (await res.json().catch(() => ({}))) as { code?: string };
+      setError(
+        mapApiError(
+          body.code,
+          locale,
+          "ออกจากแมตช์ไม่สำเร็จ ลองอีกครั้ง",
+          "Could not leave the match. Please try again.",
+        ),
+      );
+    } catch {
+      setError(
+        locale === "th"
+          ? "เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่"
+          : "Network error while leaving match. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -261,6 +314,7 @@ export function BattleArena({
         bibleVersion={bibleVersion}
         onBiblePackChange={handlePackChange}
         hasSwordCarrier={hasSwordCarrier}
+        sticky={false}
       />
 
       <main className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pb-5">
@@ -301,16 +355,24 @@ export function BattleArena({
               </div>
             </div>
           </div>
-          <p className="mt-1 text-sm font-semibold tabular-nums text-ink">
-            {th ? "ฮีโร่ของคุณ" : "Your Hero"}: HP {lane.heroHp}/{lane.heroMaxHp} ·{" "}
-            {th ? "มานา" : "Mana"} {lane.mana}/{lane.maxMana}
-            {oppLane && (
-              <span className="text-ink-muted">
-                {" · "}
-                {th ? "บอสฝั่งเพื่อน" : "Ally boss"} {oppLane.bossHp}/{oppLane.bossMaxHp}
-              </span>
-            )}
-          </p>
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm font-semibold tabular-nums text-ink">
+              {th ? "ฮีโร่ของคุณ" : "Your Hero"}: HP {lane.heroHp}/{lane.heroMaxHp} ·{" "}
+              {th ? "มานา" : "Mana"} {lane.mana}/{lane.maxMana}
+              {oppLane && (
+                <span className="text-ink-muted">
+                  {" · "}
+                  {th ? "บอสฝั่งเพื่อน" : "Ally boss"} {oppLane.bossHp}/{oppLane.bossMaxHp}
+                </span>
+              )}
+            </p>
+            <Link
+              href="/arena"
+              className="inline-flex min-h-[36px] items-center rounded-lg border border-wood bg-card px-2.5 py-1 text-xs font-semibold text-ink hover:bg-warm"
+            >
+              {th ? "กลับ Arena" : "Back to Arena"}
+            </Link>
+          </div>
         </header>
 
         {connectionLost && (
@@ -343,12 +405,37 @@ export function BattleArena({
           </p>
         )}
 
-        {snapshot.status === "PAUSED_WORSHIP" ||
+        {snapshot.status === "ABANDONED" ? (
+          <section className="rounded-2xl border-2 border-wood bg-card p-6 text-center">
+            <h2 className="thai-title-safe text-xl font-bold text-ink">
+              {th ? "แมตช์นี้ถูกยกเลิกแล้ว" : "Match Ended"}
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              {th
+                ? "คุณสามารถกลับไปหน้า Arena เพื่อเริ่มแมตช์ใหม่ได้"
+                : "You can return to the Arena to start a new match."}
+            </p>
+            <Link
+              href="/arena"
+              className="mt-4 inline-flex min-h-[48px] items-center rounded-xl bg-emerald px-5 py-2.5 text-base font-bold text-white"
+            >
+              {th ? "กลับไปหน้า Arena" : "Back to Arena"}
+            </Link>
+          </section>
+        ) : snapshot.status === "PAUSED_WORSHIP" ||
         snapshot.sanctuaryWindow.status === "WORSHIP_LOCK" ? (
           <WorshipLockScreen
             locale={locale}
             activeLabel={snapshot.sanctuaryWindow.activeLabel?.[locale] ?? null}
             onAbandonMatch={() => void handleAbandonWorship()}
+            abandonDisabled={busy}
+            abandonLabel={
+              snapshot.mode === "SPARRING"
+                ? th
+                  ? "กลับหน้า Arena (โหมดซ้อมไม่ใช้น้ำมัน)"
+                  : "Return to Arena (Sparring uses 0 Oil)"
+                : undefined
+            }
           />
         ) : waitingForFriend ? (
           <section className="rounded-2xl border-2 border-gold bg-card p-6 text-center">
@@ -407,7 +494,10 @@ export function BattleArena({
           lane.lastQuizResult !== null ? (
             <div className="flex flex-col gap-3">
               <QuizResultStrip result={lane.lastQuizResult} biblePack={pack} locale={locale} />
-              <p className="flex items-center justify-center gap-2 rounded-2xl border border-wood bg-card p-4 text-sm font-semibold text-ink">
+              <p
+                role="status"
+                className="flex items-center justify-center gap-2 rounded-2xl border border-wood bg-card p-4 text-sm font-semibold text-ink"
+              >
                 <span
                   aria-hidden="true"
                   className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-wood border-t-gold"
@@ -456,10 +546,18 @@ export function BattleArena({
                       className="flex items-center gap-2 rounded-xl border-2 border-gold bg-parchment px-3 py-2 text-sm font-bold text-ink"
                     >
                       <span>{unit.name[locale]}</span>
-                      <span className="rounded-md bg-coral px-1.5 text-white tabular-nums">
+                      <span
+                        role="img"
+                        aria-label={`${th ? "พลังโจมตี" : "Attack"} ${unit.atk + unit.tempAtkBonus}`}
+                        className="rounded-md bg-coral px-1.5 text-white tabular-nums"
+                      >
                         {unit.atk + unit.tempAtkBonus}
                       </span>
-                      <span className="rounded-md bg-emerald px-1.5 text-white tabular-nums">
+                      <span
+                        role="img"
+                        aria-label={`${th ? "พลังชีวิต" : "Health"} ${unit.hp}`}
+                        className="rounded-md bg-emerald px-1.5 text-white tabular-nums"
+                      >
                         {unit.hp}
                       </span>
                       {unit.hasShield && (
@@ -474,7 +572,7 @@ export function BattleArena({
             </section>
 
             <section className="rounded-2xl border border-wood bg-card p-3.5">
-              <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold text-ink">{th ? "การ์ดบนมือ" : "Your hand"}</p>
                 <button
                   type="button"
@@ -508,6 +606,7 @@ export function BattleArena({
                       key={`${cardId}-${idx}`}
                       cardId={cardId}
                       isAwakened={lane.awakenedCardIds.includes(cardId)}
+                      effectiveCost={cost}
                       biblePack={pack}
                       locale={locale}
                       canPlay={canPlay}

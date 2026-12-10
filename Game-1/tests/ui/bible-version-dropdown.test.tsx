@@ -97,6 +97,24 @@ describe("BibleVersionDropdown & Join PDPA consent", () => {
       (c) => String(c[0]) === "/api/content/bible-pack/ESV",
     ).length;
     expect(esvCallsAfter).toBe(1);
+
+    // Keeps current selected value if PATCH /api/me/preferences fails
+    const failPrefMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url === "/api/content/bible-pack/THSV11") {
+        return new Response(JSON.stringify(ESV_PACK), { status: 200 });
+      }
+      if (url === "/api/me/preferences" && init?.method === "PATCH") {
+        return new Response(JSON.stringify({ error: "fail" }), { status: 500 });
+      }
+      return new Response("Not found", { status: 404 });
+    });
+    vi.stubGlobal("fetch", failPrefMock);
+    fireEvent.change(select, { target: { value: "THSV11" } });
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toBeDefined();
+    });
+    expect(select.value).toBe("ESV");
   });
 
   it("enforces PDPA parental consent checkbox for UNDER_20 and hides it for ADULT on JoinPage", async () => {

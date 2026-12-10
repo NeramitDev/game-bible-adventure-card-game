@@ -70,6 +70,7 @@ export async function getAuthenticatedUser(req?: Request): Promise<DbUserRecord 
   if (!user) return null;
   if (user.sessionVersion !== payload.sessionVersion) return null;
   if (user.churchId !== payload.churchId) return null;
+  if (user.role !== payload.role) return null;
 
   return user;
 }

@@ -65,16 +65,16 @@ export function GameAsset({
 
   switch (slot) {
     case "heroes":
-      return <HeroPlaceholderSvg id={id} variant={resolvedVariant} className={className} />;
+      return <HeroPlaceholderSvg id={id} variant={resolvedVariant} alt={alt} className={className} />;
     case "cards":
-      return <CardPlaceholderSvg id={id} variant={resolvedVariant} className={className} />;
+      return <CardPlaceholderSvg id={id} variant={resolvedVariant} alt={alt} className={className} />;
     case "bosses":
-      return <BossPlaceholderSvg id={id} variant={resolvedVariant} className={className} />;
+      return <BossPlaceholderSvg id={id} variant={resolvedVariant} alt={alt} className={className} />;
     case "tiles":
-      return <TilePlaceholderSvg id={id} variant={resolvedVariant} className={className} />;
+      return <TilePlaceholderSvg id={id} variant={resolvedVariant} alt={alt} className={className} />;
     case "mascots":
-      return <MascotPlaceholderSvg id={id} variant={resolvedVariant} className={className} />;
+      return <MascotPlaceholderSvg id={id} variant={resolvedVariant} alt={alt} className={className} />;
     case "relics":
-      return <RelicPlaceholderSvg id={id} variant={resolvedVariant} className={className} />;
+      return <RelicPlaceholderSvg id={id} variant={resolvedVariant} alt={alt} className={className} />;
   }
 }

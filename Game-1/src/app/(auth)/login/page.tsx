@@ -6,14 +6,16 @@ import { useRouter } from "next/navigation";
 import thMessages from "@/i18n/th.json";
 import enMessages from "@/i18n/en.json";
 import { LocaleToggle } from "@/components/shared/LocaleToggle";
+import { mapApiError } from "@/lib/error-messages";
 import type { Locale } from "@/domain/shared/types";
 
 export default function LoginPage(): ReactElement {
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>("th");
-  const [inviteCode, setInviteCode] = useState("SANCTUARY26");
+  const [inviteCode, setInviteCode] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [secret, setSecret] = useState("");
+  const [showSecret, setShowSecret] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -34,11 +36,18 @@ export default function LoginPage(): ReactElement {
         }),
       });
       const body = (await res.json().catch(() => ({}))) as {
-        error?: string;
+        code?: string;
         user?: { role: "YOUTH" | "LEADER" };
       };
       if (!res.ok) {
-        setError(body.error ?? "Login failed");
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง",
+            "Login failed. Please try again",
+          ),
+        );
         return;
       }
       router.push(body.user?.role === "LEADER" ? "/leader" : "/");
@@ -66,7 +75,9 @@ export default function LoginPage(): ReactElement {
             <input
               id="login-invite"
               type="text"
+              autoComplete="off"
               required
+              placeholder="SANCTUARY26"
               value={inviteCode}
               onChange={(e) => setInviteCode(e.target.value)}
               className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base font-medium text-ink focus:border-gold"
@@ -80,6 +91,7 @@ export default function LoginPage(): ReactElement {
             <input
               id="login-name"
               type="text"
+              autoComplete="nickname"
               required
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
@@ -91,14 +103,40 @@ export default function LoginPage(): ReactElement {
             <label htmlFor="login-secret" className="text-sm font-semibold text-ink">
               {msg.passphraseOrPinLabel}
             </label>
-            <input
-              id="login-secret"
-              type="password"
-              required
-              value={secret}
-              onChange={(e) => setSecret(e.target.value)}
-              className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold"
-            />
+            <div className="flex items-stretch gap-2">
+              <input
+                id="login-secret"
+                type={showSecret ? "text" : "password"}
+                autoComplete="current-password"
+                required
+                value={secret}
+                onChange={(e) => setSecret(e.target.value)}
+                className="font-tabular min-h-[48px] flex-1 rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold"
+              />
+              <button
+                type="button"
+                aria-pressed={showSecret}
+                aria-label={
+                  showSecret
+                    ? locale === "en"
+                      ? "Hide PIN or passphrase"
+                      : "ซ่อน PIN หรือรหัสผ่าน"
+                    : locale === "en"
+                      ? "Show PIN or passphrase"
+                      : "แสดง PIN หรือรหัสผ่าน"
+                }
+                onClick={() => setShowSecret((prev) => !prev)}
+                className="min-h-[48px] min-w-[64px] rounded-xl border border-wood bg-warm px-3 text-sm font-semibold text-ink hover:bg-parchment"
+              >
+                {showSecret
+                  ? locale === "en"
+                    ? "Hide"
+                    : "ซ่อน"
+                  : locale === "en"
+                    ? "Show"
+                    : "ดู"}
+              </button>
+            </div>
           </div>
 
           {error && (
@@ -112,9 +150,19 @@ export default function LoginPage(): ReactElement {
             disabled={submitting}
             className="min-h-[48px] rounded-xl bg-sky px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:opacity-60"
           >
-            {msg.loginSubmit}
+            {submitting
+              ? locale === "en"
+                ? "Signing in…"
+                : "กำลังเข้าสู่ระบบ…"
+              : msg.loginSubmit}
           </button>
         </form>
+
+        <p className="mt-3 text-center text-xs text-ink-muted">
+          {locale === "en"
+            ? "Forgot your PIN? Ask your Youth Leader to reset it or join with a new code."
+            : "ลืม PIN? แจ้งพี่เลี้ยงอนุชนให้ช่วยรีเซ็ตหรือสร้างบัญชีใหม่ได้เลย"}
+        </p>
 
         <p className="mt-4 text-center text-sm text-ink-muted">
           {locale === "en" ? "New here?" : "เพิ่งมาครั้งแรก?"}{" "}

@@ -17,10 +17,12 @@ const TILE_COLORS: Record<string, { fill: string; roof: string }> = {
 
 export function TilePlaceholderSvg({
   id,
+  alt,
   className = "w-full h-full",
 }: {
   id: string;
   variant?: string;
+  alt?: string;
   className?: string;
 }): ReactElement {
   const c = TILE_COLORS[id] ?? TILE_COLORS.prayer_tent!;
@@ -30,7 +32,7 @@ export function TilePlaceholderSvg({
       viewBox="0 0 120 104"
       className={className}
       role="img"
-      aria-label={`Tile ${id}`}
+      aria-label={alt || `Tile ${id}`}
     >
       <polygon
         points="60,4 112,28 112,76 60,100 8,76 8,28"

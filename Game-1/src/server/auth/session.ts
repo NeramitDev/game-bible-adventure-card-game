@@ -4,7 +4,14 @@ import type { NextResponse } from "next/server";
 import type { UserRole } from "@/domain/shared/types";
 
 export const SESSION_COOKIE_NAME = "ba_session";
+const PROD_SESSION_COOKIE_NAME = "__Host-ba_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
+
+export function getSessionCookieName(): string {
+  return process.env.NODE_ENV === "production"
+    ? PROD_SESSION_COOKIE_NAME
+    : SESSION_COOKIE_NAME;
+}
 
 export interface SessionPayload {
   userId: string;
@@ -16,11 +23,12 @@ export interface SessionPayload {
 
 function getSessionSecret(): string {
   const configured = process.env.SESSION_SECRET;
-  if (configured && configured.length >= 16) {
+  const minLength = process.env.NODE_ENV === "production" ? 32 : 16;
+  if (configured && configured.length >= minLength) {
     return configured;
   }
   if (process.env.NODE_ENV === "production") {
-    throw new Error("SESSION_SECRET must be configured in production (min 16 chars).");
+    throw new Error("SESSION_SECRET must be configured in production (min 32 chars).");
   }
   return "dev-only-insecure-session-secret-change-me-32b";
 }
@@ -85,13 +93,14 @@ export function verifySessionToken(token: string): SessionPayload | null {
 export async function readSessionCookieFromNextCookies(): Promise<string | null> {
   try {
     const store = await cookies();
-    return store.get(SESSION_COOKIE_NAME)?.value ?? null;
+    return store.get(getSessionCookieName())?.value ?? null;
   } catch {
     return null;
   }
 }
 
 export async function readSessionCookieFromRequest(req: Request): Promise<string | null> {
+  const cookieName = getSessionCookieName();
   const rawCookieHeader = req.headers.get("cookie");
   if (rawCookieHeader) {
     const pairs = rawCookieHeader.split(";");
@@ -99,7 +108,7 @@ export async function readSessionCookieFromRequest(req: Request): Promise<string
       const eqIdx = pair.indexOf("=");
       if (eqIdx === -1) continue;
       const name = pair.slice(0, eqIdx).trim();
-      if (name === SESSION_COOKIE_NAME) {
+      if (name === cookieName) {
         const value = pair.slice(eqIdx + 1).trim();
         try {
           return decodeURIComponent(value);
@@ -114,7 +123,7 @@ export async function readSessionCookieFromRequest(req: Request): Promise<string
 
 export function attachSessionCookie(res: NextResponse, token: string): void {
   res.cookies.set({
-    name: SESSION_COOKIE_NAME,
+    name: getSessionCookieName(),
     value: token,
     httpOnly: true,
     sameSite: "lax",
@@ -126,7 +135,7 @@ export function attachSessionCookie(res: NextResponse, token: string): void {
 
 export function clearSessionCookie(res: NextResponse): void {
   res.cookies.set({
-    name: SESSION_COOKIE_NAME,
+    name: getSessionCookieName(),
     value: "",
     httpOnly: true,
     sameSite: "lax",

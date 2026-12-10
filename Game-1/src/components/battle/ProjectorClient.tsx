@@ -27,79 +27,106 @@ export function ProjectorClient({
   );
 
   useEffect(() => {
+    if (typeof window !== "undefined" && window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
+
+  useEffect(() => {
     if (typeof EventSource === "undefined") return;
-    const src = new EventSource(
-      `/api/raids/${raidId}/events?projectorToken=${encodeURIComponent(projectorToken)}`,
-    );
-    src.onopen = () => setConnectionLost(false);
-    src.onerror = () => setConnectionLost(true); // EventSource retries on its own.
-    src.addEventListener("snapshot", (evt) => {
-      try {
-        const next = JSON.parse((evt as MessageEvent).data) as SerializableRaidSnapshot;
-        if (next?.raid) setSnapshot(next);
-      } catch {
-        // ignore
-      }
-    });
-    src.addEventListener("raid_update", (evt) => {
-      try {
-        const next = JSON.parse((evt as MessageEvent).data) as Partial<SerializableRaidSnapshot> & {
-          status?: SerializableRaidSnapshot["raid"]["status"];
-          currentRound?: number;
-          roundDeadlineAt?: string | null;
-        };
-        if (next?.raid) {
-          setSnapshot(next as SerializableRaidSnapshot);
-        } else if (next?.status) {
-          setSnapshot((prev) => ({
-            ...prev,
-            raid: {
-              ...prev.raid,
-              status: next.status!,
-              currentRound: next.currentRound ?? prev.raid.currentRound,
-              roundDeadlineAt:
-                next.roundDeadlineAt !== undefined
-                  ? next.roundDeadlineAt
-                  : prev.raid.roundDeadlineAt,
-            },
-            sanctuaryWindow:
-              next.status === "ACTIVE" && prev.sanctuaryWindow.status === "WORSHIP_LOCK"
-                ? { ...prev.sanctuaryWindow, status: "SANCTUARY_OPEN" }
-                : prev.sanctuaryWindow,
-          }));
+    let cancelled = false;
+    let src: EventSource | null = null;
+    let retryTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const connect = (): void => {
+      if (cancelled) return;
+      const es = new EventSource(
+        `/api/raids/${raidId}/events?projectorToken=${encodeURIComponent(projectorToken)}`,
+      );
+      src = es;
+      es.onopen = () => setConnectionLost(false);
+      es.onerror = () => {
+        setConnectionLost(true);
+        if (es.readyState === EventSource.CLOSED && !cancelled && !retryTimer) {
+          es.close();
+          retryTimer = setTimeout(() => {
+            retryTimer = null;
+            connect();
+          }, 2500);
         }
-      } catch {
-        // ignore
-      }
-    });
-    src.addEventListener("raid_paused_worship", (evt) => {
-      try {
-        const next = JSON.parse((evt as MessageEvent).data) as Partial<SerializableRaidSnapshot>;
-        if (next?.raid) {
-          setSnapshot(next as SerializableRaidSnapshot);
-          return;
+      };
+      es.addEventListener("snapshot", (evt) => {
+        try {
+          const next = JSON.parse((evt as MessageEvent).data) as SerializableRaidSnapshot;
+          if (next?.raid) setSnapshot(next);
+        } catch {
+          // ignore
         }
-      } catch {
-        // fallback below
-      }
-      setSnapshot((prev) => ({
-        ...prev,
-        raid: { ...prev.raid, status: "PAUSED_WORSHIP", roundDeadlineAt: null },
-        sanctuaryWindow: { ...prev.sanctuaryWindow, status: "WORSHIP_LOCK" },
-      }));
-    });
-    src.addEventListener("raid_round_resolved", (evt) => {
-      try {
-        const data = JSON.parse((evt as MessageEvent).data) as {
-          snapshot?: SerializableRaidSnapshot;
-        };
-        if (data?.snapshot) setSnapshot(data.snapshot);
-      } catch {
-        // ignore
-      }
-    });
+      });
+      es.addEventListener("raid_update", (evt) => {
+        try {
+          const next = JSON.parse((evt as MessageEvent).data) as Partial<SerializableRaidSnapshot> & {
+            status?: SerializableRaidSnapshot["raid"]["status"];
+            currentRound?: number;
+            roundDeadlineAt?: string | null;
+          };
+          if (next?.raid) {
+            setSnapshot(next as SerializableRaidSnapshot);
+          } else if (next?.status) {
+            setSnapshot((prev) => ({
+              ...prev,
+              raid: {
+                ...prev.raid,
+                status: next.status!,
+                currentRound: next.currentRound ?? prev.raid.currentRound,
+                roundDeadlineAt:
+                  next.roundDeadlineAt !== undefined
+                    ? next.roundDeadlineAt
+                    : prev.raid.roundDeadlineAt,
+              },
+              sanctuaryWindow:
+                next.status === "ACTIVE" && prev.sanctuaryWindow.status === "WORSHIP_LOCK"
+                  ? { ...prev.sanctuaryWindow, status: "SANCTUARY_OPEN" }
+                  : prev.sanctuaryWindow,
+            }));
+          }
+        } catch {
+          // ignore
+        }
+      });
+      es.addEventListener("raid_paused_worship", (evt) => {
+        try {
+          const next = JSON.parse((evt as MessageEvent).data) as Partial<SerializableRaidSnapshot>;
+          if (next?.raid) {
+            setSnapshot(next as SerializableRaidSnapshot);
+            return;
+          }
+        } catch {
+          // fallback below
+        }
+        setSnapshot((prev) => ({
+          ...prev,
+          raid: { ...prev.raid, status: "PAUSED_WORSHIP", roundDeadlineAt: null },
+          sanctuaryWindow: { ...prev.sanctuaryWindow, status: "WORSHIP_LOCK" },
+        }));
+      });
+      es.addEventListener("raid_round_resolved", (evt) => {
+        try {
+          const data = JSON.parse((evt as MessageEvent).data) as {
+            snapshot?: SerializableRaidSnapshot;
+          };
+          if (data?.snapshot) setSnapshot(data.snapshot);
+        } catch {
+          // ignore
+        }
+      });
+    };
+
+    connect();
     return () => {
-      src.close();
+      cancelled = true;
+      if (retryTimer) clearTimeout(retryTimer);
+      src?.close();
     };
   }, [raidId, projectorToken]);
 
@@ -122,14 +149,14 @@ export function ProjectorClient({
     <main className="flex min-h-screen flex-col gap-6 bg-proj-bg p-8 text-proj-text">
       <header className="flex items-center justify-between gap-6 rounded-2xl bg-proj-surface px-8 py-6">
         <div>
-          <p className="text-2xl font-semibold text-proj-gold">Sunday Live Boss Raid</p>
+          <p className="text-[32px] font-semibold leading-tight text-proj-gold">Sunday Live Boss Raid</p>
           <h1 className="text-5xl font-bold leading-tight tracking-tight">
             {boss ? boss.name.th : snapshot.raid.bossId}
           </h1>
-          {boss && <p className="text-2xl text-proj-text/80">{boss.name.en}</p>}
+          {boss && <p className="text-[32px] leading-snug text-proj-text/80">{boss.name.en}</p>}
         </div>
         <div className="text-right">
-          <p className="text-2xl text-proj-text/80">รหัสห้อง / ROOM CODE</p>
+          <p className="text-[32px] leading-tight text-proj-text/80">รหัสห้อง / ROOM CODE</p>
           <p className="font-tabular text-6xl font-bold text-proj-gold">
             {snapshot.raid.roomCode}
           </p>
@@ -187,6 +214,13 @@ export function ProjectorClient({
           <p className="w-full text-center text-5xl font-bold leading-relaxed text-proj-gold">
             กำลังนมัสการ — พักเกมชั่วคราว
             <span className="block text-3xl text-proj-text/80">Worship in Progress — Raid Paused</span>
+          </p>
+        ) : snapshot.raid.status === "ENDED" ? (
+          <p className="w-full text-center text-5xl font-bold leading-relaxed text-proj-gold">
+            จบการต่อสู้ Raid แล้ว!
+            <span className="block text-3xl text-proj-text/80">
+              Raid Complete — Great Teamwork!
+            </span>
           </p>
         ) : snapshot.currentQuestion ? (
           <p className="w-full text-5xl font-bold leading-relaxed text-proj-text">

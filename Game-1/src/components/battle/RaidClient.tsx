@@ -8,6 +8,7 @@ import { GameAsset } from "@/components/shared/GameAsset";
 import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
 import { WorshipLockScreen } from "@/components/shared/WorshipLockScreen";
 import { QuizClashPanel } from "./QuizClashPanel";
+import { mapApiError } from "@/lib/error-messages";
 import type {
   BiblePack,
   BibleVersionCode,
@@ -73,6 +74,7 @@ export function RaidClient({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [connectionLost, setConnectionLost] = useState(false);
+  const [sseRefreshKey, setSseRefreshKey] = useState(0);
 
   useEffect(() => {
     if (typeof EventSource === "undefined") return;
@@ -147,15 +149,22 @@ export function RaidClient({
     return () => {
       src.close();
     };
-  }, [snapshot.raid.id]);
+  }, [snapshot.raid.id, sseRefreshKey]);
 
   async function handleLocaleChange(next: Locale): Promise<void> {
     setLocale(next);
-    await fetch("/api/me/preferences", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ preferredLocale: next }),
-    }).catch(() => {});
+    try {
+      const res = await fetch("/api/me/preferences", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ preferredLocale: next }),
+      });
+      if (res.ok) {
+        setSseRefreshKey((k) => k + 1);
+      }
+    } catch {
+      // ignore transient preference errors
+    }
   }
 
   function handlePackChange(code: BibleVersionCode, _pack: BiblePack): void {
@@ -173,14 +182,28 @@ export function RaidClient({
         body: "{}",
       });
       const body = (await res.json().catch(() => ({}))) as SerializableRaidSnapshot & {
+        code?: string;
         error?: string;
       };
       if (!res.ok) {
-        setError(body.error ?? (locale === "th" ? "เข้าร่วม Raid ไม่สำเร็จ ลองอีกครั้ง" : "Could not join the Raid. Please try again."));
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "เข้าร่วม Raid ไม่สำเร็จ ลองอีกครั้ง",
+            "Could not join the Raid. Please try again.",
+          ),
+        );
         return;
       }
       setJoined(true);
       setSnapshot(body);
+    } catch {
+      setError(
+        locale === "th"
+          ? "เชื่อมต่อไม่สำเร็จขณะเข้าร่วม Raid"
+          : "Network error while joining Raid. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -195,12 +218,28 @@ export function RaidClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ choiceIndex }),
       });
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      const body = (await res.json().catch(() => ({}))) as {
+        code?: string;
+        error?: string;
+      };
       if (!res.ok) {
-        setError(body.error ?? (locale === "th" ? "ส่งคำตอบไม่สำเร็จ ลองอีกครั้ง" : "Could not submit your answer. Please try again."));
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "ส่งคำตอบไม่สำเร็จ ลองอีกครั้ง",
+            "Could not submit your answer. Please try again.",
+          ),
+        );
         return;
       }
       setSubmittedRound(snapshot.raid.currentRound);
+    } catch {
+      setError(
+        locale === "th"
+          ? "เชื่อมต่อไม่สำเร็จขณะส่งคำตอบ"
+          : "Network error while submitting answer. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -344,7 +383,10 @@ export function RaidClient({
             </Link>
           </div>
         ) : submittedRound === snapshot.raid.currentRound ? (
-          <p className="flex items-center justify-center gap-2 rounded-2xl border border-emerald bg-card p-5 text-base font-semibold text-ink">
+          <p
+            role="status"
+            className="flex items-center justify-center gap-2 rounded-2xl border border-emerald bg-card p-5 text-base font-semibold text-ink"
+          >
             <span
               aria-hidden="true"
               className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-wood border-t-gold"

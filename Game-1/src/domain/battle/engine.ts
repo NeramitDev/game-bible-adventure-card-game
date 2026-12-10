@@ -622,6 +622,20 @@ export function step(
     const restoredPhase = state.pausedFromPhase;
     const restoredDeadline =
       state.pausedRemainingMs !== null ? nowMs + state.pausedRemainingMs : null;
+    let allowedMs: number = BALANCE.CARD_PHASE_LIVE_TIMER_MS;
+    if (restoredPhase === "QUIZ_CLASH") {
+      const q = state.quizQuestions[state.currentQuizIndex];
+      const p1Allowed = q
+        ? computeQuizTiming(q.format, state.players.P1.activeQuizBuffs, 0).allowedMs
+        : BALANCE.MCQ_4_TIMER_MS;
+      const p2Allowed =
+        q && state.players.P2
+          ? computeQuizTiming(q.format, state.players.P2.activeQuizBuffs, 0).allowedMs
+          : 0;
+      allowedMs = Math.max(p1Allowed, p2Allowed);
+    }
+    const restoredIssuedAt =
+      restoredDeadline !== null ? Math.min(nowMs, restoredDeadline - allowedMs) : nowMs;
     events.push({ type: "RESUMED_WORSHIP", turn: state.turn });
     return {
       nextState: {
@@ -629,7 +643,7 @@ export function step(
         phase: restoredPhase,
         pausedFromPhase: null,
         pausedRemainingMs: null,
-        phaseIssuedAtMs: nowMs,
+        phaseIssuedAtMs: restoredIssuedAt,
         phaseDeadlineAtMs: restoredDeadline,
       },
       events,

@@ -3,6 +3,7 @@ import { and, desc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/server/db";
 import type { DbUserRecord } from "@/server/auth/guards";
 import { getBroadcaster } from "@/server/realtime/broadcaster";
+import { sanitizeTelemetryProps } from "@/server/services/telemetry";
 import {
   getChurchSanctuaryWindow,
   getStaticBiblePack,
@@ -309,8 +310,8 @@ export async function resumeChurchPausedRaids(
     const runtime = await ensureRaidRuntime(row);
     const remainingMs = runtime.pausedRemainingMs ?? BALANCE.RAID_ROUND_TIMER_MS;
     runtime.pausedRemainingMs = null;
-    runtime.roundStartedAtMs = now.getTime();
     const nextDeadline = new Date(now.getTime() + remainingMs);
+    runtime.roundStartedAtMs = nextDeadline.getTime() - BALANCE.RAID_ROUND_TIMER_MS;
 
     const [updated] = await db
       .update(schema.raids)
@@ -379,11 +380,20 @@ export async function verifyRaidProjectorToken(
       id: schema.raids.id,
       churchId: schema.raids.churchId,
       projectorTokenHash: schema.raids.projectorTokenHash,
+      status: schema.raids.status,
+      createdAt: schema.raids.createdAt,
     })
     .from(schema.raids)
     .where(eq(schema.raids.id, raidId));
 
   if (!raid) return { ok: false };
+  if (raid.status === "VICTORY" || raid.status === "ENDED") {
+    return { ok: false };
+  }
+  const MAX_PROJECTOR_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
+  if (Date.now() - raid.createdAt.getTime() > MAX_PROJECTOR_TOKEN_TTL_MS) {
+    return { ok: false };
+  }
 
   const providedHash = hashTokenSha256(rawToken);
   const a = Buffer.from(providedHash, "utf8");
@@ -683,11 +693,11 @@ export async function joinRaid(
       churchId: user.churchId,
       userId: user.id,
       eventName: "raid_joined",
-      propsJson: {
+      propsJson: sanitizeTelemetryProps({
         raidId: raid.id,
         round: raid.currentRound,
         latecomer: raid.currentRound > 1 || raid.status === "ACTIVE",
-      },
+      }),
     });
 
     return { ok: true as const, raidId: raid.id, newlyJoined: true };
@@ -873,12 +883,12 @@ export async function resolveRaidRound(
           churchId: raid.churchId,
           userId: null,
           eventName: "raid_completed",
-          propsJson: {
+          propsJson: sanitizeTelemetryProps({
             raidId: raid.id,
             outcome: stepResult.outcome,
             roundsPlayed: raid.currentRound,
             participantCount: participants.length,
-          },
+          }),
         });
       }
 

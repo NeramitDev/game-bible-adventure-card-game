@@ -97,8 +97,15 @@ export async function seedDatabase(options: SeedOptions = {}) {
   const autoApprove =
     options.approveSeededQuestions ?? process.env.SEED_AUTO_APPROVE === "true";
 
-  const qrSecret =
-    process.env.CHURCH_QR_DEFAULT_SECRET ?? "dev-church-qr-secret-change-me-32b";
+  const qrSecret = (() => {
+    if (process.env.CHURCH_QR_DEFAULT_SECRET) {
+      return process.env.CHURCH_QR_DEFAULT_SECRET;
+    }
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("CHURCH_QR_DEFAULT_SECRET is required in production");
+    }
+    return "dev-church-qr-secret-change-me-32b";
+  })();
 
   let [church] = await db
     .select()

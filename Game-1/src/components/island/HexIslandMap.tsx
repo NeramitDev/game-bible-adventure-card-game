@@ -64,11 +64,12 @@ export function HexIslandMap({
 
   return (
     <div className="rounded-2xl border-2 border-wood bg-card p-3">
-      <svg
-        viewBox="-232 -212 464 424"
-        className="mx-auto w-full max-w-[440px] select-none"
-        role="group"
-        aria-label={
+      <div className="overflow-x-auto pb-1">
+        <svg
+          viewBox="-232 -212 464 424"
+          className="mx-auto w-full min-w-[440px] max-w-[480px] select-none"
+          role="group"
+          aria-label={
           locale === "en" ? "37-Hex Church Island Map" : "แผนที่เกาะคริสตจักร 37 ช่อง"
         }
       >
@@ -180,14 +181,25 @@ export function HexIslandMap({
             </g>
           );
         })}
-      </svg>
-      <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm text-ink">
-        <li>
-          <span aria-hidden="true" className="font-bold text-gold">★</span>{" "}
+        </svg>
+      </div>
+      <ul className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-sm text-ink">
+        <li className="inline-flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-md border border-gold bg-amber/50 text-xs font-bold text-ink"
+          >
+            ★
+          </span>
           {locale === "th" ? "วางแล้วรวมเป็นอาคารพิเศษได้" : "Placing here can merge"}
         </li>
-        <li>
-          <span aria-hidden="true" className="font-bold text-gold">◇</span>{" "}
+        <li className="inline-flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-md border-2 border-gold bg-card text-xs font-bold text-ink"
+          >
+            ◇
+          </span>
           {locale === "th" ? "กรอบทอง = ช่วยกันสร้าง (Unity Halo)" : "Gold ring = built together (Unity Halo)"}
         </li>
       </ul>

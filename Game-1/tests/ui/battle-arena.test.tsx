@@ -150,4 +150,48 @@ describe("Task 11 UI Combat: CardView, QuizClashPanel, PostMatchStudyList & Proj
 
     expect(screen.getByTestId("projector-unauthorized")).toBeDefined();
   });
+
+  it("displays discounted effectiveCost badge and accessible label on CardView", () => {
+    render(
+      <CardView
+        cardId="david"
+        effectiveCost={0}
+        biblePack={ESV as BiblePack}
+        locale="en"
+        canPlay={true}
+      />,
+    );
+
+    const badge = screen.getByRole("img", { name: /Discounted mana cost 0/i });
+    expect(badge.textContent).toBe("0");
+  });
+
+  it("announces 5 seconds remaining for screen readers in QuizClashPanel", () => {
+    vi.useFakeTimers();
+    const now = Date.now();
+    try {
+      render(
+        <QuizClashPanel
+          combo={1}
+          locale="en"
+          onAnswer={vi.fn()}
+          question={{
+            id: "q-low-sr",
+            format: "TRUE_FALSE",
+            prompt: "Low time sr-only announcement",
+            options: ["True", "False"],
+            maskedIndices: [],
+            bookChapterHint: null,
+            activeBuffs: [],
+            issuedAtMs: now - 10_000,
+            deadlineAtMs: now + 5_000,
+          }}
+        />,
+      );
+
+      expect(screen.getByText("5 seconds remaining")).toBeDefined();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

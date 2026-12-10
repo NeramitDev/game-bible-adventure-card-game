@@ -3,6 +3,7 @@ import { db, schema } from "@/server/db";
 import type { DbUserRecord } from "@/server/auth/guards";
 import { getBroadcaster } from "@/server/realtime/broadcaster";
 import { getChurchSanctuaryWindow } from "@/server/services/cipher";
+import { sanitizeTelemetryProps } from "@/server/services/telemetry";
 import { BALANCE } from "@/content/balance";
 import {
   getMergeSilhouetteHints,
@@ -259,13 +260,13 @@ export async function placeIslandTile(
       churchId: user.churchId,
       userId: user.id,
       eventName: "island_tile_placed",
-      propsJson: {
+      propsJson: sanitizeTelemetryProps({
         weekKey,
         q: input.q,
         r: input.r,
         tileType: input.tileType,
         mergedLandmark: placeOutcome.mergedLandmark,
-      },
+      }),
     });
 
     if (placeOutcome.mergedLandmark) {
@@ -273,14 +274,14 @@ export async function placeIslandTile(
         churchId: user.churchId,
         userId: user.id,
         eventName: "island_merge_triggered",
-        propsJson: {
+        propsJson: sanitizeTelemetryProps({
           weekKey,
           q: input.q,
           r: input.r,
           landmark: placeOutcome.mergedLandmark,
           unityHalo: placeOutcome.unityHaloGranted,
           xpAwarded: placeOutcome.xpAwarded,
-        },
+        }),
       });
     }
 

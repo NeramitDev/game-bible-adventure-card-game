@@ -19,6 +19,9 @@ import { resolveDailyLampOil } from "@/domain/economy/lamp-oil";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+const DUMMY_SCRYPT_HASH =
+  "scrypt$16384$8$1$0123456789abcdef0123456789abcdef$" + "0".repeat(128);
+
 const LoginSchema = z
   .object({
     inviteCode: z.string().trim().min(2).max(24),
@@ -86,6 +89,7 @@ export async function POST(req: Request) {
     : [];
 
   if (!church || !user) {
+    await verifySecret(secret, DUMMY_SCRYPT_HASH);
     const nextIpLock = recordIpFailure(clientIp);
     if (nextIpLock.locked) {
       return NextResponse.json(

@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db, schema } from "@/server/db";
 import type { DbUserRecord } from "@/server/auth/guards";
 import { getBroadcaster } from "@/server/realtime/broadcaster";
-import { emitTelemetry } from "@/server/services/telemetry";
+import { emitTelemetry, sanitizeTelemetryProps } from "@/server/services/telemetry";
 import {
   getChurchSanctuaryWindow,
   getStaticBiblePack,
@@ -13,7 +13,7 @@ import { createMatchState, step } from "@/domain/battle/engine";
 import { refundLampOil, resolveDailyLampOil, spendLampOil } from "@/domain/economy/lamp-oil";
 import { formatScriptureRef } from "@/domain/quiz/bible-pack";
 import { prepareClientQuestion, selectMatchQuestions } from "@/domain/quiz/engine";
-import { weekKeyBkk } from "@/domain/shared/time";
+import { dayKeyBkk, weekKeyBkk } from "@/domain/shared/time";
 import type {
   BattleAction,
   BattleDomainEvent,
@@ -105,8 +105,37 @@ export function buildClientBattleSnapshot(
         }))
       : [];
 
-  const { quizQuestions: _strippedQuestions, ...clientState } = state;
+  const { quizQuestions: _strippedQuestions, ...rawClientState } = state;
   void _strippedQuestions;
+
+  const redactOpponentLane = (lane: BattleState["players"]["P2"]) => {
+    if (!lane) return null;
+    return {
+      ...lane,
+      hand: [],
+      deck: [],
+      activeQuizBuffs: [],
+      pendingQuizBuffs: [],
+      ...(state.phase === "QUIZ_CLASH"
+        ? { lastQuizResult: null, missedReferences: [] }
+        : {}),
+    };
+  };
+
+  const clientState: Omit<BattleState, "quizQuestions"> = {
+    ...rawClientState,
+    rngState: 0,
+    players: {
+      P1:
+        actorSide === "P2"
+          ? (redactOpponentLane(rawClientState.players.P1) ?? rawClientState.players.P1)
+          : rawClientState.players.P1,
+      P2:
+        actorSide === "P1"
+          ? redactOpponentLane(rawClientState.players.P2)
+          : rawClientState.players.P2,
+    },
+  };
 
   return {
     matchId: matchRow.id,
@@ -311,20 +340,6 @@ export async function createOrJoinBattle(
 
   if (trimmedRoomCode) {
     const result = await db.transaction(async (tx) => {
-      const [lockedUser] = await tx
-        .select()
-        .from(schema.users)
-        .where(eq(schema.users.id, user.id))
-        .for("update");
-      if (!lockedUser) {
-        return {
-          ok: false as const,
-          status: 404,
-          code: "USER_NOT_FOUND",
-          error: "User not found",
-        };
-      }
-
       const [matchRow] = await tx
         .select()
         .from(schema.battleMatches)
@@ -364,6 +379,20 @@ export async function createOrJoinBattle(
         };
       }
 
+      const [lockedUser] = await tx
+        .select()
+        .from(schema.users)
+        .where(eq(schema.users.id, user.id))
+        .for("update");
+      if (!lockedUser) {
+        return {
+          ok: false as const,
+          status: 404,
+          code: "USER_NOT_FOUND",
+          error: "User not found",
+        };
+      }
+
       const daily = resolveDailyLampOil(
         {
           lampOil: lockedUser.lampOil,
@@ -381,15 +410,6 @@ export async function createOrJoinBattle(
           error: "Out of daily Lamp Oil; try Friendly Sparring during Sabbath Rest.",
         };
       }
-
-      await tx
-        .update(schema.users)
-        .set({
-          lampOil: oilSpend.nextOil,
-          lastOilResetDate: daily.resetDateBkk,
-          lastActiveDate: daily.activeDateBkk,
-        })
-        .where(eq(schema.users.id, lockedUser.id));
 
       const [p1User] = await tx
         .select()
@@ -452,11 +472,25 @@ export async function createOrJoinBattle(
         };
       }
 
+      await tx
+        .update(schema.users)
+        .set({
+          lampOil: oilSpend.nextOil,
+          lastOilResetDate: daily.resetDateBkk,
+          lastActiveDate: daily.activeDateBkk,
+        })
+        .where(eq(schema.users.id, lockedUser.id));
+
       return {
         ok: true as const,
         matchRow: updatedMatch,
         state: nextState,
-        user: lockedUser,
+        user: {
+          ...lockedUser,
+          lampOil: oilSpend.nextOil,
+          lastOilResetDate: daily.resetDateBkk,
+          lastActiveDate: daily.activeDateBkk,
+        },
       };
     });
 
@@ -530,15 +564,6 @@ export async function createOrJoinBattle(
       };
     }
 
-    await tx
-      .update(schema.users)
-      .set({
-        lampOil: oilSpend.nextOil,
-        lastOilResetDate: daily.resetDateBkk,
-        lastActiveDate: daily.activeDateBkk,
-      })
-      .where(eq(schema.users.id, lockedUser.id));
-
     const p1Init = await buildPlayerLaneInit(tx, lockedUser, nowMs);
     const picked = await selectAndRecordMatchQuestions(
       tx,
@@ -588,11 +613,25 @@ export async function createOrJoinBattle(
       };
     }
 
+    await tx
+      .update(schema.users)
+      .set({
+        lampOil: oilSpend.nextOil,
+        lastOilResetDate: daily.resetDateBkk,
+        lastActiveDate: daily.activeDateBkk,
+      })
+      .where(eq(schema.users.id, lockedUser.id));
+
     return {
       ok: true as const,
       matchRow,
       state,
-      user: lockedUser,
+      user: {
+        ...lockedUser,
+        lampOil: oilSpend.nextOil,
+        lastOilResetDate: daily.resetDateBkk,
+        lastActiveDate: daily.activeDateBkk,
+      },
     };
   });
 
@@ -986,10 +1025,12 @@ export async function abandonBattleMatch(
     let actorRefundedOil = 0;
 
     if (worshipLocked) {
+      const sameDayMatch = dayKeyBkk(matchRow.createdAt) === dayKeyBkk(nowUtc);
       const participantIds = [state.players.P1.userId];
       if (state.players.P2) {
         participantIds.push(state.players.P2.userId);
       }
+      participantIds.sort();
 
       for (const pid of participantIds) {
         const [pUser] = await tx
@@ -999,15 +1040,33 @@ export async function abandonBattleMatch(
           .for("update");
         if (!pUser) continue;
 
-        const nextOil = refundLampOil(pUser.lampOil, matchRow.mode);
-        const delta = Math.max(0, nextOil - pUser.lampOil);
+        const daily = resolveDailyLampOil(
+          {
+            lampOil: pUser.lampOil,
+            lastOilResetDate: pUser.lastOilResetDate,
+            lastActiveDate: pUser.lastActiveDate,
+          },
+          nowUtc,
+        );
+        const nextOil = sameDayMatch
+          ? refundLampOil(daily.lampOil, matchRow.mode)
+          : daily.lampOil;
+        const delta = sameDayMatch ? Math.max(0, nextOil - daily.lampOil) : 0;
         if (pid === user.id) {
           actorRefundedOil = delta;
         }
-        if (delta > 0) {
+        if (
+          nextOil !== pUser.lampOil ||
+          daily.resetDateBkk !== pUser.lastOilResetDate ||
+          daily.activeDateBkk !== pUser.lastActiveDate
+        ) {
           await tx
             .update(schema.users)
-            .set({ lampOil: nextOil })
+            .set({
+              lampOil: nextOil,
+              lastOilResetDate: daily.resetDateBkk,
+              lastActiveDate: daily.activeDateBkk,
+            })
             .where(eq(schema.users.id, pid));
         }
 
@@ -1015,11 +1074,11 @@ export async function abandonBattleMatch(
           churchId: matchRow.churchId,
           userId: pid,
           eventName: "battle_abandoned_worship_lock",
-          propsJson: {
+          propsJson: sanitizeTelemetryProps({
             matchId: matchRow.id,
             mode: matchRow.mode,
             refundedOil: delta,
-          },
+          }),
         });
       }
     }
@@ -1053,4 +1112,110 @@ export async function abandonBattleMatch(
       refundedOil: txResult.refundedOil,
     },
   };
+}
+
+export async function pauseChurchActiveBattlesForWorshipLock(
+  churchId: string,
+  now: Date = new Date(),
+): Promise<number> {
+  const activeRows = await db
+    .select()
+    .from(schema.battleMatches)
+    .where(
+      and(
+        eq(schema.battleMatches.churchId, churchId),
+        eq(schema.battleMatches.status, "ACTIVE"),
+      ),
+    );
+
+  let pausedCount = 0;
+  const nowMs = now.getTime();
+  for (const row of activeRows) {
+    const state = row.stateJson as unknown as BattleState;
+    if (state.phase === "FINISHED" || state.phase === "PAUSED_WORSHIP") continue;
+    const paused = step(state, { type: "PAUSE_FOR_WORSHIP" }, nowMs);
+    const [updated] = await db
+      .update(schema.battleMatches)
+      .set({
+        stateJson: paused.nextState as unknown as Record<string, unknown>,
+        status: "PAUSED_WORSHIP",
+        version: row.version + 1,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(schema.battleMatches.id, row.id),
+          eq(schema.battleMatches.version, row.version),
+          eq(schema.battleMatches.status, "ACTIVE"),
+        ),
+      )
+      .returning();
+    if (updated) {
+      pausedCount++;
+      getBroadcaster().publish(`battle:${updated.id}`, {
+        event: "battle_update",
+        data: {
+          matchId: updated.id,
+          version: updated.version,
+          status: updated.status,
+          turn: updated.turn,
+          phase: paused.nextState.phase,
+        },
+      });
+    }
+  }
+  return pausedCount;
+}
+
+export async function resumeChurchPausedBattles(
+  churchId: string,
+  now: Date = new Date(),
+): Promise<number> {
+  const pausedRows = await db
+    .select()
+    .from(schema.battleMatches)
+    .where(
+      and(
+        eq(schema.battleMatches.churchId, churchId),
+        eq(schema.battleMatches.status, "PAUSED_WORSHIP"),
+      ),
+    );
+
+  let resumedCount = 0;
+  const nowMs = now.getTime();
+  for (const row of pausedRows) {
+    const state = row.stateJson as unknown as BattleState;
+    if (state.phase !== "PAUSED_WORSHIP") continue;
+    const resumed = step(state, { type: "RESUME_FROM_WORSHIP" }, nowMs);
+    const [updated] = await db
+      .update(schema.battleMatches)
+      .set({
+        stateJson: resumed.nextState as unknown as Record<string, unknown>,
+        status: "ACTIVE",
+        version: row.version + 1,
+        updatedAt: now,
+      })
+      .where(
+        and(
+          eq(schema.battleMatches.id, row.id),
+          eq(schema.battleMatches.version, row.version),
+          eq(schema.battleMatches.status, "PAUSED_WORSHIP"),
+        ),
+      )
+      .returning();
+    if (updated) {
+      resumedCount++;
+      getBroadcaster().publish(`battle:${updated.id}`, {
+        event: "battle_update",
+        data: {
+          matchId: updated.id,
+          version: updated.version,
+          status: updated.status,
+          turn: updated.turn,
+          phase: resumed.nextState.phase,
+        },
+      });
+    }
+  }
+  return resumedCount;
 }

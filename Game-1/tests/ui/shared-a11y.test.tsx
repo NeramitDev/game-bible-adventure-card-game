@@ -83,6 +83,16 @@ describe("Phase 1 shared a11y & resilience", () => {
     expect(document.activeElement).toBe(last);
   });
 
+  it("SabbathRestModal pulls focus back inside when Tab is pressed from outside the dialog", () => {
+    const outside = document.createElement("button");
+    document.body.appendChild(outside);
+    render(<SabbathRestModal open locale="en" onClose={() => {}} onOpenSparring={() => {}} />);
+    outside.focus();
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(screen.getByRole("dialog").contains(document.activeElement)).toBe(true);
+    outside.remove();
+  });
+
   it("FirstTimeTutorialModal dismisses on Escape", () => {
     const onDismiss = vi.fn();
     render(<FirstTimeTutorialModal locale="th" forceOpen onDismiss={onDismiss} />);

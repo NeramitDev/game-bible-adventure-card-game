@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Bible Adventure Sanctuary Icon">
+  <rect width="128" height="128" rx="28" fill="#FAF6EE" />
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="#FFFDF8" stroke="#D99B26" stroke-width="6" />
+  <path d="M64 26 C52 44, 48 54, 48 64 A16 16 0 0 0 80 64 C80 54, 76 44, 64 26 Z" fill="#F5C451" stroke="#2B2118" stroke-width="4" />
+  <path d="M36 86 L92 86 L84 102 L44 102 Z" fill="#2E7D5B" stroke="#2B2118" stroke-width="4" stroke-linejoin="round" />
+  <path d="M88 76 Q102 74 100 88 Q98 96 86 95" fill="none" stroke="#2B2118" stroke-width="4" stroke-linecap="round" />
+</svg>

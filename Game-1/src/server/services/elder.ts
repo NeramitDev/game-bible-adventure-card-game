@@ -5,6 +5,7 @@ import { db, schema } from "@/server/db";
 import type { DbUserRecord } from "@/server/auth/guards";
 import { getChurchSanctuaryWindow } from "@/server/services/cipher";
 import { hashTokenSha256 } from "@/server/services/raid";
+import { sanitizeTelemetryProps } from "@/server/services/telemetry";
 import { BALANCE } from "@/content/balance";
 import {
   BookIdSchema,
@@ -116,6 +117,55 @@ export async function createElderWithMagicLink(
     magicLinkPath: `/elder/${rawMagicToken}`,
     card,
   };
+}
+
+export async function rotateElderMagicLink(
+  churchId: string,
+  elderId: string,
+  now: Date = new Date(),
+) {
+  const rawMagicToken = randomBytes(24).toString("base64url");
+  const magicTokenHash = hashTokenSha256(rawMagicToken);
+  const expiresAt = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+
+  const [updated] = await db
+    .update(schema.elders)
+    .set({
+      magicTokenHash,
+      tokenExpiresAt: expiresAt,
+    })
+    .where(
+      and(
+        eq(schema.elders.id, elderId),
+        eq(schema.elders.churchId, churchId),
+        eq(schema.elders.isActive, true),
+      ),
+    )
+    .returning();
+
+  if (!updated) return null;
+  return {
+    elderId: updated.id,
+    displayName: updated.displayName,
+    magicToken: rawMagicToken,
+    magicLinkPath: `/elder/${rawMagicToken}`,
+  };
+}
+
+export async function deactivateElder(churchId: string, elderId: string) {
+  const [updated] = await db
+    .update(schema.elders)
+    .set({ isActive: false })
+    .where(
+      and(
+        eq(schema.elders.id, elderId),
+        eq(schema.elders.churchId, churchId),
+      ),
+    )
+    .returning();
+
+  if (!updated) return null;
+  return { elderId: updated.id, isActive: updated.isActive };
 }
 
 export async function getPrintableElderCards(
@@ -316,7 +366,7 @@ export async function submitElderQuestionByToken(
 export async function scanElderBlessing(
   user: DbUserRecord,
   input: {
-    elderId: string;
+    elderId?: string;
     weeklyToken?: string;
     backupCode?: string;
   },
@@ -383,18 +433,7 @@ export async function scanElderBlessing(
     .from(schema.churches)
     .where(eq(schema.churches.id, user.churchId));
 
-  const [elder] = await db
-    .select()
-    .from(schema.elders)
-    .where(
-      and(
-        eq(schema.elders.id, input.elderId),
-        eq(schema.elders.churchId, user.churchId),
-        eq(schema.elders.isActive, true),
-      ),
-    );
-
-  if (!church || !elder) {
+  if (!church) {
     return {
       ok: false,
       status: 404,
@@ -403,15 +442,77 @@ export async function scanElderBlessing(
     };
   }
 
-  const tokenOk = input.weeklyToken
-    ? verifyElderWeeklyToken(church.qrSecret, input.weeklyToken, elder.id, weekKey)
-    : false;
-  const expectedBackup = generateElderBackupCode(church.qrSecret, elder.id, weekKey);
-  const providedBackup = input.backupCode ? input.backupCode.trim().toUpperCase() : "";
-  const backupBufA = Buffer.from(providedBackup, "utf8");
-  const backupBufB = Buffer.from(expectedBackup, "utf8");
-  const backupOk =
-    backupBufA.length === backupBufB.length && timingSafeEqual(backupBufA, backupBufB);
+  let elder: typeof schema.elders.$inferSelect | undefined;
+  let tokenOk = false;
+  let backupOk = false;
+
+  if (input.elderId) {
+    const [found] = await db
+      .select()
+      .from(schema.elders)
+      .where(
+        and(
+          eq(schema.elders.id, input.elderId),
+          eq(schema.elders.churchId, user.churchId),
+          eq(schema.elders.isActive, true),
+        ),
+      );
+    elder = found;
+    if (!elder) {
+      return {
+        ok: false,
+        status: 404,
+        code: "ELDER_NOT_FOUND",
+        error: "Active elder not found in church",
+      };
+    }
+
+    tokenOk = input.weeklyToken
+      ? verifyElderWeeklyToken(church.qrSecret, input.weeklyToken, elder.id, weekKey)
+      : false;
+    const expectedBackup = generateElderBackupCode(church.qrSecret, elder.id, weekKey);
+    const providedBackup = input.backupCode ? input.backupCode.trim().toUpperCase() : "";
+    const backupBufA = Buffer.from(providedBackup, "utf8");
+    const backupBufB = Buffer.from(expectedBackup, "utf8");
+    backupOk =
+      backupBufA.length === backupBufB.length && timingSafeEqual(backupBufA, backupBufB);
+  } else if (input.backupCode) {
+    const activeElders = await db
+      .select()
+      .from(schema.elders)
+      .where(
+        and(
+          eq(schema.elders.churchId, user.churchId),
+          eq(schema.elders.isActive, true),
+        ),
+      );
+    const providedBackup = input.backupCode.trim().toUpperCase();
+    const backupBufA = Buffer.from(providedBackup, "utf8");
+    for (const candidate of activeElders) {
+      const expectedBackup = generateElderBackupCode(church.qrSecret, candidate.id, weekKey);
+      const backupBufB = Buffer.from(expectedBackup, "utf8");
+      if (backupBufA.length === backupBufB.length && timingSafeEqual(backupBufA, backupBufB)) {
+        elder = candidate;
+        backupOk = true;
+        break;
+      }
+    }
+    if (!elder) {
+      return {
+        ok: false,
+        status: 401,
+        code: "INVALID_ELDER_TOKEN",
+        error: "Invalid or expired weekly Elder QR token or backup code",
+      };
+    }
+  } else {
+    return {
+      ok: false,
+      status: 400,
+      code: "ELDER_ID_REQUIRED",
+      error: "Elder ID or backup code is required",
+    };
+  }
 
   if (!tokenOk && !backupOk) {
     return {
@@ -468,11 +569,11 @@ export async function scanElderBlessing(
       churchId: user.churchId,
       userId: user.id,
       eventName: "elder_blessing_scanned",
-      propsJson: {
+      propsJson: sanitizeTelemetryProps({
         weekKey,
         elderId: elder.id,
         method: tokenOk ? "QR_TOKEN" : "BACKUP_CODE",
-      },
+      }),
     });
 
     const used = weeklyBlessings.length + 1;

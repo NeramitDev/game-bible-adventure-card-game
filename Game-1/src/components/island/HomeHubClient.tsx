@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getMergeSilhouetteHints } from "@/domain/island/engine";
+import { mapApiError } from "@/lib/error-messages";
 import { GameAsset } from "@/components/shared/GameAsset";
 import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
 import { WorshipLockScreen } from "@/components/shared/WorshipLockScreen";
@@ -70,6 +72,7 @@ export function HomeHubClient({
   role,
   initialSnapshot,
 }: HomeHubClientProps): ReactElement {
+  const router = useRouter();
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [bibleVersion, setBibleVersion] =
     useState<BibleVersionCode>(initialBibleVersion);
@@ -78,10 +81,24 @@ export function HomeHubClient({
   const [tileInHand, setTileInHand] = useState<BasicTileType>("prayer_tent");
   const [selectedCoord, setSelectedCoord] = useState<HexCoord | null>(null);
   const [placing, setPlacing] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ kind: "error" | "success"; text: string } | null>(
+    null,
+  );
+  const [connectionLost, setConnectionLost] = useState(false);
   const [sabbathOpen, setSabbathOpen] = useState(
     initialLampOil === 0 || initialSnapshot.isSabbathRest,
   );
+  const [tutorialActive, setTutorialActive] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (!window.localStorage.getItem("ba_tutorial_dismissed_v1")) {
+        setTutorialActive(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const isWorshipLocked = snapshot.sanctuaryWindow.status === "WORSHIP_LOCK";
   const isSabbathRest = initialLampOil === 0 || snapshot.isSabbathRest;
@@ -115,6 +132,8 @@ export function HomeHubClient({
         .catch(() => {});
     };
 
+    source.onopen = () => setConnectionLost(false);
+    source.onerror = () => setConnectionLost(true);
     source.addEventListener("snapshot", onSnapshot as EventListener);
     source.addEventListener("island_update", onUpdate);
     return () => {
@@ -151,29 +170,48 @@ export function HomeHubClient({
         }),
       });
       const body = (await res.json().catch(() => ({}))) as {
+        code?: string;
         error?: string;
         snapshot?: SerializableIslandSnapshot;
         placement?: { mergedLandmark: string | null; unityHaloGranted: boolean };
       };
       if (!res.ok || !body.snapshot) {
-        setFeedback(
-          body.error ??
-            (locale === "en" ? "Could not place the tile. Please try again." : "วางไทล์ไม่สำเร็จ ลองอีกครั้ง"),
-        );
+        setFeedback({
+          kind: "error",
+          text: mapApiError(
+            body.code,
+            locale,
+            "วางไทล์ไม่สำเร็จ ลองอีกครั้ง",
+            "Could not place the tile. Please try again.",
+          ),
+        });
         return;
       }
       setSnapshot(body.snapshot);
       setSelectedCoord(null);
       if (body.placement?.mergedLandmark) {
         const landmark = tileName(body.placement.mergedLandmark, locale);
-        setFeedback(
-          locale === "en"
-            ? `Merged into ${landmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`
-            : `รวมสำเร็จเป็น ${landmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`,
-        );
+        setFeedback({
+          kind: "success",
+          text:
+            locale === "en"
+              ? `Merged into ${landmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`
+              : `รวมสำเร็จเป็น ${landmark}!${body.placement.unityHaloGranted ? " (Unity Halo +50%)" : ""}`,
+        });
       } else {
-        setFeedback(locale === "en" ? "Tile placed on Church Island!" : "วางไทล์บนเกาะเรียบร้อย!");
+        setFeedback({
+          kind: "success",
+          text: locale === "en" ? "Tile placed on Church Island!" : "วางไทล์บนเกาะเรียบร้อย!",
+        });
       }
+    } catch {
+      setFeedback({
+        kind: "error",
+        text:
+          locale === "en"
+            ? "Network error while placing tile. Please retry."
+            : "เชื่อมต่อไม่สำเร็จขณะวางไทล์ กรุณาลองใหม่",
+      });
     } finally {
       setPlacing(false);
     }
@@ -189,7 +227,7 @@ export function HomeHubClient({
   const wellbeingPct = Math.min(100, Math.max(0, snapshot.wellbeingScore));
 
   return (
-    <div className="min-h-screen bg-parchment pb-24">
+    <div className="min-h-screen bg-parchment pb-[calc(6rem+env(safe-area-inset-bottom))]">
       <SanctuaryBanner
         lampOil={initialLampOil}
         windowStatus={snapshot.sanctuaryWindow.status}
@@ -200,11 +238,18 @@ export function HomeHubClient({
         hasSwordCarrier={hasSwordCarrier}
       />
 
-      <FirstTimeTutorialModal locale={locale} />
+      <FirstTimeTutorialModal
+        locale={locale}
+        onDismiss={() => setTutorialActive(false)}
+      />
       <SabbathRestModal
-        open={sabbathOpen}
+        open={sabbathOpen && !tutorialActive}
         locale={locale}
         onClose={() => setSabbathOpen(false)}
+        onOpenSparring={() => {
+          setSabbathOpen(false);
+          router.push("/arena");
+        }}
       />
 
       <main className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-5">
@@ -253,6 +298,18 @@ export function HomeHubClient({
             )}
           </div>
         </div>
+
+        {connectionLost && (
+          <p
+            role="status"
+            aria-live="polite"
+            className="rounded-xl border border-gold bg-amber/50 px-3.5 py-2 text-sm font-semibold text-ink"
+          >
+            {th
+              ? "การเชื่อมต่อเกาะขาดชั่วคราว กำลังเชื่อมต่อใหม่…"
+              : "Island connection dropped — reconnecting…"}
+          </p>
+        )}
 
         {isWorshipLocked ? (
           <WorshipLockScreen
@@ -314,7 +371,7 @@ export function HomeHubClient({
             />
 
             {selectedCoord && !occupiedSelected && (
-              <div className="sticky bottom-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald bg-card p-3.5">
+              <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald bg-card p-3.5">
                 <div className="min-w-0 flex-1">
                   <p className="text-base font-semibold text-ink">
                     {th
@@ -348,10 +405,14 @@ export function HomeHubClient({
 
             {feedback && (
               <p
-                role="status"
-                className="rounded-xl border border-gold bg-amber/40 px-3.5 py-2 text-sm font-semibold text-ink"
+                role={feedback.kind === "error" ? "alert" : "status"}
+                className={`rounded-xl border px-3.5 py-2 text-sm font-semibold ${
+                  feedback.kind === "error"
+                    ? "border-coral bg-coral/10 text-coral"
+                    : "border-emerald bg-emerald/10 text-emerald"
+                }`}
               >
-                {feedback}
+                {feedback.text}
               </p>
             )}
           </>

@@ -1,6 +1,7 @@
 import {
   boolean,
   doublePrecision,
+  index,
   integer,
   jsonb,
   pgTable,
@@ -317,13 +318,24 @@ export const sanctuaryCheckins = pgTable(
   (t) => [uniqueIndex("sanctuary_checkins_daily_idx").on(t.userId, t.dayKey)]
 );
 
-export const telemetryEvents = pgTable("telemetry_events", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  churchId: uuid("church_id")
-    .notNull()
-    .references(() => churches.id, { onDelete: "cascade" }),
-  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
-  eventName: varchar("event_name", { length: 48 }).notNull(),
-  propsJson: jsonb("props_json").$type<Record<string, unknown>>().notNull().default({}),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
+export const telemetryEvents = pgTable(
+  "telemetry_events",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    churchId: uuid("church_id")
+      .notNull()
+      .references(() => churches.id, { onDelete: "cascade" }),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    eventName: varchar("event_name", { length: 48 }).notNull(),
+    propsJson: jsonb("props_json").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("telemetry_events_lookup_idx").on(
+      t.churchId,
+      t.userId,
+      t.eventName,
+      t.createdAt,
+    ),
+  ],
+);

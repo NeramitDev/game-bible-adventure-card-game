@@ -35,7 +35,7 @@ function SabbathRestDialog({
       aria-labelledby="sabbath-rest-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border-2 border-gold bg-card p-6 text-center">
+      <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border-2 border-gold bg-card p-6 text-center">
         <div className="mx-auto mb-3 h-24 w-24">
           <GameAsset
             slot="mascots"

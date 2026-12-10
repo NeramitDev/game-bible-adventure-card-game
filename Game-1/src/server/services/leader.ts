@@ -7,6 +7,11 @@ import {
   pauseChurchActiveRaidsForWorshipLock,
   resumeChurchPausedRaids,
 } from "@/server/services/raid";
+import {
+  pauseChurchActiveBattlesForWorshipLock,
+  resumeChurchPausedBattles,
+} from "@/server/services/battle";
+import { generateRotatingPin } from "@/domain/sanctuary/presence";
 import { hashSecret, isValidYouthPin } from "@/server/auth/pin";
 import {
   BookIdSchema,
@@ -205,8 +210,10 @@ export async function setChurchOverride(
   const sanctuaryWindow = await getChurchSanctuaryWindow(churchId, now);
   if (sanctuaryWindow.status === "WORSHIP_LOCK") {
     await pauseChurchActiveRaidsForWorshipLock(churchId, now);
+    await pauseChurchActiveBattlesForWorshipLock(churchId, now);
   } else {
     await resumeChurchPausedRaids(churchId, now);
+    await resumeChurchPausedBattles(churchId, now);
   }
 
   return {
@@ -551,11 +558,17 @@ export async function getLeaderTelemetrySummary(
     .where(eq(schema.telemetryEvents.churchId, churchId))
     .groupBy(schema.telemetryEvents.eventName);
 
+  const [church] = await db
+    .select({ qrSecret: schema.churches.qrSecret })
+    .from(schema.churches)
+    .where(eq(schema.churches.id, churchId));
+
   const sanctuaryWindow = await getChurchSanctuaryWindow(churchId, now);
 
   return {
     dayKey,
     sanctuaryWindow,
+    rotatingPin: church ? generateRotatingPin(church.qrSecret, now) : undefined,
     activeYouthCount: youthCountRow?.count ?? 0,
     todayCheckins: todayCheckinRow?.count ?? 0,
     pendingQuestionsCount: pendingQRow?.count ?? 0,

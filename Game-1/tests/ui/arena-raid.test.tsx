@@ -167,6 +167,18 @@ describe("ProjectorClient", () => {
       globalThis.EventSource = origEs;
     }
   });
+
+  it("renders a bilingual Raid Complete message instead of Waiting when status is ENDED", () => {
+    render(
+      <ProjectorClient
+        raidId="raid-1"
+        projectorToken="t"
+        initialSnapshot={raidSnapshot({ status: "ENDED", maxHp: 150, currentHp: 45 })}
+      />,
+    );
+    expect(screen.getByText(/Raid Complete/)).toBeTruthy();
+    expect(screen.queryByText(/Waiting for Youth to Join/)).toBeNull();
+  });
 });
 
 describe("RaidClient lobby", () => {

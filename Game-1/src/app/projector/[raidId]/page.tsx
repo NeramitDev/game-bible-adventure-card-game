@@ -1,7 +1,10 @@
+import { z } from "zod";
 import { getRaidSnapshot, verifyRaidProjectorToken } from "@/server/services/raid";
 import { ProjectorClient } from "@/components/battle/ProjectorClient";
 
 export const dynamic = "force-dynamic";
+
+const UuidSchema = z.string().uuid();
 
 export default async function ProjectorPage({
   params,
@@ -14,9 +17,10 @@ export default async function ProjectorPage({
   const query = await searchParams;
   const rawToken = query.token ?? query.projectorToken ?? "";
 
-  const verified = rawToken
-    ? await verifyRaidProjectorToken(raidId, rawToken)
-    : { ok: false };
+  const verified =
+    rawToken && UuidSchema.safeParse(raidId).success
+      ? await verifyRaidProjectorToken(raidId, rawToken)
+      : { ok: false };
 
   if (!verified.ok) {
     return (

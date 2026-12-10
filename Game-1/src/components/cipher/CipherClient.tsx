@@ -6,6 +6,7 @@ import { formatScriptureRef } from "@/domain/quiz/bible-pack";
 import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
 import { WorshipLockScreen } from "@/components/shared/WorshipLockScreen";
 import { BottomNav } from "@/components/shared/BottomNav";
+import { mapApiError } from "@/lib/error-messages";
 import type {
   BiblePack,
   BibleVersionCode,
@@ -55,6 +56,8 @@ export function CipherClient({
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [bibleVersion, setBibleVersion] =
     useState<BibleVersionCode>(initialBibleVersion);
+  const [cipherState, setCipherState] =
+    useState<SerializableCipherState>(initialCipherState);
   const [activePack, setActivePack] = useState<BiblePack | null>(null);
   const [shards, setShards] = useState(initialAwakeningShards);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -71,11 +74,24 @@ export function CipherClient({
 
   async function handleLocaleChange(next: Locale): Promise<void> {
     setLocale(next);
-    await fetch("/api/me/preferences", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ preferredLocale: next }),
-    }).catch(() => {});
+    try {
+      const prefRes = await fetch("/api/me/preferences", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ preferredLocale: next }),
+      });
+      if (prefRes.ok) {
+        const freshRes = await fetch("/api/cipher/today");
+        if (freshRes.ok) {
+          const fresh = (await freshRes.json()) as SerializableCipherState;
+          if (fresh && typeof fresh.ok === "boolean") {
+            setCipherState(fresh);
+          }
+        }
+      }
+    } catch {
+      // ignore transient preference errors
+    }
   }
 
   function handlePackChange(code: BibleVersionCode, pack: BiblePack): void {
@@ -94,6 +110,7 @@ export function CipherClient({
         body: JSON.stringify({ choiceIndex: selectedIndex }),
       });
       const body = (await res.json().catch(() => ({}))) as {
+        code?: string;
         error?: string;
         isCorrect?: boolean;
         shardsAwarded?: number;
@@ -101,7 +118,14 @@ export function CipherClient({
         basicTileGranted?: string | null;
       };
       if (!res.ok) {
-        setError(body.error ?? "Failed to submit Daily Cipher");
+        setError(
+          mapApiError(
+            body.code,
+            locale,
+            "ส่งคำตอบไม่สำเร็จ ลองอีกครั้ง",
+            "Failed to submit Daily Cipher. Please try again.",
+          ),
+        );
         return;
       }
       setCompleted(true);
@@ -113,19 +137,25 @@ export function CipherClient({
       if (typeof body.nextAwakeningShards === "number") {
         setShards(body.nextAwakeningShards);
       }
+    } catch {
+      setError(
+        locale === "en"
+          ? "Network error while submitting answer. Please try again."
+          : "เชื่อมต่อไม่สำเร็จขณะส่งคำตอบ กรุณาลองใหม่",
+      );
     } finally {
       setSubmitting(false);
     }
   }
 
-  const windowStatus = initialCipherState.ok
-    ? initialCipherState.sanctuaryWindow.status
+  const windowStatus = cipherState.ok
+    ? cipherState.sanctuaryWindow.status
     : "AT_HOME";
 
-  const formattedRef = initialCipherState.ok
+  const formattedRef = cipherState.ok
     ? activePack
-      ? formatScriptureRef(initialCipherState.cipher.scriptureRef, activePack)
-      : initialCipherState.cipher.scriptureRefFormatted
+      ? formatScriptureRef(cipherState.cipher.scriptureRef, activePack)
+      : cipherState.cipher.scriptureRefFormatted
     : "";
 
   return (
@@ -160,15 +190,15 @@ export function CipherClient({
           </span>
         </div>
 
-        {!initialCipherState.ok ? (
+        {!cipherState.ok ? (
           <p className="rounded-2xl border border-wood bg-card p-5 text-sm text-ink-muted">
-            {initialCipherState.error}
+            {cipherState.error}
           </p>
         ) : windowStatus === "WORSHIP_LOCK" ? (
           <WorshipLockScreen
             locale={locale}
             activeLabel={
-              initialCipherState.sanctuaryWindow.activeLabel?.[locale] ?? null
+              cipherState.sanctuaryWindow.activeLabel?.[locale] ?? null
             }
           />
         ) : (
@@ -178,11 +208,11 @@ export function CipherClient({
             </div>
 
             <p className="text-base font-semibold text-ink">
-              {initialCipherState.cipher.prompt}
+              {cipherState.cipher.prompt}
             </p>
 
             <div className="mt-4 flex flex-col gap-2.5">
-              {initialCipherState.cipher.options.map((opt, idx) => (
+              {cipherState.cipher.options.map((opt, idx) => (
                 <button
                   key={idx}
                   type="button"
@@ -212,7 +242,11 @@ export function CipherClient({
             {result ? (
               <div
                 role="status"
-                className="mt-4 rounded-xl border border-emerald bg-emerald/10 p-4 text-sm font-semibold text-ink"
+                className={`mt-4 rounded-xl border p-4 text-sm font-semibold text-ink ${
+                  result.isCorrect
+                    ? "border-emerald bg-emerald/10"
+                    : "border-gold bg-amber/35"
+                }`}
               >
                 {result.isCorrect
                   ? locale === "en"

@@ -41,11 +41,16 @@
 		reverse_proxy app:3000 {
 			flush_interval -1
 			header_down -Content-Encoding
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-Host {host}
 		}
 	}
 
 	handle {
 		encode zstd gzip
-		reverse_proxy app:3000
+		reverse_proxy app:3000 {
+			header_up X-Real-IP {remote_host}
+			header_up X-Forwarded-Host {host}
+		}
 	}
 }

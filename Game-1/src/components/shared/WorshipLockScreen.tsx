@@ -11,6 +11,7 @@ export interface WorshipLockScreenProps {
   activeLabel?: string | null;
   onAbandonMatch?: () => void;
   abandonLabel?: string;
+  abandonDisabled?: boolean;
 }
 
 export function WorshipLockScreen({
@@ -18,6 +19,7 @@ export function WorshipLockScreen({
   activeLabel,
   onAbandonMatch,
   abandonLabel,
+  abandonDisabled = false,
 }: WorshipLockScreenProps): ReactElement {
   const msg = locale === "en" ? enMessages : thMessages;
 
@@ -36,8 +38,9 @@ export function WorshipLockScreen({
       {onAbandonMatch && (
         <button
           type="button"
+          disabled={abandonDisabled}
           onClick={onAbandonMatch}
-          className="mt-5 min-h-[48px] rounded-xl border border-ink/30 bg-card px-5 py-2.5 text-sm font-semibold text-ink hover:bg-warm"
+          className="mt-5 min-h-[48px] rounded-xl border border-ink/30 bg-card px-5 py-2.5 text-sm font-semibold text-ink hover:bg-warm disabled:opacity-60"
         >
           {abandonLabel ?? msg.worshipRefundCta}
         </button>

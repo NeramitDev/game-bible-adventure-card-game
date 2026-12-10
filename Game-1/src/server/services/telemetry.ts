@@ -22,7 +22,10 @@ const FORBIDDEN_PROP_KEYS = new Set([
   "lng",
   "latitude",
   "longitude",
+  "coords",
+  "coordinates",
   "pin",
+  "password",
   "passphrase",
   "pinhash",
   "versetext",
@@ -30,8 +33,16 @@ const FORBIDDEN_PROP_KEYS = new Set([
   "token",
   "magictoken",
   "magictokenhash",
+  "projectortoken",
+  "projectortokenhash",
+  "weeklytoken",
+  "backupcode",
   "qrsecret",
 ]);
+
+function normalizePropKey(key: string): string {
+  return key.replace(/[_-]/g, "").toLowerCase();
+}
 
 function sanitizeValue(value: unknown): unknown {
   if (Array.isArray(value)) {
@@ -40,7 +51,7 @@ function sanitizeValue(value: unknown): unknown {
   if (value !== null && typeof value === "object" && !(value instanceof Date)) {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (FORBIDDEN_PROP_KEYS.has(k.toLowerCase())) {
+      if (FORBIDDEN_PROP_KEYS.has(normalizePropKey(k))) {
         continue;
       }
       out[k] = sanitizeValue(v);

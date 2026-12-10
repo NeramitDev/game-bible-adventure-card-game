@@ -10,10 +10,12 @@ const PALETTES: Record<string, { bg: string; cloak: string; accent: string; embl
 export function HeroPlaceholderSvg({
   id,
   variant = "base",
+  alt,
   className = "w-full h-full",
 }: {
   id: string;
   variant?: string;
+  alt?: string;
   className?: string;
 }): ReactElement {
   const palette = PALETTES[id] ?? PALETTES.worshipper!;
@@ -24,7 +26,7 @@ export function HeroPlaceholderSvg({
       viewBox="0 0 200 200"
       className={className}
       role="img"
-      aria-label={`Hero ${id}`}
+      aria-label={alt || `Hero ${id}`}
     >
       <rect x="6" y="6" width="188" height="188" rx="32" fill={palette.bg} stroke="#DECBB1" strokeWidth="4" />
       {isAwakened && (

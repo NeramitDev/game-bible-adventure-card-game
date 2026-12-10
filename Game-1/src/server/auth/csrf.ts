@@ -21,6 +21,33 @@ function resolveExpectedHosts(req: Request): Set<string> {
   return hosts;
 }
 
+function resolveExpectedProto(req: Request): string {
+  const forwardedProto = req.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim()
+    .toLowerCase();
+  if (forwardedProto === "http" || forwardedProto === "https") {
+    return `${forwardedProto}:`;
+  }
+  try {
+    return new URL(req.url).protocol;
+  } catch {
+    return "https:";
+  }
+}
+
+function resolveExpectedOrigins(): Set<string> | null {
+  if (process.env.NODE_ENV === "production" && process.env.APP_ORIGIN) {
+    try {
+      return new Set([new URL(process.env.APP_ORIGIN).origin.toLowerCase()]);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 export function verifyCsrfOrigin(
   req: Request,
 ): { ok: true } | { ok: false; reason: string } {
@@ -28,35 +55,40 @@ export function verifyCsrfOrigin(
     return { ok: true };
   }
 
+  const strictOrigins = resolveExpectedOrigins();
   const expectedHosts = resolveExpectedHosts(req);
-  if (expectedHosts.size === 0) {
+  const expectedProto = resolveExpectedProto(req);
+  if (!strictOrigins && expectedHosts.size === 0) {
     return { ok: false, reason: "Missing target Host header" };
   }
 
+  const checkUrlMatches = (raw: string, label: string) => {
+    try {
+      const parsed = new URL(raw);
+      if (strictOrigins) {
+        if (strictOrigins.has(parsed.origin.toLowerCase())) {
+          return { ok: true as const };
+        }
+        return { ok: false as const, reason: `${label} origin mismatch (${parsed.origin})` };
+      }
+      const host = parsed.host.toLowerCase();
+      if (expectedHosts.has(host) && parsed.protocol === expectedProto) {
+        return { ok: true as const };
+      }
+      return { ok: false as const, reason: `${label} host/scheme mismatch (${parsed.origin})` };
+    } catch {
+      return { ok: false as const, reason: `Malformed ${label} header` };
+    }
+  };
+
   const origin = req.headers.get("origin")?.trim();
   if (origin) {
-    try {
-      const originHost = new URL(origin).host.toLowerCase();
-      if (expectedHosts.has(originHost)) {
-        return { ok: true };
-      }
-      return { ok: false, reason: `Origin host mismatch (${originHost})` };
-    } catch {
-      return { ok: false, reason: "Malformed Origin header" };
-    }
+    return checkUrlMatches(origin, "Origin");
   }
 
   const referer = req.headers.get("referer")?.trim();
   if (referer) {
-    try {
-      const refererHost = new URL(referer).host.toLowerCase();
-      if (expectedHosts.has(refererHost)) {
-        return { ok: true };
-      }
-      return { ok: false, reason: `Referer host mismatch (${refererHost})` };
-    } catch {
-      return { ok: false, reason: "Malformed Referer header" };
-    }
+    return checkUrlMatches(referer, "Referer");
   }
 
   return { ok: false, reason: "Missing Origin and Referer headers" };

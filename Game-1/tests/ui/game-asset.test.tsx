@@ -54,6 +54,7 @@ describe("<GameAsset> & build-time asset manifest", () => {
       );
       const svg = container.querySelector("svg");
       expect(svg).not.toBeNull();
+      expect(screen.getByRole("img", { name: `${c.slot}-${c.id}` })).toBeTruthy();
       expect(container.querySelector("img")).toBeNull();
       unmount();
     }

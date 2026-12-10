@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { LeaderDashboardClient } from "@/components/leader/LeaderDashboardClient";
 
 afterEach(() => {
@@ -71,5 +71,43 @@ describe("LeaderDashboardClient", () => {
     render(<LeaderDashboardClient {...props({ initialSchedules: [], initialYouth: [] })} />);
     expect(screen.getByText(/No schedule rules yet/)).toBeTruthy();
     expect(screen.getByText(/No youth have joined yet/)).toBeTruthy();
+  });
+
+  it("requires confirmation dialogs for PIN Reset and Schedule Delete, and shows Reject + options in pending questions", () => {
+    render(
+      <LeaderDashboardClient
+        {...props({
+          initialPendingQuestions: [
+            {
+              id: "pq-1",
+              format: "TRUE_FALSE",
+              promptTh: "พระเจ้าทรงเลี้ยงดูประชากร",
+              promptEn: "God provides for His people",
+              optionsI18n: [
+                { th: "จริง", en: "True" },
+                { th: "เท็จ", en: "False" },
+              ],
+              correctIndex: 0,
+              bookId: "PSA",
+              chapter: 23,
+              verseStart: 1,
+            },
+          ],
+        })}
+      />,
+    );
+
+    expect(screen.getByLabelText("Raid Boss")).toBeTruthy();
+    expect(screen.getByText(/\[✓\] จริง/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Reject" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Delete schedule อาทิตย์/ }));
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    fireEvent.change(screen.getByLabelText("New 6-digit PIN"), { target: { value: "654321" } });
+    fireEvent.click(screen.getByRole("button", { name: "Reset PIN" }));
+    expect(screen.getByRole("dialog").textContent).toContain("Ploy");
   });
 });

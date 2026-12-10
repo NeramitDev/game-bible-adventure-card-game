@@ -8,6 +8,7 @@ import { formatScriptureRef } from "@/domain/quiz/bible-pack";
 import { GameAsset } from "@/components/shared/GameAsset";
 import { SanctuaryBanner } from "@/components/shared/SanctuaryBanner";
 import { BottomNav } from "@/components/shared/BottomNav";
+import { mapApiError } from "@/lib/error-messages";
 import type {
   BiblePack,
   BibleVersionCode,
@@ -55,7 +56,10 @@ export function DeckClient({
   );
   const [savingDeck, setSavingDeck] = useState(false);
   const [awakeningId, setAwakeningId] = useState<CardId | null>(null);
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<{
+    kind: "error" | "success" | "info";
+    text: string;
+  } | null>(null);
 
   async function handleLocaleChange(next: Locale): Promise<void> {
     setLocale(next);
@@ -77,6 +81,14 @@ export function DeckClient({
       setDeckIds(deckIds.filter((id) => id !== cardId));
     } else if (deckIds.length < BALANCE.DECK_SIZE) {
       setDeckIds([...deckIds, cardId]);
+    } else {
+      setStatusMsg({
+        kind: "info",
+        text:
+          locale === "en"
+            ? `Deck already has ${BALANCE.DECK_SIZE} cards — tap an In Deck card to remove it first.`
+            : `เด็คครบ ${BALANCE.DECK_SIZE} ใบแล้ว แตะการ์ดที่อยู่ในเด็คเพื่อถอดออกก่อนสับเปลี่ยน`,
+      });
     }
   }
 
@@ -90,12 +102,31 @@ export function DeckClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ deckCardIds: deckIds }),
       });
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      const body = (await res.json().catch(() => ({}))) as { code?: string; error?: string };
       if (!res.ok) {
-        setStatusMsg(body.error ?? (locale === "en" ? "Could not save the deck. Please try again." : "บันทึกเด็คไม่สำเร็จ ลองอีกครั้ง"));
+        setStatusMsg({
+          kind: "error",
+          text: mapApiError(
+            body.code,
+            locale,
+            "บันทึกเด็คไม่สำเร็จ ลองอีกครั้ง",
+            "Could not save the deck. Please try again.",
+          ),
+        });
         return;
       }
-      setStatusMsg(locale === "en" ? "8-Card Deck saved!" : "บันทึกเด็ค 8 ใบสำเร็จ!");
+      setStatusMsg({
+        kind: "success",
+        text: locale === "en" ? "8-Card Deck saved!" : "บันทึกเด็ค 8 ใบสำเร็จ!",
+      });
+    } catch {
+      setStatusMsg({
+        kind: "error",
+        text:
+          locale === "en"
+            ? "Network error while saving deck. Please try again."
+            : "เชื่อมต่อไม่สำเร็จขณะบันทึกเด็ค กรุณาลองใหม่",
+      });
     } finally {
       setSavingDeck(false);
     }
@@ -111,11 +142,20 @@ export function DeckClient({
         body: "{}",
       });
       const body = (await res.json().catch(() => ({}))) as {
+        code?: string;
         error?: string;
         nextAwakeningShards?: number;
       };
       if (!res.ok) {
-        setStatusMsg(body.error ?? (locale === "en" ? "Could not awaken the card. Please try again." : "ปลุกพลังการ์ดไม่สำเร็จ ลองอีกครั้ง"));
+        setStatusMsg({
+          kind: "error",
+          text: mapApiError(
+            body.code,
+            locale,
+            "ปลุกพลังการ์ดไม่สำเร็จ ลองอีกครั้ง",
+            "Could not awaken the card. Please try again.",
+          ),
+        });
         return;
       }
       setOwnedMap((prev) => {
@@ -130,9 +170,19 @@ export function DeckClient({
         setShards(body.nextAwakeningShards);
       }
       const awakenedName = cardsCatalog.find((c) => c.id === cardId)?.name[locale] ?? cardId;
-      setStatusMsg(
-        locale === "en" ? `Awakened ${awakenedName} to 2A!` : `ปลุกพลัง (2A) ${awakenedName} สำเร็จ!`,
-      );
+      setStatusMsg({
+        kind: "success",
+        text:
+          locale === "en" ? `Awakened ${awakenedName} to 2A!` : `ปลุกพลัง (2A) ${awakenedName} สำเร็จ!`,
+      });
+    } catch {
+      setStatusMsg({
+        kind: "error",
+        text:
+          locale === "en"
+            ? "Network error while awakening card. Please try again."
+            : "เชื่อมต่อไม่สำเร็จขณะปลุกพลังการ์ด กรุณาลองใหม่",
+      });
     } finally {
       setAwakeningId(null);
     }
@@ -148,6 +198,7 @@ export function DeckClient({
         bibleVersion={bibleVersion}
         onBiblePackChange={handlePackChange}
         hasSwordCarrier={hasSwordCarrier}
+        sticky={false}
       />
 
       <main className="mx-auto flex max-w-4xl flex-col gap-4 px-4 pb-5">
@@ -184,7 +235,13 @@ export function DeckClient({
               onClick={() => void handleSaveDeck()}
               className="min-h-[48px] rounded-xl bg-emerald px-5 py-2.5 text-base font-bold text-white hover:opacity-95 disabled:bg-warm disabled:text-ink-muted"
             >
-              {locale === "en" ? "Save 8-Card Deck" : "บันทึกเด็ค 8 ใบ"}
+              {savingDeck
+                ? locale === "en"
+                  ? "Saving…"
+                  : "กำลังบันทึก…"
+                : locale === "en"
+                  ? "Save 8-Card Deck"
+                  : "บันทึกเด็ค 8 ใบ"}
             </button>
             {deckIds.length !== BALANCE.DECK_SIZE && (
               <p className="mt-0.5 text-sm text-ink-muted">
@@ -198,10 +255,16 @@ export function DeckClient({
 
         {statusMsg && (
           <p
-            role="status"
-            className="rounded-xl border border-gold bg-amber/40 px-4 py-2.5 text-sm font-semibold text-ink"
+            role={statusMsg.kind === "error" ? "alert" : "status"}
+            className={`rounded-xl border px-4 py-2.5 text-sm font-semibold ${
+              statusMsg.kind === "error"
+                ? "border-coral bg-coral/10 text-coral"
+                : statusMsg.kind === "success"
+                  ? "border-emerald bg-emerald/10 text-emerald"
+                  : "border-gold bg-amber/40 text-ink"
+            }`}
           >
-            {statusMsg}
+            {statusMsg.text}
           </p>
         )}
 
@@ -302,9 +365,13 @@ export function DeckClient({
                           onClick={() => void handleAwaken(id)}
                           className="min-h-[48px] rounded-xl border border-gold bg-amber px-3 py-1.5 text-sm font-bold text-ink disabled:border-wood disabled:bg-warm disabled:text-ink-muted"
                         >
-                          {locale === "en"
-                            ? `Awaken (${AWAKEN_SHARD_COST})`
-                            : `ปลุก 2A (${AWAKEN_SHARD_COST})`}
+                          {awakeningId === id
+                            ? locale === "en"
+                              ? "Awakening…"
+                              : "กำลังปลุก 2A…"
+                            : locale === "en"
+                              ? `Awaken (${AWAKEN_SHARD_COST})`
+                              : `ปลุก 2A (${AWAKEN_SHARD_COST})`}
                         </button>
                         {shards < AWAKEN_SHARD_COST && (
                           <p className="-mt-1 text-xs text-ink-muted">

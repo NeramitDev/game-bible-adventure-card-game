@@ -2,9 +2,13 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
 
-const connectionString =
-  process.env.DATABASE_URL ??
-  "postgres://postgres:postgres@localhost:5433/bible_adventure_test";
+const connectionString = (() => {
+  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("DATABASE_URL is required in production");
+  }
+  return "postgres://postgres:postgres@localhost:5433/bible_adventure_test";
+})();
 
 const globalForDb = globalThis as unknown as {
   __pgClient?: ReturnType<typeof postgres>;

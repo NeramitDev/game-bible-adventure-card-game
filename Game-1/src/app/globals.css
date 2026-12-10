@@ -88,11 +88,16 @@
     display: none !important;
   }
 
+  main {
+    padding: 0 !important;
+  }
+
   .elder-print-grid {
     display: grid !important;
     grid-template-columns: repeat(2, 85mm);
     grid-auto-rows: 55mm;
     gap: 6mm;
+    margin-top: 0 !important;
   }
 
   .elder-print-card {

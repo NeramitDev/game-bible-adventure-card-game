@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { getAuthenticatedUser } from "@/server/auth/guards";
 import { getBattleSnapshotForUser } from "@/server/services/battle";
 import { getStaticBiblePack } from "@/server/services/cipher";
@@ -7,6 +8,8 @@ import { resolveDailyLampOil } from "@/domain/economy/lamp-oil";
 import { BattleArena } from "@/components/battle/BattleArena";
 
 export const dynamic = "force-dynamic";
+
+const UuidSchema = z.string().uuid();
 
 export default async function BattlePage({
   params,
@@ -20,7 +23,9 @@ export default async function BattlePage({
 
   const { id } = await params;
   const now = new Date();
-  const res = await getBattleSnapshotForUser(id, user, now.getTime());
+  const res = UuidSchema.safeParse(id).success
+    ? await getBattleSnapshotForUser(id, user, now.getTime())
+    : { ok: false as const };
 
   if (!res.ok) {
     // Never show the raw server error to players; it can leak internals.

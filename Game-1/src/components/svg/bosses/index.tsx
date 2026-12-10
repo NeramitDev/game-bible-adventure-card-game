@@ -9,10 +9,12 @@ const BOSS_PALETTES: Record<string, { bg: string; primary: string; secondary: st
 
 export function BossPlaceholderSvg({
   id,
+  alt,
   className = "w-full h-full",
 }: {
   id: string;
   variant?: string;
+  alt?: string;
   className?: string;
 }): ReactElement {
   const p = BOSS_PALETTES[id] ?? BOSS_PALETTES.goliath_of_doubt!;
@@ -22,7 +24,7 @@ export function BossPlaceholderSvg({
       viewBox="0 0 320 200"
       className={className}
       role="img"
-      aria-label={`Boss ${id}`}
+      aria-label={alt || `Boss ${id}`}
     >
       <rect x="4" y="4" width="312" height="192" rx="22" fill={p.bg} stroke="#DECBB1" strokeWidth="4" />
       {id === "walls_of_fear" ? (

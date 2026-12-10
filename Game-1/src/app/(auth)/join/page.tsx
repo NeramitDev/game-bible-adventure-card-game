@@ -6,16 +6,18 @@ import { useRouter } from "next/navigation";
 import thMessages from "@/i18n/th.json";
 import enMessages from "@/i18n/en.json";
 import { LocaleToggle } from "@/components/shared/LocaleToggle";
+import { mapApiError } from "@/lib/error-messages";
 import type { AgeGroup, Locale } from "@/domain/shared/types";
 
 export default function JoinPage(): ReactElement {
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>("th");
-  const [inviteCode, setInviteCode] = useState("SANCTUARY26");
+  const [inviteCode, setInviteCode] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [ageGroup, setAgeGroup] = useState<AgeGroup>("UNDER_20");
   const [parentalConsentAccepted, setParentalConsentAccepted] = useState(false);
   const [pin, setPin] = useState("");
+  const [showPin, setShowPin] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -45,8 +47,15 @@ export default function JoinPage(): ReactElement {
         }),
       });
       if (!res.ok) {
-        const errBody = (await res.json().catch(() => ({}))) as { error?: string };
-        setError(errBody.error ?? "Join failed");
+        const errBody = (await res.json().catch(() => ({}))) as { code?: string };
+        setError(
+          mapApiError(
+            errBody.code,
+            locale,
+            "สมัครเข้าร่วมไม่สำเร็จ กรุณาลองอีกครั้ง",
+            "Join failed. Please try again",
+          ),
+        );
         return;
       }
       router.push("/");
@@ -74,7 +83,9 @@ export default function JoinPage(): ReactElement {
             <input
               id="join-invite"
               type="text"
+              autoComplete="off"
               required
+              placeholder="SANCTUARY26"
               value={inviteCode}
               onChange={(e) => setInviteCode(e.target.value)}
               className="min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base font-medium text-ink focus:border-gold"
@@ -88,6 +99,7 @@ export default function JoinPage(): ReactElement {
             <input
               id="join-name"
               type="text"
+              autoComplete="nickname"
               required
               maxLength={48}
               value={displayName}
@@ -140,18 +152,44 @@ export default function JoinPage(): ReactElement {
             <label htmlFor="join-pin" className="text-sm font-semibold text-ink">
               {msg.pinLabel}
             </label>
-            <input
-              id="join-pin"
-              type="password"
-              inputMode="numeric"
-              pattern="\d{6}"
-              minLength={6}
-              maxLength={6}
-              required
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
-              className="font-tabular min-h-[48px] rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold"
-            />
+            <div className="flex items-stretch gap-2">
+              <input
+                id="join-pin"
+                type={showPin ? "text" : "password"}
+                autoComplete="new-password"
+                inputMode="numeric"
+                pattern="\d{6}"
+                minLength={6}
+                maxLength={6}
+                required
+                value={pin}
+                onChange={(e) => setPin(e.target.value)}
+                className="font-tabular min-h-[48px] flex-1 rounded-xl border border-wood bg-parchment px-3.5 py-2 text-base text-ink focus:border-gold"
+              />
+              <button
+                type="button"
+                aria-pressed={showPin}
+                aria-label={
+                  showPin
+                    ? locale === "en"
+                      ? "Hide PIN"
+                      : "ซ่อน PIN"
+                    : locale === "en"
+                      ? "Show PIN"
+                      : "แสดง PIN"
+                }
+                onClick={() => setShowPin((prev) => !prev)}
+                className="min-h-[48px] min-w-[64px] rounded-xl border border-wood bg-warm px-3 text-sm font-semibold text-ink hover:bg-parchment"
+              >
+                {showPin
+                  ? locale === "en"
+                    ? "Hide"
+                    : "ซ่อน"
+                  : locale === "en"
+                    ? "Show"
+                    : "ดู"}
+              </button>
+            </div>
           </div>
 
           {error && (
@@ -165,7 +203,11 @@ export default function JoinPage(): ReactElement {
             disabled={submitting}
             className="min-h-[48px] rounded-xl bg-emerald px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:opacity-60"
           >
-            {msg.joinSubmit}
+            {submitting
+              ? locale === "en"
+                ? "Creating account…"
+                : "กำลังสร้างบัญชี…"
+              : msg.joinSubmit}
           </button>
         </form>
 

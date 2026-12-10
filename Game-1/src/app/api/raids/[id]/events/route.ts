@@ -1,6 +1,8 @@
+import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAuthenticatedUser } from "@/server/auth/guards";
+import { db, schema } from "@/server/db";
 import { createSseResponse } from "@/server/realtime/sse";
 import {
   getRaidSnapshot,
@@ -44,16 +46,15 @@ export async function GET(
         { status: 401 },
       );
     }
-    const snap = await getRaidSnapshot(
-      id,
-      user.preferredLocale,
-      user.preferredBibleVersion,
-    );
-    if (!snap) {
+    const [raidRow] = await db
+      .select({
+        id: schema.raids.id,
+        churchId: schema.raids.churchId,
+      })
+      .from(schema.raids)
+      .where(eq(schema.raids.id, id));
+    if (!raidRow || raidRow.churchId !== user.churchId) {
       return NextResponse.json({ error: "Raid not found" }, { status: 404 });
-    }
-    if (snap.raid.churchId !== user.churchId) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
     locale = user.preferredLocale;
     bibleVersion = user.preferredBibleVersion;
@@ -69,6 +70,7 @@ export async function GET(
     request: req,
     channel: `raid:${id}`,
     subscriberKey,
+    extraHeaders: { "Referrer-Policy": "no-referrer" },
     getSnapshot: async () => (await getRaidSnapshot(id, locale, bibleVersion)) ?? initial,
   });
 }

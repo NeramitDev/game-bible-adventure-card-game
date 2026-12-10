@@ -39,14 +39,25 @@ export function BibleVersionDropdown({
 
     const cached = packMemoryCache.get(nextVersion);
     if (cached) {
-      setSelected(nextVersion);
       if (persistPreference) {
-        await fetch("/api/me/preferences", {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ preferredBibleVersion: nextVersion }),
-        }).catch(() => {});
+        setLoading(true);
+        try {
+          const prefRes = await fetch("/api/me/preferences", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ preferredBibleVersion: nextVersion }),
+          });
+          if (!prefRes.ok) {
+            throw new Error(`Prefs HTTP ${prefRes.status}`);
+          }
+        } catch {
+          setErrorVersion(nextVersion);
+          return;
+        } finally {
+          setLoading(false);
+        }
       }
+      setSelected(nextVersion);
       onPackChange(nextVersion, cached);
       return;
     }
@@ -59,7 +70,6 @@ export function BibleVersionDropdown({
       }
       const pack = (await res.json()) as BiblePack;
       packMemoryCache.set(nextVersion, pack);
-      setSelected(nextVersion);
 
       if (persistPreference) {
         const prefRes = await fetch("/api/me/preferences", {
@@ -72,6 +82,7 @@ export function BibleVersionDropdown({
         }
       }
 
+      setSelected(nextVersion);
       onPackChange(nextVersion, pack);
     } catch {
       setErrorVersion(nextVersion);
@@ -102,7 +113,11 @@ export function BibleVersionDropdown({
           ))}
         </select>
         {loading && (
-          <span className="text-xs text-sky font-medium" aria-live="polite">
+          <span className="inline-flex items-center gap-1 text-xs text-sky font-medium" aria-live="polite">
+            <span
+              aria-hidden="true"
+              className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-wood border-t-sky"
+            />
             {msg.bibleVersionLoading}
           </span>
         )}
@@ -117,7 +132,7 @@ export function BibleVersionDropdown({
           <button
             type="button"
             onClick={() => void switchVersion(errorVersion)}
-            className="min-h-[36px] rounded-lg border border-coral bg-card px-2.5 py-1 font-semibold text-coral hover:bg-coral hover:text-white"
+            className="min-h-[44px] rounded-lg border border-coral bg-card px-3 py-1 font-semibold text-coral hover:bg-coral hover:text-white"
           >
             {msg.retry}
           </button>

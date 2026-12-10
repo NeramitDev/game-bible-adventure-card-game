@@ -12,14 +12,18 @@ import {
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const CreateScheduleSchema = z.object({
-  dayOfWeek: z.number().int().min(0).max(6),
-  startTime: z.string().regex(/^\d{2}:\d{2}$/),
-  endTime: z.string().regex(/^\d{2}:\d{2}$/),
-  windowMode: z.enum(["SANCTUARY_OPEN", "WORSHIP_LOCK"]),
-  labelI18n: LocalizedTextSchema,
-  isEnabled: z.boolean().optional().default(true),
-});
+const CreateScheduleSchema = z
+  .object({
+    dayOfWeek: z.number().int().min(0).max(6),
+    startTime: z.string().regex(/^\d{2}:\d{2}$/),
+    endTime: z.string().regex(/^\d{2}:\d{2}$/),
+    windowMode: z.enum(["SANCTUARY_OPEN", "WORSHIP_LOCK"]),
+    labelI18n: LocalizedTextSchema,
+    isEnabled: z.boolean().optional().default(true),
+  })
+  .refine((v) => v.startTime < v.endTime, {
+    message: "startTime must be earlier than endTime",
+  });
 
 const DeleteScheduleSchema = z.object({
   scheduleId: z.string().uuid(),

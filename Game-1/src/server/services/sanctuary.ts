@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/server/db";
 import type { DbUserRecord } from "@/server/auth/guards";
 import { getChurchSanctuaryWindow } from "@/server/services/cipher";
+import { sanitizeTelemetryProps } from "@/server/services/telemetry";
 import {
   isWithinGeofence,
   verifyRotatingPin,
@@ -209,11 +210,11 @@ export async function performSanctuaryCheckin(
         churchId: user.churchId,
         userId: user.id,
         eventName: "sanctuary_checkin_completed",
-        propsJson: {
+        propsJson: sanitizeTelemetryProps({
           dayKey,
           weekKey,
           method,
-        },
+        }),
       });
 
       return inserted;

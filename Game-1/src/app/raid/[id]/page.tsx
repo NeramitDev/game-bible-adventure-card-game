@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { getAuthenticatedUser } from "@/server/auth/guards";
 import { getRaidSnapshot } from "@/server/services/raid";
 import { resolveDailyLampOil } from "@/domain/economy/lamp-oil";
 import { RaidClient } from "@/components/battle/RaidClient";
 
 export const dynamic = "force-dynamic";
+
+const UuidSchema = z.string().uuid();
 
 export default async function RaidPage({
   params,
@@ -18,11 +21,13 @@ export default async function RaidPage({
   }
 
   const { id } = await params;
-  const snapshot = await getRaidSnapshot(
-    id,
-    user.preferredLocale,
-    user.preferredBibleVersion,
-  );
+  const snapshot = UuidSchema.safeParse(id).success
+    ? await getRaidSnapshot(
+        id,
+        user.preferredLocale,
+        user.preferredBibleVersion,
+      )
+    : null;
 
   if (!snapshot || snapshot.raid.churchId !== user.churchId) {
     return (
